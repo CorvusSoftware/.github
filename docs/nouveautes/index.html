@@ -21,7 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/corvus-mark.svg">
   <link rel="stylesheet" href="../assets/site.css?v=corvus-projects">
-  <link rel="stylesheet" href="../assets/resources.css">
+  <link rel="stylesheet" href="../assets/resources.css?v=project-status">
+  <link rel="stylesheet" href="../assets/navigation.css">
+  <script src="../assets/menu.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -31,6 +33,15 @@
       <nav class="menu" aria-label="Navigation principale">
         <a href="../#projects">Projets</a>
         <a href="../#contribute">Ressources</a>
+        <details class="mobile-nav">
+          <summary><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4h11m-11 4h11m-11 4h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Menu</span></summary>
+          <ul class="mobile-links">
+            <li><a href="../#projects">Projets</a></li>
+            <li><a href="../demarrer/">Guide CorvusRetro</a></li>
+            <li><a href="../nouveautes/" aria-current="page">Nouveautés</a></li>
+            <li><a href="../contribuer/">Contribuer</a></li>
+          </ul>
+        </details>
         <div class="lang" role="group" aria-label="Langues">
           <a href="./" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a>
           <a href="../en/news/" hreflang="en" lang="en" aria-label="English">EN</a>
@@ -84,11 +95,11 @@
       <ul class="resource-grid resource-grid-two">
         <li class="resource-detail">
           <p class="overline">Jalon, pas une sortie</p><h3>CorvusLLM</h3><p>Le chat local avec des modèles GGUF a été testé sous Linux. Les versions Android et iOS, ainsi que les appels à de vraies API, restent à valider.</p>
-          <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/pull/23">Voir le jalon du 5 décembre <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/pull/23">Voir le jalon du 5 décembre <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="project-action" href="../corvusllm/">Voir l’avancement <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </li>
         <li class="resource-detail">
           <p class="overline">Jalon, pas une sortie</p><h3>cDefensor</h3><p>Le projet poursuit le développement de la revue des incidents Discord. Aucun service n’est proposé à ce stade.</p>
-          <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/ROADMAP.md">Consulter la feuille de route <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/ROADMAP.md">Consulter la feuille de route <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="project-action" href="../cdefensor/">Voir l’avancement <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </li>
       </ul>
     </section>

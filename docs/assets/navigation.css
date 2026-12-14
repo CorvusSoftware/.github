@@ -1,0 +1,63 @@
+.mobile-nav { display: none; }
+@media (max-width: 48rem) {
+  header .top { position: relative; }
+  header .menu { gap: .55rem; }
+  header .menu > a { display: none; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .36rem;
+    min-height: 2.75rem;
+    padding: .35rem .58rem;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    background: #101828;
+    color: var(--text);
+    font-size: .82rem;
+    font-weight: 680;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav[open] summary { color: var(--bright); border-color: #526b94; background: #1c2a43; }
+  .mobile-links {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + .4rem);
+    right: 0;
+    width: min(18rem, 100%);
+    display: grid;
+    gap: .2rem;
+    margin: 0;
+    padding: .45rem;
+    list-style: none;
+    border: 1px solid #526b94;
+    border-radius: .55rem;
+    background: #141d2e;
+    box-shadow: 0 .85rem 2rem #050812b0;
+  }
+  .mobile-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .48rem .7rem;
+    border-radius: .32rem;
+    color: var(--text);
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .mobile-links a:hover, .mobile-links a[aria-current="page"] { color: var(--bright); background: #22314b; }
+  .mobile-links a:focus-visible { outline-offset: -2px; }
+}
+@media (max-width: 27rem) {
+  header .top { gap: .55rem; }
+  header .top > .brand { gap: .45rem; font-size: .9rem; }
+  header .top > .brand img { width: 1.65rem; height: 1.65rem; }
+  header .menu { gap: .4rem; }
+  .mobile-nav summary { padding-inline: .5rem; }
+}
+@media (max-width: 22rem) {
+  .mobile-nav summary svg { display: none; }
+}
