@@ -2,14 +2,12 @@
 """Check generated routes, internal links, fragments and language pairs."""
 
 from collections import Counter
-from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-from build_site import DOCS, SITE, SITEMAP_NS, XHTML_NS, load_manifest, read
-from site_news import ATOM, FEED_PATHS, releases
+from build_site import DOCS, SITEMAP_NS, XHTML_NS, load_manifest, read
 
 
 class Page(HTMLParser):
@@ -84,30 +82,6 @@ def check_sitemap(expected):
         raise ValueError("Sitemap URLs or reciprocal language links do not match the pages")
 
 
-def check_feed(path, base, news_route, lang, news, entries):
-    root = ET.parse(DOCS / path).getroot()
-    channel = root.find("channel")
-    link = base + news_route
-    if root.tag != "rss" or root.get("version") != "2.0" or channel is None:
-        raise ValueError(f"{path}: invalid RSS 2.0 channel")
-    self_link = channel.find(f"{{{ATOM}}}link")
-    if self_link is None or self_link.attrib != {
-        "href": base + path, "rel": "self", "type": "application/rss+xml"
-    } or channel.findtext("language") != lang or channel.findtext("link") != link:
-        raise ValueError(f"{path}: invalid locale, channel home or self link")
-    items = channel.findall("item")
-    if len(items) != len(entries):
-        raise ValueError(f"{path}: RSS does not match the journal release count")
-    for item, entry in zip(items, entries):
-        identifier = entry["id"]
-        target = f"{link}#{identifier}"
-        if item.findtext("link") != target or item.findtext("guid") != target or news.ids[identifier] != 1:
-            raise ValueError(f"{path}: invalid item anchor {identifier}")
-        if not item.findtext("title") or not item.findtext("description"):
-            raise ValueError(f"{path}: missing item content")
-        parsedate_to_datetime(item.findtext("pubDate", ""))
-
-
 def main():
     manifest = load_manifest()
     home = manifest["base_url"]
@@ -147,8 +121,8 @@ def main():
             expected[url] = pair
             if doc.language != lang or doc.alternates != pair or doc.canonicals != [url]:
                 problems.append(f"{url}: inconsistent locale, alternate links or canonical URL")
-            if doc.feeds != [home + FEED_PATHS[lang]]:
-                problems.append(f"{url}: RSS discovery does not match its locale")
+            if doc.feeds:
+                problems.append(f"{url}: unexpected RSS discovery link")
             check_references(doc, url)
     error_path = DOCS / "404.html"
     if not error_path.is_file():
@@ -159,22 +133,19 @@ def main():
             problems.append("404 must be marked noindex without a canonical or alternates")
         # GitHub Pages serves this document at the missing URL, not at /404.html.
         check_references(error, home + "en/missing/nested/page/")
-    for lang, path in FEED_PATHS.items():
-        route = manifest["pages"]["news"]["translations"][lang]["route"]
-        try:
-            check_feed(path, home, route, lang, load_page(DOCS / route / "index.html"), releases(SITE))
-        except (ValueError, ET.ParseError, OSError) as exc:
-            problems.append(str(exc))
     try:
         check_sitemap(expected)
     except (ValueError, ET.ParseError) as exc:
         problems.append(str(exc))
+    for leftover in ("rss.xml", "en/rss.xml"):
+        if (DOCS / leftover).exists():
+            problems.append(f"docs/{leftover} is no longer published and must be removed")
     if not (DOCS / ".nojekyll").is_file():
         problems.append("docs/.nojekyll is missing")
     if problems:
         print("\n".join(problems))
         return 1
-    print(f"{len(expected)} pages, 404, {internal_links} internal links, bilingual sitemap and RSS verified")
+    print(f"{len(expected)} pages, 404, {internal_links} internal links and bilingual sitemap verified")
     return 0
 
 

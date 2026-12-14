@@ -52,13 +52,12 @@ s’il y a un changement, commit `chore: mettre à jour les versions des projets
 publication GitHub Pages. Sur un push qui touche ces fichiers, il se contente de comparer le cache avec GitHub,
 sans écrire. `GITHUB_TOKEN` est utilisé s’il est défini.
 
-## Journal et flux RSS
+## Journal des nouveautés
 
 Les sorties publiques sont décrites une seule fois dans `site/releases.json` : date réelle de publication UTC,
-lien officiel, titres et résumés dans les deux langues. Le journal et les flux `docs/rss.xml` (FR) et
-`docs/en/rss.xml` (EN) sont régénérés ensemble. Garder l’identifiant `id` stable pour qu’un lecteur
-RSS ne présente pas une correction comme une nouvelle publication. Les jalons sans release restent dans le journal.
-
+lien officiel, titres et résumés dans les deux langues. Le journal et les dernières sorties de l’accueil sont
+régénérés ensemble. Garder l’identifiant `id` stable : il sert d’ancre dans le journal. Les jalons sans release
+restent dans le journal. Le site ne publie pas de flux RSS.
 ## Contrôle du téléchargement Android
 
 Le workflow **CorvusRetro release check** vérifie chaque matin et à la demande que l’APK sélectionné

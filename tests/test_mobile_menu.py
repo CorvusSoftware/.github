@@ -214,12 +214,10 @@ def check_share_cards_and_news(browser, base):
         cards = {key: card["slug"] for key, card in json.loads((ROOT / "site" / "cards.json").read_text(encoding="utf-8")).items()}
         assert {info["page"] for info in PROJECTS["projects"].values()} <= set(cards), "Every project page needs a share card"
         origin = CONFIG["base_url"]
-        for lang, label in (("fr", "S’abonner aux sorties (RSS)"), ("en", "Subscribe to releases (RSS)")):
-            page.goto(href(base, "news", lang))
-            feed = "rss.xml" if lang == "fr" else "en/rss.xml"
-            link = page.get_by_role("link", name=label)
-            expect(link).to_be_visible()
-            assert link.evaluate("(a) => a.href") == base + feed
+        for lang in CONFIG["locales"]:
+            for key in ("home", "news"):
+                page.goto(href(base, key, lang))
+                expect(page.locator('a[href$="rss.xml"], link[type="application/rss+xml"]')).to_have_count(0)
             for key, project in cards.items():
                 page.goto(href(base, key, lang))
                 image = page.locator('meta[property="og:image"]').get_attribute("content")
@@ -425,7 +423,7 @@ def main():
             check_project_pages(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, Grand Corbeau entry paths, issue draft, licenses, FAQ permalinks and project sheets")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, share cards, responsive tour, Grand Corbeau entry paths, issue draft, licenses, FAQ permalinks and project sheets")
 
 
 if __name__ == "__main__":

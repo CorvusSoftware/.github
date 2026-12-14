@@ -13,7 +13,7 @@ from urllib.parse import urlencode, urlsplit
 import xml.etree.ElementTree as ET
 
 from check_retro_release import WEB as RETRO_RELEASES, featured_download
-from site_news import FEED_PATHS, LABELS, release_items, releases, rss
+from site_news import release_items, releases
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -40,11 +40,6 @@ GITHUB_ICON = (
     '2.1 2.82 2.32 2.82 2.32c-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 '
     '1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 '
     '.67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8 8 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'
-)
-RSS_ICON = (
-    '<svg class="icon" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
-    'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3a10 10 0 0 1 10 10M3 7.5A5.5 5.5 0 0 1 8.5 13"/>'
-    '<circle cx="3.75" cy="12.25" r="1" fill="currentColor" stroke="none"/></svg>'
 )
 EXTERNAL_ICON = (
     '<svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" '
@@ -263,7 +258,6 @@ def nav_links(manifest: dict, projects: dict, key: str, lang: str, route: str) -
         for pole, items in entries
     )
     footer_resources = "".join(f"<li>{nav_tag(name)}</li>" for name in ("guide", "news", "help"))
-    feed = rel(route, FEED_PATHS[lang])
     footer_site = (
         "".join(f"<li>{nav_tag(name)}</li>" for name in ("privacy", "legal"))
         + f'<li><a href="{SITE_SOURCE}">{escape(copy["source"])}<span class="sr-only"> {escape(copy["external"])}</span>{EXTERNAL_ICON}</a></li>'
@@ -271,7 +265,7 @@ def nav_links(manifest: dict, projects: dict, key: str, lang: str, route: str) -
     return {
         "home": home, "desktop": desktop, "mobile": mobile, "mobile_projects": mobile_projects,
         "language_links": "\n".join(lang_anchors), "footer_poles": footer_poles,
-        "footer_resources": footer_resources, "footer_site": footer_site, "feed": feed,
+        "footer_resources": footer_resources, "footer_site": footer_site,
     }
 
 
@@ -378,7 +372,7 @@ def render() -> dict:
             footer = footer_template.substitute(
                 **navigation, favicon=favicon, footer=escape(copy["footer"]), notes=notes, tagline=escape(copy["tagline"]),
                 resources=escape(copy["resources"]), site=escape(copy["site"]), github=GITHUB_ORG, github_icon=GITHUB_ICON,
-                rss_icon=RSS_ICON, rss=escape(copy["rss"]), year=year, brand=escape(manifest["brand"]),
+                year=year, brand=escape(manifest["brand"]),
             ).rstrip()
             alternates = "\n".join(
                 f'  <link rel="alternate" hreflang="{code}" href="{escape(manifest["base_url"] + peer["route"])}">'
@@ -402,9 +396,7 @@ def render() -> dict:
             if key == "home":
                 body = body.replace("{{latest_news}}", latest_news(manifest, news_items, lang, route))
             if key == "news":
-                body = body.replace("{{release_items}}", release_items(SITE, news_items, lang)).replace(
-                    "{{feed_url}}", escape(rel(route, FEED_PATHS[lang]))
-                )
+                body = body.replace("{{release_items}}", release_items(SITE, news_items, lang))
             if key in {"guide", "help"}:
                 draft = read(SITE / "feedback" / f"corvusretro-{lang}.md")
                 issue_url = "https://github.com/CorvusSoftware/CorvusRetro/issues/new?" + urlencode({"body": draft})
@@ -431,10 +423,6 @@ def render() -> dict:
             outputs[DOCS / route / "index.html"] = template.substitute(
                 lang=lang, title=escape(info["title"] if key == "home" else f'{info["title"]} | {manifest["brand"]}'),
                 description=escape(info["description"]), canonical=escape(canonical), alternates=alternates,
-                rss_link=(
-                    f'  <link rel="alternate" type="application/rss+xml" href="{escape(manifest["base_url"] + FEED_PATHS[lang])}" '
-                    f'title="{escape(LABELS[lang]["feed"])}">'
-                ),
                 social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, touch_icon=rel(route, "assets/apple-touch-icon.png") + "?v=" + versions["assets/apple-touch-icon.png"], styles=styles, font=rel(route, "assets/fonts/Geist-Variable.woff2"),
                 menu_script=f"{rel(route, script)}?v={versions[script]}", skip=escape(copy["skip"]),
                 header=header, body=body, footer=footer
@@ -449,8 +437,6 @@ def render() -> dict:
         base_path=escape(base_path), site_css=versions["assets/site.css"],
         mark=versions["assets/corvus-mark.svg"], touch=versions["assets/apple-touch-icon.png"], **recovery_links
     )
-    for lang, path in FEED_PATHS.items():
-        outputs[DOCS / path] = rss(manifest, news_items, lang)
     outputs[DOCS / "sitemap.xml"] = sitemap(manifest)
     return outputs
 
@@ -475,12 +461,12 @@ def main() -> int:
                 print(f"Not listed in site/site.json: {name}")
             print("Run python3 scripts/build_site.py and commit the generated files.")
             return 1
-        print(f"Generated files verified: {len(outputs) - 4} pages, 404, RSS feeds and sitemap")
+        print(f"Generated files verified: {len(outputs) - 2} pages, 404 and sitemap")
         return 0
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"Generated {len(outputs) - 4} pages, 404, RSS feeds and sitemap")
+    print(f"Generated {len(outputs) - 2} pages, 404 and sitemap")
     return 0
 
 

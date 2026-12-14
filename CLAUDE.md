@@ -25,7 +25,8 @@ tests/                tests Python + Playwright (Chromium)
 ```
 
 Règles :
-- **Jamais** d'édition directe de `docs/**/*.html`, `docs/sitemap.xml`, `docs/**/rss.xml`.
+- **Jamais** d'édition directe de `docs/**/*.html` ni de `docs/sitemap.xml`. Le site ne publie pas de flux RSS
+  (retiré à la demande du mainteneur) ; `check_site.py` refuse qu’il réapparaisse.
 - Toute modification de source s'accompagne de la régénération, dans le même commit :
   ```sh
   python3 scripts/build_site.py

@@ -1,21 +1,16 @@
-"""Render the published releases from one bilingual source for HTML and RSS."""
+"""Render the published releases from one bilingual source for the journal page."""
 
 from datetime import datetime
-from email.utils import format_datetime
 from html import escape
 import json
 from pathlib import Path
 import re
 from string import Template
 from urllib.parse import urlsplit
-import xml.etree.ElementTree as ET
 
-ATOM = "http://www.w3.org/2005/Atom"
-ET.register_namespace("atom", ATOM)
-FEED_PATHS = {"fr": "rss.xml", "en": "en/rss.xml"}
 LABELS = {
-    "fr": {"feed": "CorvusSoftware : sorties publiées", "note": "À savoir :", "link": "Voir la version"},
-    "en": {"feed": "CorvusSoftware: published releases", "note": "What to know:", "link": "View release"},
+    "fr": {"note": "À savoir :", "link": "Voir la version"},
+    "en": {"note": "What to know:", "link": "View release"},
 }
 
 
@@ -51,29 +46,3 @@ def release_items(site, entries, lang):
         for entry in entries
     )
 
-
-def rss(manifest, entries, lang):
-    base = manifest["base_url"]
-    news = manifest["pages"]["news"]["translations"][lang]
-    root = ET.Element("rss", version="2.0")
-    channel = ET.SubElement(root, "channel")
-    link = base + news["route"]
-    for name, value in {
-        "title": LABELS[lang]["feed"], "link": link, "description": news["description"], "language": lang
-    }.items():
-        ET.SubElement(channel, name).text = value
-    ET.SubElement(channel, f"{{{ATOM}}}link", href=base + FEED_PATHS[lang],
-                  rel="self", type="application/rss+xml")
-    for entry in entries:
-        item = ET.SubElement(channel, "item")
-        tr = entry["translations"][lang]
-        url = f'{link}#{entry["id"]}'
-        ET.SubElement(item, "title").text = f'{entry["release"]}: {tr["title"]}'
-        ET.SubElement(item, "description").text = f'{tr["kind"]}. {tr["summary"]} {LABELS[lang]["note"]} {tr["note"]}'
-        ET.SubElement(item, "link").text = url
-        ET.SubElement(item, "guid", isPermaLink="true").text = url
-        ET.SubElement(item, "pubDate").text = format_datetime(
-            datetime.fromisoformat(entry["published_at"]), usegmt=True
-        )
-    ET.indent(root, space="  ")
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
