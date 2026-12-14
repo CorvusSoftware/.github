@@ -257,3 +257,118 @@ header { border-bottom: 1px solid var(--line); }
   .info-page { width: calc(100% - 2rem); }
   .info-toc { padding: .76rem; }
 }
+
+/* Practical next steps and the emulation map */
+.project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+.project-state {
+  color: #d7e5ff;
+  background: #1d2c44;
+  border: 1px solid #405776;
+  padding: .18rem .48rem;
+  border-radius: .35rem;
+  font-size: .73rem;
+  font-weight: 680;
+}
+.project-next { margin-top: auto; padding-top: .8rem; }
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-height: 2.75rem;
+  gap: .42rem;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  padding: .45rem .65rem;
+  border-radius: .42rem;
+  font-size: .86rem;
+  line-height: 1.25;
+  font-weight: 680;
+  color: var(--bright);
+  text-decoration: none;
+}
+.project-action:hover { background: #1b2a42; border-color: #577197; }
+.ecosystem { margin-block: 0 clamp(3.2rem, 6vw, 5.2rem); }
+.ecosystem .section-head { margin-bottom: 1.4rem; }
+.ecosystem-panel {
+  background: radial-gradient(ellipse at 50% 0, #233652, transparent 70%), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: clamp(1rem, 2.8vw, 2rem);
+}
+.flow-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, .52fr) minmax(0, 1fr) minmax(4.5rem, .52fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.flow-node {
+  display: grid;
+  align-content: center;
+  gap: .24rem;
+  min-width: 0;
+  min-height: 5.3rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #111a2b;
+}
+.flow-node a { font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 730; text-decoration: none; overflow-wrap: anywhere; }
+.flow-node a:hover { color: var(--bright); text-decoration: underline; text-underline-offset: .2em; }
+.flow-node span, .flow-edge span, .flow-supply p { color: var(--muted); font-size: .83rem; }
+.flow-edge { display: grid; gap: .15rem; justify-items: center; text-align: center; color: var(--bright); line-height: 1.3; }
+.flow-edge.reverse .flow-arrow { transform: rotate(180deg); }
+.flow-supply {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  margin-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.flow-supply .flow-node { min-height: 0; background: transparent; padding: 0; border: 0; }
+@media (max-width: 49rem) { .menu > .ecosystem-nav { display: none; } }
+@media (max-width: 42rem) {
+  .flow-diagram { grid-template-columns: 1fr; }
+  .flow-node { min-height: 0; padding: .7rem .8rem; }
+  .flow-edge { display: flex; gap: .6rem; padding-left: .3rem; text-align: start; }
+  .flow-edge.forward .flow-arrow { transform: rotate(90deg) scale(.7); }
+  .flow-edge.reverse .flow-arrow { transform: rotate(-90deg) scale(.7); }
+  .flow-supply { grid-template-columns: 1fr; gap: .45rem; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.retro-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 19rem);
+  gap: clamp(1.25rem, 5vw, 4.5rem);
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: clamp(1.35rem, 4.7vw, 3.65rem);
+  background: radial-gradient(ellipse at 87% 45%, #292b53, transparent 70%), var(--panel);
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+.retro-intro .overline { color: #d3cbff; margin-bottom: .85rem; }
+.retro-intro h2 { font-size: clamp(2.15rem, 4.5vw, 4rem); letter-spacing: -.065em; }
+.retro-intro .lead { margin-top: .9rem; }
+.retro-intro .button { margin-top: 1.1rem; }
+.retro-note { margin-top: .85rem; color: var(--muted); font-size: .78rem; }
+.retro-shot { width: min(100%, 15.75rem); margin: 0 auto; }
+.retro-shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #53688a;
+  border-radius: .7rem;
+  box-shadow: 0 .75rem 1.6rem #090d1ac9;
+}
+.retro-shot figcaption { margin-top: .65rem; color: var(--muted); font-size: .8rem; text-align: center; }
+@media (max-width: 42rem) {
+  .retro-showcase { grid-template-columns: 1fr; }
+  .retro-shot { width: min(100%, 14.5rem); }
+}

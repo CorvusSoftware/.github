@@ -4,12 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0e17">
-  <meta name="description" content="From classic consoles to local AI, CorvusSoftware builds open-source projects with clearly defined roles.">
+  <meta name="description" content="Explore CorvusSoftware’s open-source projects: retro emulation, local AI and Discord security.">
+  <link rel="canonical" href="https://corvussoftware.github.io/.github/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CorvusSoftware">
+  <meta property="og:title" content="CorvusSoftware | Open, modular, independent software">
+  <meta property="og:description" content="Explore CorvusSoftware’s open-source projects: retro emulation, local AI and Discord security.">
+  <meta property="og:url" content="https://corvussoftware.github.io/.github/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://corvussoftware.github.io/.github/assets/corvussoftware-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CorvusSoftware share card with a common raven against a midnight-blue background.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="CorvusSoftware share card with a common raven against a midnight-blue background.">
   <title>CorvusSoftware | Open, modular, independent software</title>
   <link rel="alternate" hreflang="fr" href="../">
   <link rel="alternate" hreflang="en" href="./">
   <link rel="icon" type="image/svg+xml" href="../assets/corvus-mark.svg">
-  <link rel="stylesheet" href="../assets/site.css?v=corvus-night">
+  <link rel="stylesheet" href="../assets/site.css?v=corvus-projects">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,6 +35,7 @@
       </a>
       <nav class="menu" aria-label="Main navigation">
         <a href="#projects">Projects</a>
+        <a class="ecosystem-nav" href="#ecosystem">Ecosystem</a>
         <a href="#contribute">Contribute</a>
         <div class="lang" role="group" aria-label="Languages">
           <a href="../" hreflang="fr" lang="fr" aria-label="Français">FR</a>
@@ -54,24 +70,28 @@
         <div class="cluster-heading"><span class="number" aria-hidden="true">01</span><h3 id="emulation">Emulation and interoperability</h3></div>
         <ul class="cards">
           <li class="card">
-            <span class="tag">Android app</span>
+            <div class="project-meta"><span class="tag">Android app</span><span class="project-state">Prerelease</span></div>
             <h4><a href="https://github.com/CorvusSoftware/CorvusRetro">CorvusRetro <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>Play on Android with a game library, touch controls and separately downloadable cores.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusRetro/releases">View Android releases <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
           <li class="card">
             <span class="tag">C++20 cores</span>
             <h4><a href="https://github.com/CorvusSoftware/CorvusCore">CorvusCore <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>Native cores for Game Boy, Game Boy Color and Game Boy Advance. GBA compatibility remains experimental.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore#moteurs">Explore the cores <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
           <li class="card">
             <span class="tag">C interface</span>
             <h4><a href="https://github.com/CorvusSoftware/CorvusAPI">CorvusAPI <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>A shared contract for applications to load native cores. The base binary interface remains experimental.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/docs/GETTING-STARTED.md">Read the integration guide <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
           <li class="card">
             <span class="tag">Distribution</span>
             <h4><a href="https://github.com/CorvusSoftware/CorvusRepository">CorvusRepository <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>Catalog and distribution for compatible cores. Modules can be updated independently of the Android app.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/tree/main/catalog/v1">Browse the catalog <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
         </ul>
       </section>
@@ -82,11 +102,13 @@
             <span class="tag">App in development</span>
             <h4><a href="https://github.com/CorvusSoftware/CorvusLLM">CorvusLLM <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>Personal AI designed around local GGUF models and explicit consent for remote processing. The local chat prototype has been tested on Linux.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/README.md">Read the documentation <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
           <li class="card">
             <span class="tag">Experimental research</span>
             <h4><a href="https://github.com/CorvusSoftware/CorvusAI">CorvusAI <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>Research on training language models without pretrained weights. CorvusBrain is the experimental foundation; CorvusCode remains planned.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/architecture.md">Explore the research architecture <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
         </ul>
       </section>
@@ -97,10 +119,44 @@
             <span class="tag">In development</span>
             <h4><a href="https://github.com/CorvusSoftware/cDefensor">cDefensor <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h4>
             <p>A Discord server security bot project focused on protection, auditing and recovery. No service is available at this stage.</p>
+            <div class="project-next"><a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/ROADMAP.md">View the roadmap <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
           </li>
         </ul>
       </section>
       </div>
+    </section>
+    <section class="ecosystem wrap" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="section-head">
+        <div><p class="overline">Emulation ecosystem</p><h2 id="ecosystem-title">How the cores reach the app</h2></div>
+        <p>The app, the cores and their distribution have distinct roles and can evolve independently.</p>
+      </div>
+      <div class="ecosystem-panel">
+        <ol class="flow-diagram">
+          <li class="flow-node"><a href="https://github.com/CorvusSoftware/CorvusRetro">CorvusRetro</a><span>Android app</span></li>
+          <li class="flow-edge forward"><svg class="flow-arrow" width="39" height="15" viewBox="0 0 39 15" fill="none" aria-hidden="true" focusable="false"><path d="M1 7.5h35m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loads through</span></li>
+          <li class="flow-node"><a href="https://github.com/CorvusSoftware/CorvusAPI">CorvusAPI</a><span>C integration contract</span></li>
+          <li class="flow-edge reverse"><svg class="flow-arrow" width="39" height="15" viewBox="0 0 39 15" fill="none" aria-hidden="true" focusable="false"><path d="M1 7.5h35m-6-5 6 5-6 5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-hidden="true">Implements</span><span class="sr-only">CorvusCore implements the CorvusAPI contract.</span></li>
+          <li class="flow-node"><a href="https://github.com/CorvusSoftware/CorvusCore">CorvusCore</a><span>Emulation cores</span></li>
+        </ol>
+        <div class="flow-supply">
+          <div class="flow-node"><a href="https://github.com/CorvusSoftware/CorvusRepository">CorvusRepository</a><span>Catalog and distribution</span></div>
+          <p>Publishes the official modules that CorvusRetro can download.</p>
+          <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/tree/main/catalog/v1">View the modules <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="retro-showcase wrap" aria-labelledby="retro-preview">
+      <div class="retro-intro">
+        <p class="overline">CorvusRetro on Android</p>
+        <h2 id="retro-preview">A look at the home screen</h2>
+        <p class="lead">Resume your last game, open your library, and find your downloadable cores and saves in one place.</p>
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusRetro/releases">View Android releases <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="retro-note">The game and artwork shown are not included with the app.</p>
+      </div>
+      <figure class="retro-shot">
+        <img src="../assets/corvusretro-android.jpg" width="922" height="2048" loading="lazy" decoding="async" alt="CorvusRetro’s Android home screen, with shortcuts to the game library, cores and saves.">
+        <figcaption>Android app screenshot. The interface shown is in French.</figcaption>
+      </figure>
     </section>
     <section class="contribute wrap" id="contribute" aria-labelledby="participate">
       <div>

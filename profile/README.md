@@ -13,6 +13,7 @@
   <p><sub>Open-source retro emulation, native interoperability, local-first AI, language-model research and Discord security.</sub></p>
 
   <p>
+    <a href="https://corvussoftware.github.io/.github/">Site officiel</a> ·
     <a href="#pour-commencer">Pour commencer</a> ·
     <a href="#nos-projets">Nos projets</a> ·
     <a href="#contribuer">Contribuer</a>
