@@ -196,7 +196,7 @@ def render() -> dict:
                 notes = '\n      <div class="footer-meta">' + "".join(f"<p>{escape(line)}</p>" for line in copy["home_notes"]) + "</div>"
             favicon = rel(route, "assets/corvus-mark.svg")
             header = header_template.substitute(
-                **navigation, navigation=escape(copy["navigation"]), languages=escape(copy["languages"]), menu=escape(copy["menu"])
+                **navigation, favicon=favicon, navigation=escape(copy["navigation"]), languages=escape(copy["languages"]), menu=escape(copy["menu"])
             ).rstrip()
             footer = footer_template.substitute(**navigation, favicon=favicon, footer=escape(copy["footer"]), notes=notes).rstrip()
             alternates = "\n".join(
@@ -244,7 +244,7 @@ def render() -> dict:
                     f'  <link rel="alternate" type="application/rss+xml" href="{escape(manifest["base_url"] + FEED_PATHS[lang])}" '
                     f'title="{escape(LABELS[lang]["feed"])}">'
                 ),
-                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, styles=styles,
+                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, styles=styles, font=rel(route, "assets/fonts/Geist-Variable.woff2"),
                 menu_script=f"{rel(route, script)}?v={versions[script]}", skip=escape(copy["skip"]),
                 header=header, body=body, footer=footer
             )

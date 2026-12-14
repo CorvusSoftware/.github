@@ -10,6 +10,10 @@ Aucun générateur ni JavaScript tiers n'est exécuté pour servir les pages.
 - **En-tête, navigation, pied de page et structure :** `site/templates/`.
 - **Page d’erreur bilingue :** `site/templates/404.html` génère `docs/404.html`. Elle reste hors du plan du site et ses liens partent de la racine du site, même sur une URL introuvable profonde.
 - **Images, styles et script du menu :** `docs/assets/`. Ces fichiers restent écrits à la main.
+- **Polices :** Geist et Geist Mono (OFL) dans `docs/assets/fonts/`, réduites au latin. Pour les régénérer depuis le paquet npm `geist` :
+  `fonttools varLib.instancer Geist-Variable.ttf wght=400:700 -o tmp.ttf`, puis
+  `pyftsubset tmp.ttf --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD" --layout-features='kern,liga,calt,tnum,ss01,zero,case' --flavor=woff2`.
+- **Charte graphique et conventions :** voir `CLAUDE.md` à la racine.
 
 Ne pas éditer directement les fichiers HTML générés dans `docs/`. Après une modification, régénérer les pages et le plan du site, puis inclure les sources et les fichiers générés dans le même commit :
 

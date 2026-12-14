@@ -55,7 +55,8 @@ Règles :
 ## 3. Charte graphique — « Observatoire »
 
 Esprit : un observatoire de nuit. Le grand corbeau et la lune ; calme, précis, technique.
-Un seul accent lumineux (la lune). Pas de dégradés criards, pas de néon, pas de glassmorphism.
+Un seul accent lumineux (la lune). Pas de dégradés criards, pas de néon, pas de glassmorphism
+(seul l’en-tête collant utilise un léger flou d’arrière-plan).
 
 ### Couleurs (tokens CSS dans `:root`, aucune couleur en dur ailleurs)
 
@@ -66,19 +67,23 @@ Un seul accent lumineux (la lune). Pas de dégradés criards, pas de néon, pas 
 | `--surface`     | `#10172a`  | cartes, panneaux                              |
 | `--surface-2`   | `#162038`  | survol, éléments surélevés                    |
 | `--line`        | `#24304a`  | bordures, séparateurs                         |
+| `--line-strong` | `#34436a`  | bordures de boutons, éléments actifs          |
 | `--text`        | `#eef2f8`  | texte principal                               |
-| `--muted`       | `#9aa8c0`  | texte secondaire (contraste ≥ 4.5:1 sur night)|
+| `--muted`       | `#9aa8c0`  | texte secondaire (≥ 6.7:1 sur toutes surfaces)|
+| `--faint`       | `#8190aa`  | métadonnées, licences (≥ 5:1 sur surface-2)   |
 | `--moon`        | `#dfe7f3`  | **accent unique** : CTA, liens actifs, focus  |
 | `--moon-warm`   | `#f2e6c8`  | halo lunaire, rares mises en valeur           |
 
 Teintes de pôle — **uniquement** pour de petits marqueurs (puce, filet, icône), jamais en aplat :
 `--pole-emu: #8fb8ff` (émulation) · `--pole-ai: #b9a6ff` (IA) · `--pole-sec: #7fd6c2` (sécurité).
 
-Contraste WCAG AA minimum pour tout texte ; focus visible `--moon` 2 px + offset.
+Contraste WCAG AA minimum pour tout texte ; focus visible `outline: 3px solid var(--moon)` + offset 3 px
+(valeur vérifiée par `tests/test_mobile_menu.py`).
 
 ### Typographie (auto-hébergée, `woff2`, `font-display: swap`, sous-ensemble latin)
 
-- **Titres et texte :** Geist (sans-serif technique). Graisses 400, 500, 650.
+- **Titres et texte :** Geist (sans-serif technique), fonte variable 400–700 dans `docs/assets/fonts/`
+  (licence OFL dans `OFL.txt`, sous-ensemble latin généré avec fontTools). Titres ≈ 620–640.
 - **Code, surtitres, métadonnées, numéros :** Geist Mono. Surtitres en capitales, `letter-spacing: .08em`.
 - Échelle fluide via `clamp()` : `--step--1` … `--step-5` (ratio ≈ 1.25). H1 accueil ≤ `--step-5`.
 - Mesure de lecture 60–72 caractères ; `text-wrap: balance` sur les titres, `pretty` sur les paragraphes.
@@ -93,7 +98,8 @@ Contraste WCAG AA minimum pour tout texte ; focus visible `--moon` 2 px + offset
 
 ### Motifs graphiques
 
-- Emblème : `docs/assets/raven.svg` (corbeau) + lune ; jamais déformés, jamais recolorés hors palette.
+- Emblème : l’illustration `docs/assets/raven-night.jpg` (+ variantes WebP 480/800/1200, ratio 4:3) sur l’accueil,
+  la 404 et les cartes de partage ; `corvus-mark.svg` pour le logo. Jamais déformés, jamais recolorés hors palette.
 - Ciel étoilé : SVG/CSS léger, statique par défaut ; scintillement/orbites animés **uniquement** sous
   `prefers-reduced-motion: no-preference`.
 - Icônes : SVG inline, trait 1.5 px, `currentColor`, `aria-hidden="true"`.
