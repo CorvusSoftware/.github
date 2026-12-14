@@ -8,9 +8,9 @@
 
   <p><strong>Des logiciels ouverts, modulaires et indépendants.</strong></p>
 
-  <p>Émulation rétro · Interopérabilité native · IA locale et recherche</p>
+  <p>Émulation rétro · Interopérabilité native · IA locale et recherche · Sécurité Discord</p>
 
-  <p><sub>Open-source retro emulation, native interoperability, local-first AI and language-model research.</sub></p>
+  <p><sub>Open-source retro emulation, native interoperability, local-first AI, language-model research and Discord security.</sub></p>
 
   <p>
     <a href="#pour-commencer">Pour commencer</a> ·
@@ -24,7 +24,7 @@
 
 ## Qui sommes-nous ?
 
-CorvusSoftware développe des logiciels open source pour l’émulation de consoles classiques et l’intelligence artificielle. Les moteurs, les interfaces et les applications sont documentés et peuvent évoluer séparément.
+CorvusSoftware développe des logiciels open source pour l’émulation de consoles classiques, l’intelligence artificielle et la sécurité des serveurs Discord. Les moteurs, les interfaces et les applications sont documentés et peuvent évoluer séparément.
 
 ## Pour commencer
 
@@ -49,6 +49,10 @@ CorvusSoftware développe des logiciels open source pour l’émulation de conso
 | :--- | :--- |
 | **[CorvusLLM](https://github.com/CorvusSoftware/CorvusLLM)** | Application d’IA personnelle en développement, conçue pour privilégier les modèles locaux GGUF et demander l’accord de l’utilisateur avant tout traitement distant. Le prototype de chat local a été testé sous Linux ; les versions mobiles restent à valider, et Companion et Work sont prévus. |
 | **[CorvusAI](https://github.com/CorvusSoftware/CorvusAI)** | Recherche en Python et PyTorch sur l’entraînement de modèles de langage sans poids préentraînés. CorvusBrain est le socle expérimental ; CorvusCode reste un projet d’assistant de programmation. |
+
+### Sécurité Discord
+
+**[cDefensor](https://github.com/CorvusSoftware/cDefensor)** est un projet de bot de sécurité pour les serveurs Discord, axé sur la protection, l’audit et la récupération. Le projet est en développement et aucun service n’est proposé à ce stade.
 
 ## Notre écosystème
 
