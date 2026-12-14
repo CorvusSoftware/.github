@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="490" viewBox="0 0 640 490">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#29394a" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#293b3f"/><stop offset="1" stop-color="#111923"/>
+    </radialGradient>
+    <linearGradient id="core" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#b2ec92"/><stop offset="1" stop-color="#486857"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="490" fill="url(#glow)"/>
+  <rect width="640" height="490" fill="url(#grid)" opacity=".8"/>
+  <path d="M44 76V39h36m480 0h36v37m0 338v37h-36m-480 0H44v-37" fill="none" stroke="#526372" stroke-width="1"/>
+  <g transform="translate(320 245)">
+    <circle r="167" fill="none" stroke="#4c6374" stroke-dasharray="2 8"/>
+    <circle r="114" fill="none" stroke="#486176"/>
+    <path d="M-225 0H225M0-202V202" fill="none" stroke="#405161" stroke-dasharray="3 7"/>
+    <ellipse rx="228" ry="76" transform="rotate(-27)" fill="none" stroke="#bce78e" stroke-width="1.25" opacity=".8"/>
+    <ellipse rx="222" ry="63" transform="rotate(32)" fill="none" stroke="#a4c9ff" stroke-width="1.25" opacity=".72"/>
+    <ellipse rx="178" ry="65" transform="rotate(86)" fill="none" stroke="#ffcd8d" stroke-width="1.25" opacity=".65"/>
+    <circle cx="-173" cy="111" r="13" fill="#192d1c" stroke="#aedb80"/>
+    <circle cx="-173" cy="111" r="5" fill="#cefc8f"/>
+    <circle cx="158" cy="118" r="13" fill="#16293a" stroke="#8ab7fa"/>
+    <circle cx="158" cy="118" r="5" fill="#a4c9ff"/>
+    <circle cx="19" cy="-167" r="13" fill="#3c3023" stroke="#e5b778"/>
+    <circle cx="19" cy="-167" r="5" fill="#ffcd8d"/>
+    <path d="M0-66 57-33v66L0 66-57 33v-66Z" fill="#19292a" stroke="#a5d69c" stroke-width="1.25"/>
+    <path d="M0-46 40-23 0 0-40-23Z" fill="#cefc8f"/>
+    <path d="M-40-23 0 0v46l-40-23Z" fill="url(#core)"/>
+    <path d="M0 0 40-23v46L0 46Z" fill="#486958"/>
+    <path d="M0-46 40-23v46L0 46-40 23v-46Z M-40-23 0 0 40-23M0 0v46" fill="none" stroke="#cefc8f" stroke-opacity=".7"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#acbdcb" letter-spacing="2">
+    <text x="64" y="66">CS / 01</text>
+    <text x="523" y="431">+ 03</text>
+  </g>
+</svg>
