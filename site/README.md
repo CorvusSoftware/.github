@@ -35,6 +35,20 @@ Vérifier la version, le statut de préversion, le fichier APK joint et les note
 Modifier `site/download.json`, puis régénérer le site. Les deux guides reprennent la même version et le même fichier.
 L’accueil pointe vers cet encadré dans la langue du visiteur.
 
+## Versions des projets
+
+Les fiches affichent la dernière release publique de chaque dépôt (préversions comprises) ou, à défaut,
+la version écrite dans ses sources (`declared_version` dans `site/projects.json`, par exemple
+`project(CorvusCore VERSION …)`). Le build lit uniquement le cache versionné `site/project-versions.json` :
+
+```sh
+python3 scripts/update_project_versions.py   # interroge GitHub et réécrit le cache
+python3 scripts/build_site.py
+```
+
+Le workflow **Project versions check** compare chaque lundi (et à la demande) ce cache avec GitHub et signale
+un écart dans son résumé, sans modifier le dépôt. `GITHUB_TOKEN` est utilisé s’il est défini.
+
 ## Journal et flux RSS
 
 Les sorties publiques sont décrites une seule fois dans `site/releases.json` : date réelle de publication UTC,
@@ -58,7 +72,8 @@ L’accueil utilise ses variantes WebP (480, 800 et 1 200 px) et garde
 la même illustration. En cas de remplacement, conserver le ratio 4:3 ou mettre à jour
 les dimensions indiquées dans le HTML.
 
-Modifier `site/cards.json` pour les libellés, les couleurs et les noms de fichier. Pour régénérer
+Modifier `site/cards.json` pour les libellés, les couleurs (teinte du pôle) et les noms de fichier ; chaque page
+de projet doit avoir sa carte (vérifié par les tests). Le libellé de pôle vient de `site/projects.json`. Pour régénérer
 les JPEG de partage (1200 × 630), lancer `python3 scripts/render_share_cards.py` après avoir installé
 les dépendances Chromium indiquées ci-dessous. Inclure les JPEG générés dans le commit.
 Le site publié ne charge pas Chromium ni d’outil tiers pour les afficher.

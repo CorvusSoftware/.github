@@ -4,29 +4,40 @@
   <meta charset="utf-8">
   <title>$project</title>
   <style>
+    @font-face { font-family: "Geist"; src: url("$font_sans") format("woff2"); font-weight: 400 700; }
+    @font-face { font-family: "Geist Mono"; src: url("$font_mono") format("woff2"); font-weight: 400 700; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main {
-      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-      gap: 48px; align-items: center; width: 1200px; height: 630px; padding: 64px;
-      background: radial-gradient(ellipse at 86% 22%, #293955, transparent 62%), #0a0e17;
-      color: #f1f5fb; border: 1px solid #394b67; font-family: system-ui, sans-serif;
+      position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: 48px; align-items: center; width: 1200px; height: 630px; padding: 64px; overflow: hidden;
+      background:
+        radial-gradient(ellipse 620px 420px at 90% 8%, #f2e6c81c, transparent 70%),
+        radial-gradient(ellipse 700px 460px at 0% 110%, #13203a, transparent 75%),
+        #0a0e18;
+      color: #eef2f8; font-family: "Geist", system-ui, sans-serif;
     }
-    .brand { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; }
-    .brand img { width: 49px; height: 49px; }
-    .accent { width: 88px; height: 4px; background: $accent; margin-top: 58px; border-radius: 2px; }
-    h1 { font-size: 77px; line-height: 1.02; letter-spacing: -4px; margin: 25px 0 16px; }
-    p { margin: 0; color: $accent; max-width: 485px; font-size: 30px; line-height: 1.25; }
-    .generic h1 { font-size: 64px; }
-    .generic p { font: 650 17px/1.35 ui-monospace, monospace; }
-    .raven { width: 100%; height: auto; border: 1px solid #53688a; border-radius: 18px; box-shadow: 0 22px 65px #070b17; }
+    main::after { content: ""; position: absolute; inset: 0; border: 1px solid #24304a; pointer-events: none; }
+    .brand { display: flex; align-items: center; gap: 14px; font-size: 25px; font-weight: 640; letter-spacing: -.5px; }
+    .brand img { width: 52px; height: 52px; }
+    .pole {
+      display: flex; align-items: center; gap: 12px; margin-top: 64px;
+      color: $accent; font: 500 18px/1.4 "Geist Mono", monospace; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .pole::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: $accent; box-shadow: 0 0 0 5px #ffffff10, 0 0 18px $accent; }
+    h1 { font-size: 80px; font-weight: 640; line-height: 1; letter-spacing: -4px; margin: 20px 0 18px; }
+    p { margin: 0; color: #9aa8c0; max-width: 500px; font-size: 29px; line-height: 1.3; text-wrap: balance; }
+    .generic h1 { font-size: 66px; }
+    .long h1 { font-size: 62px; letter-spacing: -3px; }
+    .generic p { color: #dfe7f3; font: 500 18px/1.4 "Geist Mono", monospace; letter-spacing: .5px; }
+    .raven { width: 100%; height: auto; border: 1px solid #34436a; border-radius: 20px; box-shadow: 0 24px 70px #000c, 0 0 90px -30px #f2e6c866; }
   </style>
 </head>
 <body>
   <main class="$layout">
     <div>
-      <div class="brand"><img src="$logo" alt="">$brand_label</div>
-      <div class="accent"></div>
+      <div class="brand"><img src="$logo" alt="">CorvusSoftware</div>
+      <div class="pole">$pole</div>
       <h1>$project</h1>
       <p>$label</p>
     </div>

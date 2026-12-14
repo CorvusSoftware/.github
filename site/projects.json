@@ -50,6 +50,10 @@
       "summary": {
         "fr": "Moteurs C++20",
         "en": "C++20 cores"
+      },
+      "declared_version": {
+        "path": "CMakeLists.txt",
+        "pattern": "^project\\(CorvusCore VERSION ([0-9.]+)"
       }
     },
     "CorvusAPI": {
@@ -58,6 +62,10 @@
       "summary": {
         "fr": "Interface C",
         "en": "C interface"
+      },
+      "declared_version": {
+        "path": "CMakeLists.txt",
+        "pattern": "^project\\(CorvusAPI VERSION ([0-9.]+)"
       }
     },
     "CorvusRepository": {
@@ -82,6 +90,10 @@
       "summary": {
         "fr": "Recherche expérimentale",
         "en": "Experimental research"
+      },
+      "declared_version": {
+        "path": "pyproject.toml",
+        "pattern": "^version = \\\"([0-9.]+)\\\""
       }
     },
     "cDefensor": {

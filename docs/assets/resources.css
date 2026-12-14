@@ -277,6 +277,7 @@
     font: 500 var(--step--1)/1.5 var(--font-mono);
   }
   .project-facts li:not(:has(.project-state)) { padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 99px; }
+  .project-version a { color: var(--text); text-decoration-color: var(--moon-line); }
   .project-hero .project-license { margin-top: var(--space-3); }
   .project-hero .actions { margin-top: var(--space-5); }
 

@@ -13,12 +13,14 @@ site/                 SOURCES — on édite ici
   pages/{fr,en}/      contenu <main> seul, un fichier par page et par langue
   templates/          page.html, header.html, footer.html, 404.html, share-card.html…
   projects.json       pôles et projets (source unique du menu « Projets », du pied de page et des fiches)
+  project-versions.json cache des versions (dernière release ou version déclarée), écrit par
+                      scripts/update_project_versions.py, jamais par le build
   *.json              autres données : releases, download, cards, project-licenses
 scripts/build_site.py générateur (Python 3.12, bibliothèque standard uniquement)
 docs/                 SORTIE publiée — HTML généré, ne jamais éditer à la main
   assets/             CSS, JS, SVG, images, polices : écrits à la main, versionnés
 tests/                tests Python + Playwright (Chromium)
-.github/workflows/    site-checks, github-links, retro-release-check
+.github/workflows/    site-checks, github-links, retro-release-check, project-versions (contrôle en lecture seule)
 ```
 
 Règles :
@@ -100,7 +102,9 @@ Contraste WCAG AA minimum pour tout texte ; focus visible `outline: 3px solid va
 ### Motifs graphiques
 
 - Emblème : l’illustration `docs/assets/raven-night.jpg` (+ variantes WebP 480/800/1200, ratio 4:3) sur l’accueil,
-  la 404 et les cartes de partage ; `corvus-mark.svg` pour le logo. Jamais déformés, jamais recolorés hors palette.
+  la 404 et les cartes de partage. Logo : tête de corbeau vectorisée dans `corvus-mark.svg` (tuile aux coins arrondis
+  `--surface-2` + filet `--line-strong`, tracé `--text`), utilisé pour le favicon, l’en-tête, le pied de page et les cartes ;
+  `apple-touch-icon.png` (180 px, fond plein, iOS arrondit lui-même). Jamais déformés, jamais recolorés hors palette.
 - Ciel étoilé : SVG/CSS léger, statique par défaut ; scintillement/orbites animés **uniquement** sous
   `prefers-reduced-motion: no-preference`.
 - Icônes : SVG inline, trait 1.5 px, `currentColor`, `aria-hidden="true"`.
@@ -129,7 +133,9 @@ Trois pôles, chaque projet a sa fiche dédiée dans les deux langues :
 Une fiche projet (layout `project`, `site/pages/{fr,en}/<clé>.html`) suit toujours le même gabarit : en-tête (pôle, nom, accroche, statut, licence, lien dépôt),
 « À quoi ça sert », « Comment ça s'articule » (liens vers les projets voisins), « Démarrer », « Contribuer ».
 Sections aux `id` fixes `usage`, `architecture`, `start`, `contribute` ; marqueurs de build `{{license:Nom}}`,
-`{{pole_nav:Nom}}` (projets voisins générés depuis `projects.json`) et `{{arrow}}` (icône de lien externe).
+`{{pole_nav:Nom}}` (projets voisins générés depuis `projects.json`), `{{version:Nom}}` (un `<li>` de `.project-facts` :
+dernière release publique, sinon version déclarée « non publiée », sinon rien) et `{{arrow}}` (icône de lien externe).
+Chaque fiche a sa carte de partage (`site/cards.json`, accent = teinte du pôle, `scripts/render_share_cards.py`).
 Composants : `.project-hero`, `.project-facts`, `.engine-list`, `.key-points`, `.stack-diagram` (couche courante
 `.is-current`), `.relation-grid`, `.code-block`, `.project-caveat`, `.project-note`. Un état d’avancement daté
 (projets sans version publiée : CorvusLLM, cDefensor) se place dans `#usage` : `h3.project-subtitle` +

@@ -1,0 +1,52 @@
+{
+  "CorvusRetro": {
+    "release": {
+      "tag": "v0.24.0",
+      "prerelease": true,
+      "published_at": "2026-11-05T11:14:15Z",
+      "url": "https://github.com/CorvusSoftware/CorvusRetro/releases/tag/v0.24.0"
+    },
+    "declared": null
+  },
+  "CorvusCore": {
+    "release": null,
+    "declared": {
+      "version": "0.16.0",
+      "file": "CMakeLists.txt",
+      "ref": "main"
+    }
+  },
+  "CorvusAPI": {
+    "release": null,
+    "declared": {
+      "version": "0.1.0",
+      "file": "CMakeLists.txt",
+      "ref": "main"
+    }
+  },
+  "CorvusRepository": {
+    "release": {
+      "tag": "v0.16.0",
+      "prerelease": false,
+      "published_at": "2026-11-04T23:17:51Z",
+      "url": "https://github.com/CorvusSoftware/CorvusRepository/releases/tag/v0.16.0"
+    },
+    "declared": null
+  },
+  "CorvusLLM": {
+    "release": null,
+    "declared": null
+  },
+  "CorvusAI": {
+    "release": null,
+    "declared": {
+      "version": "0.1.0",
+      "file": "pyproject.toml",
+      "ref": "main"
+    }
+  },
+  "cDefensor": {
+    "release": null,
+    "declared": null
+  }
+}

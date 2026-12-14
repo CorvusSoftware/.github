@@ -142,6 +142,38 @@ ARROW_ICON = (
     '<svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" '
     'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 )
+VERSION_LABELS = {
+    "fr": {"release": "Version", "prerelease": "Préversion", "unreleased": "Version {version}, non publiée"},
+    "en": {"release": "Release", "prerelease": "Prerelease", "unreleased": "Version {version}, unreleased"},
+}
+
+
+def load_versions(projects: dict) -> dict:
+    """Cache written by scripts/update_project_versions.py; the build itself never calls GitHub."""
+    versions = json.loads(read(SITE / "project-versions.json"))
+    if set(versions) != set(projects["projects"]):
+        raise ValueError("site/project-versions.json must list exactly the projects of site/projects.json")
+    for name, entry in versions.items():
+        release = entry.get("release")
+        if release and not release["url"].startswith(f"{GITHUB_ORG}/{projects['projects'][name]['repo']}/releases/tag/"):
+            raise ValueError(f"Unexpected release URL for {name}")
+    return versions
+
+
+def version_fact(versions: dict, name: str, lang: str) -> str:
+    """One <li> for .project-facts: latest public release, else the version declared in the repository."""
+    if name not in versions:
+        raise ValueError(f"Unknown project in version marker: {name}")
+    entry, labels = versions[name], VERSION_LABELS[lang]
+    if entry["release"]:
+        release = entry["release"]
+        label = labels["prerelease" if release["prerelease"] else "release"]
+        return f'<li class="project-version"><a href="{escape(release["url"])}">{label} {escape(release["tag"])}</a></li>'
+    if entry["declared"]:
+        return f'<li class="project-version">{escape(labels["unreleased"].format(version=entry["declared"]["version"]))}</li>'
+    return ""
+
+
 POLE_NAV_LABELS = {
     "fr": {"title": "Dans le même pôle", "others": "Les autres pôles", "nav": "Autres projets CorvusSoftware"},
     "en": {"title": "In the same area", "others": "Other areas", "nav": "Other CorvusSoftware projects"},
@@ -329,6 +361,7 @@ def render() -> dict:
     news_items = releases(SITE)
     cards = json.loads(read(SITE / "cards.json"))
     projects = load_projects(manifest)
+    project_versions = load_versions(projects)
     year = max(item["published_at"][:4] for item in news_items) if news_items else "2026"
     for key, page in manifest["pages"].items():
         for lang, info in page["translations"].items():
@@ -381,6 +414,10 @@ def render() -> dict:
                 lambda marker: project_license(licenses, marker[1], lang), body
             )
             body = re.sub(
+                r"\{\{version:([A-Za-z0-9]+)\}\}",
+                lambda marker: version_fact(project_versions, marker[1], lang), body
+            )
+            body = re.sub(
                 r"\{\{pole_nav:([A-Za-z0-9]+)\}\}",
                 lambda marker: pole_nav(manifest, projects, marker[1], key, lang, route), body
             ).replace("{{arrow}}", ARROW_ICON)
@@ -398,7 +435,7 @@ def render() -> dict:
                     f'  <link rel="alternate" type="application/rss+xml" href="{escape(manifest["base_url"] + FEED_PATHS[lang])}" '
                     f'title="{escape(LABELS[lang]["feed"])}">'
                 ),
-                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, styles=styles, font=rel(route, "assets/fonts/Geist-Variable.woff2"),
+                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, touch_icon=rel(route, "assets/apple-touch-icon.png"), styles=styles, font=rel(route, "assets/fonts/Geist-Variable.woff2"),
                 menu_script=f"{rel(route, script)}?v={versions[script]}", skip=escape(copy["skip"]),
                 header=header, body=body, footer=footer
             )

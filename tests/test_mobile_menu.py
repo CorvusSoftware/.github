@@ -211,7 +211,8 @@ def check_share_cards_and_news(browser, base):
     page = browser.new_page(viewport={"width": 390, "height": 800})
     route(page, base)
     try:
-        cards = {"guide": "corvusretro", "llm": "corvusllm", "defender": "cdefensor"}
+        cards = {key: card["slug"] for key, card in json.loads((ROOT / "site" / "cards.json").read_text(encoding="utf-8")).items()}
+        assert {info["page"] for info in PROJECTS["projects"].values()} <= set(cards), "Every project page needs a share card"
         origin = CONFIG["base_url"]
         for lang, label in (("fr", "S’abonner aux sorties (RSS)"), ("en", "Subscribe to releases (RSS)")):
             page.goto(href(base, "news", lang))

@@ -2,7 +2,7 @@
   "guide": {
     "name": "CorvusRetro",
     "slug": "corvusretro",
-    "accent": "#c0adff",
+    "accent": "#8fb8ff",
     "labels": {
       "fr": "Émulation rétro sur Android",
       "en": "Retro emulation on Android"
@@ -11,7 +11,7 @@
   "llm": {
     "name": "CorvusLLM",
     "slug": "corvusllm",
-    "accent": "#9cd5ff",
+    "accent": "#b9a6ff",
     "labels": {
       "fr": "Chat local avec des modèles GGUF",
       "en": "Local chat with GGUF models"
@@ -20,10 +20,46 @@
   "defender": {
     "name": "cDefensor",
     "slug": "cdefensor",
-    "accent": "#e6b5d7",
+    "accent": "#7fd6c2",
     "labels": {
       "fr": "Sécurité et revue des incidents Discord",
       "en": "Discord security and incident review"
+    }
+  },
+  "core": {
+    "name": "CorvusCore",
+    "slug": "corvuscore",
+    "accent": "#8fb8ff",
+    "labels": {
+      "fr": "Moteurs Game Boy, GBC et GBA en C++20",
+      "en": "Game Boy, GBC and GBA cores in C++20"
+    }
+  },
+  "api": {
+    "name": "CorvusAPI",
+    "slug": "corvusapi",
+    "accent": "#8fb8ff",
+    "labels": {
+      "fr": "Interface C entre cœurs et frontends",
+      "en": "C interface between cores and frontends"
+    }
+  },
+  "repository": {
+    "name": "CorvusRepository",
+    "slug": "corvusrepository",
+    "accent": "#8fb8ff",
+    "labels": {
+      "fr": "Distribution indépendante des cœurs",
+      "en": "Independent core distribution"
+    }
+  },
+  "ai": {
+    "name": "CorvusAI",
+    "slug": "corvusai",
+    "accent": "#b9a6ff",
+    "labels": {
+      "fr": "Recherche sur un modèle de langage indépendant",
+      "en": "Research on an independent language model"
     }
   }
 }
