@@ -20,7 +20,7 @@
       "legal": "Mentions légales",
       "social_alt": "CorvusSoftware, carte de partage illustrée par un grand corbeau sur fond bleu nuit.",
       "home_notes": [
-        "Les licences varient selon le dépôt. Consultez le fichier LICENSE de chaque projet.",
+        "Les licences publiées sont indiquées sur les fiches des projets.",
         "Aucun jeu commercial, ROM ou BIOS protégé n’est fourni. CorvusSoftware n’est pas affilié à Nintendo."
       ]
     },
@@ -42,7 +42,7 @@
       "legal": "Legal notice",
       "social_alt": "CorvusSoftware share card with a common raven against a midnight-blue background.",
       "home_notes": [
-        "Licenses vary by repository. See the LICENSE file in each project.",
+        "Published licenses are shown on the project cards.",
         "No commercial games, ROMs or protected BIOS files are provided. CorvusSoftware is not affiliated with Nintendo."
       ]
     }

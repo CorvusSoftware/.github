@@ -197,3 +197,11 @@
     overflow-wrap: anywhere;
   }
 }
+
+.project-license { margin-top: .65rem; color: var(--muted); font-size: .85rem; }
+.card .project-license { font-size: .83rem; }
+.project-license a { color: var(--bright); text-underline-offset: .23em; }
+.guide-doc-version { font-size: .83rem; }
+.faq-answer { scroll-margin-top: 3.75rem; }
+.faq-permalink { margin-top: .72rem; color: var(--bright); font-size: .85rem; }
+.faq-permalink a { text-underline-offset: .22em; }

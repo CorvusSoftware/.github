@@ -81,6 +81,20 @@ ne stocke ni n’envoie le contenu d’un signalement ; le visiteur le remplit e
 le publie lui-même sur GitHub si nécessaire. Les liens vers les tickets déjà ouverts
 restent disponibles.
 
+## Licences, documentation et liens vers la FAQ
+
+La liste `site/project-licenses.json` est partagée par les deux accueils et les fiches
+des projets qui ont une page dédiée. Les valeurs correspondent aux fichiers publics
+des dépôts GitHub ; `null` signifie qu’aucune licence n’est indiquée et n’ajoute aucun lien.
+
+Dans `site/download.json`, ne renseigner `docs_tag` qu’après avoir vérifié que `docs/navigation.md`
+et `docs/individual-cores.md` existent au même tag que l’APK. Sans cette information, le guide
+identifie les liens vers la branche principale comme de la documentation de développement.
+
+Un lien direct de FAQ pointe vers le bloc de réponse à l’intérieur de `<details>`, et non vers
+la question : le navigateur ouvre la réponse en suivant le fragment, sans script.
+Conserver les identifiants `faq-no-core`, `faq-game-missing` et `faq-save-state` dans les deux langues.
+
 ## Vérifications automatiques
 
 Le workflow **Site checks** vérifie que les pages générées sont à jour, les liens internes et les ancres existent, et le plan du site correspond exactement aux pages traduites. Il teste aussi la navigation tactile et clavier, le raccourci vers le contenu, le téléchargement et la page 404 dans Chromium, en local. Il ne modifie pas les paramètres de publication GitHub Pages et ne vérifie pas la disponibilité permanente des sites externes.

@@ -148,6 +148,29 @@ def sitemap(manifest: dict) -> str:
     return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" + ET.tostring(root, encoding="unicode") + "\n"
 
 
+def project_license(licenses: dict, repo: str, lang: str) -> str:
+    entry = licenses[repo]
+    if entry is None:
+        text = "Licence non indiquée" if lang == "fr" else "License not listed"
+    else:
+        prefix = "Licence" if lang == "fr" else "License"
+        url = escape(f'https://github.com/CorvusSoftware/{repo}/blob/{entry["path"]}')
+        label = escape(entry["label"])
+        separator = " : " if lang == "fr" else ": "
+        text = f'{prefix}{separator}<a href="{url}" aria-label="{prefix} {repo}: {label}">{label}</a>'
+    return f'<p class="project-license">{text}</p>'
+
+
+def guide_doc_note(tag: str | None, lang: str) -> str:
+    if tag:
+        text = f"Documentation CorvusRetro : {tag}." if lang == "fr" else f"CorvusRetro documentation: {tag}."
+    elif lang == "fr":
+        text = "Documentation de développement : elle peut différer de l’APK."
+    else:
+        text = "Development documentation: it may differ from the APK."
+    return f'<p class="guide-doc-version">{escape(text)}</p>'
+
+
 def render() -> dict:
     manifest = load_manifest()
     template, header_template, footer_template = [
@@ -156,6 +179,10 @@ def render() -> dict:
     outputs = {}
     versions = asset_versions()
     tag_name, apk = featured_download(SITE)
+    licenses = json.loads(read(SITE / "project-licenses.json"))
+    docs_tag = json.loads(read(SITE / "download.json")).get("docs_tag")
+    if docs_tag is not None and docs_tag != tag_name:
+        raise ValueError("docs_tag must match the featured APK tag, or be removed if the docs are unverified")
     news_items = releases(SITE)
     cards = json.loads(read(SITE / "cards.json"))
     for key, page in manifest["pages"].items():
@@ -188,6 +215,9 @@ def render() -> dict:
                 body = body.replace("{{version}}", escape(tag_name[1:])).replace(
                     "{{apk_url}}", escape(f"{RETRO_RELEASES}download/{tag_name}/{apk}")
                 ).replace("{{tag_url}}", escape(f"{RETRO_RELEASES}tag/{tag_name}"))
+                body = body.replace("{{guide_doc_ref}}", escape(docs_tag or "main")).replace(
+                    "{{guide_doc_version}}", guide_doc_note(docs_tag, lang)
+                )
             if key == "news":
                 body = body.replace("{{release_items}}", release_items(SITE, news_items, lang)).replace(
                     "{{feed_url}}", escape(rel(route, FEED_PATHS[lang]))
@@ -196,6 +226,10 @@ def render() -> dict:
                 draft = read(SITE / "feedback" / f"corvusretro-{lang}.md")
                 issue_url = "https://github.com/CorvusSoftware/CorvusRetro/issues/new?" + urlencode({"body": draft})
                 body = body.replace("{{retro_issue_url}}", escape(issue_url))
+            body = re.sub(
+                r"\{\{license:([A-Za-z0-9]+)\}\}",
+                lambda marker: project_license(licenses, marker[1], lang), body
+            )
             if "{{" in body:
                 raise ValueError(f"Unresolved page template marker: {lang}/{key}")
             main = re.fullmatch(r'(\s*<main\b[^>]*\sid="main"[^>]*)(>[\s\S]*</main>)', body)

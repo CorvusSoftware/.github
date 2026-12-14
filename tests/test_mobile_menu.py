@@ -299,6 +299,52 @@ def check_entry_paths_and_draft(browser, base):
             page.close()
 
 
+def check_repository_licenses_and_faq_links(browser, base):
+    licenses = json.loads((ROOT / "site" / "project-licenses.json").read_text(encoding="utf-8"))
+    download = json.loads((ROOT / "site" / "download.json").read_text(encoding="utf-8"))
+    ref = download.get("docs_tag") or "main"
+    for lang, width in (("fr", 390), ("en", 1280)):
+        page = browser.new_page(viewport={"width": width, "height": 800}, reduced_motion="reduce",
+                                java_script_enabled=False)
+        route(page, base)
+        try:
+            page.goto(href(base, "home", lang))
+            cards = page.locator(".card")
+            expect(cards.locator(".project-license")).to_have_count(len(licenses))
+            for repo, license in licenses.items():
+                card = cards.filter(has=page.get_by_role("heading", name=repo, exact=True))
+                row = card.locator(".project-license")
+                expect(row).to_have_count(1)
+                if license is None:
+                    expect(row).to_have_text("Licence non indiquée" if lang == "fr" else "License not listed")
+                    expect(row.locator("a")).to_have_count(0)
+                else:
+                    expect(row.get_by_role("link")).to_have_attribute(
+                        "href", f'https://github.com/CorvusSoftware/{repo}/blob/{license["path"]}'
+                    )
+                    expect(row.get_by_role("link")).to_contain_text(license["label"])
+
+            guide = href(base, "guide", lang)
+            for anchor in ("faq-no-core", "faq-game-missing", "faq-save-state"):
+                # Go through a different document so the next navigation starts with all answers closed.
+                page.goto(href(base, "home", lang))
+                page.goto(f"{guide}#{anchor}")
+                answer = page.locator(f".faq-answer[id='{anchor}']")
+                expect(answer).to_be_visible()
+                expect(answer).to_be_in_viewport()
+                expect(answer.locator("xpath=..")).to_have_attribute("open", "")
+                expect(answer.locator(".faq-permalink a")).to_have_attribute("href", f"#{anchor}")
+            for doc in ("individual-cores.md", "navigation.md"):
+                link = page.locator(f'a[href$="/docs/{doc}"]')
+                expect(link).to_have_count(2)
+                for anchor in link.all():
+                    expect(anchor).to_have_attribute(
+                        "href", f"https://github.com/CorvusSoftware/CorvusRetro/blob/{ref}/docs/{doc}"
+                    )
+        finally:
+            page.close()
+
+
 def main():
     executable = os.getenv("CHROMIUM_EXECUTABLE")
     options = {"executable_path": executable} if executable else {}
@@ -312,9 +358,10 @@ def main():
             check_share_cards_and_news(browser, base)
             check_screenshot_tour(browser, base)
             check_entry_paths_and_draft(browser, base)
+            check_repository_licenses_and_faq_links(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, entry paths and issue draft")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, entry paths, issue draft, licenses and FAQ permalinks")
 
 
 if __name__ == "__main__":

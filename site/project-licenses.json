@@ -1,0 +1,9 @@
+{
+  "CorvusRetro": {"label": "AGPL v3", "path": "main/LICENSE"},
+  "CorvusCore": {"label": "AGPL v3", "path": "main/LICENSE"},
+  "CorvusAPI": {"label": "MIT", "path": "main/LICENSE"},
+  "CorvusRepository": {"label": "MIT", "path": "main/LICENSE"},
+  "CorvusLLM": {"label": "AGPL v3", "path": "main/LICENSE"},
+  "CorvusAI": {"label": "AGPL v3", "path": "main/LICENSE"},
+  "cDefensor": null
+}
