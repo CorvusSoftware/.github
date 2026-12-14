@@ -28,31 +28,52 @@
   <main class="wrap info-page" id="main">
     <article aria-labelledby="page-title">
       <nav class="breadcrumb" aria-label="Emplacement de la page"><a href="../">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Mentions légales</span></nav>
-      <h1 id="page-title">Mentions légales</h1>
-      <p class="lead">Informations sur l’édition et l’hébergement du site vitrine de CorvusSoftware.</p>
-      <p class="info-date"><time datetime="2026-12-14">Mis à jour le 14 décembre 2026</time></p>
-      <section aria-labelledby="section-1">
-        <h2 id="section-1">Édition</h2>
-        <p>Ce site présente les projets open source de <a href="https://github.com/CorvusSoftware">l’organisation GitHub CorvusSoftware</a>.</p>
-      </section>
-      <section aria-labelledby="section-2">
-        <h2 id="section-2">Hébergement</h2>
-        <p><strong>GitHub Pages, GitHub, Inc.</strong><br>88 Colin P. Kelly Jr. St.<br>San Francisco, CA 94107<br>États-Unis</p><p><a href="https://support.github.com/">Assistance GitHub</a> · <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Coordonnées publiées par GitHub</a></p>
-      </section>
-      <section aria-labelledby="section-3">
-        <h2 id="section-3">Licences et marques</h2>
-        <p>Chaque projet est distribué selon la licence indiquée dans son dépôt. Consultez le fichier <code>LICENSE</code> correspondant avant de réutiliser le code. CorvusSoftware ne fournit ni jeux commerciaux, ni ROM, ni BIOS protégés et n’est pas affilié à Nintendo.</p>
-      </section>
-      <section aria-labelledby="section-4">
-        <h2 id="section-4">Contact à propos du site</h2>
-        <p>Pour signaler une erreur sur ce site, utilisez les <a href="https://github.com/CorvusSoftware/.github/issues">tickets du dépôt du site</a>. Ils sont publics : n’y publiez aucune information personnelle ou confidentielle.</p>
-      </section>
+      <div class="info-header">
+        <p class="overline">Informations du site</p>
+        <h1 id="page-title">Mentions légales</h1>
+        <p class="lead">Informations sur l’édition et l’hébergement du site vitrine de CorvusSoftware.</p>
+        <p class="info-date"><time datetime="2026-12-14">Mis à jour le 14 décembre 2026</time></p>
+      </div>
+      <div class="info-layout">
+        <nav class="info-toc" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">Sur cette page</h2>
+          <ol>
+            <li><a href="#section-1"><span class="info-num" aria-hidden="true">01</span>Édition</a></li>
+            <li><a href="#section-2"><span class="info-num" aria-hidden="true">02</span>Hébergement</a></li>
+            <li><a href="#section-3"><span class="info-num" aria-hidden="true">03</span>Licences et marques</a></li>
+            <li><a href="#section-4"><span class="info-num" aria-hidden="true">04</span>Contact à propos du site</a></li>
+          </ol>
+        </nav>
+        <div class="info-content">
+          <section aria-labelledby="section-1">
+            <h2 id="section-1"><span class="info-num" aria-hidden="true">01</span><span>Édition</span></h2>
+            <p>Ce site présente les projets open source de <a href="https://github.com/CorvusSoftware">l’organisation GitHub CorvusSoftware</a>.</p>
+          </section>
+          <section aria-labelledby="section-2">
+            <h2 id="section-2"><span class="info-num" aria-hidden="true">02</span><span>Hébergement</span></h2>
+            <address class="host-address"><strong>GitHub Pages, GitHub, Inc.</strong><br>88 Colin P. Kelly Jr. St.<br>San Francisco, CA 94107<br>États-Unis</address><p><a href="https://support.github.com/">Assistance GitHub</a> · <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Coordonnées publiées par GitHub</a></p>
+          </section>
+          <section aria-labelledby="section-3">
+            <h2 id="section-3"><span class="info-num" aria-hidden="true">03</span><span>Licences et marques</span></h2>
+            <p>Chaque projet est distribué selon la licence indiquée dans son dépôt. Consultez le fichier <code>LICENSE</code> correspondant avant de réutiliser le code. CorvusSoftware ne fournit ni jeux commerciaux, ni ROM, ni BIOS protégés et n’est pas affilié à Nintendo.</p>
+          </section>
+          <section aria-labelledby="section-4">
+            <h2 id="section-4"><span class="info-num" aria-hidden="true">04</span><span>Contact à propos du site</span></h2>
+            <p>Pour signaler une erreur sur ce site, utilisez les <a href="https://github.com/CorvusSoftware/.github/issues">tickets du dépôt du site</a>. Ils sont publics : n’y publiez aucune information personnelle ou confidentielle.</p>
+          </section>
+        </div>
+      </div>
     </article>
   </main>
-  <footer>
-    <div class="foot wrap">
-      <a href="../">CorvusSoftware</a>
-      <nav class="foot-links" aria-label="Informations du site"><a href="../confidentialite/">Politique de confidentialité</a></nav>
+  <footer class="site-footer">
+    <div class="wrap footer-frame">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="../"><img src="../assets/favicon.svg" width="32" height="32" alt="">CorvusSoftware</a>
+        <nav class="footer-nav" aria-label="Informations du site">
+          <a href="../confidentialite/">Confidentialité</a>
+          <a href="./" aria-current="page">Mentions légales</a>
+        </nav>
+      </div>
     </div>
   </footer>
 </body>
