@@ -305,7 +305,7 @@ def social_tags(manifest: dict, lang: str, page: dict, url: str, card: dict | No
 
 
 def asset_versions() -> dict:
-    names = ("site.css", "resources.css", "navigation.css", "menu.js")
+    names = ("site.css", "resources.css", "navigation.css", "menu.js", "corvus-mark.svg", "apple-touch-icon.png")
     return {f"assets/{name}": sha256((DOCS / "assets" / name).read_bytes()).hexdigest()[:10] for name in names}
 
 
@@ -370,7 +370,7 @@ def render() -> dict:
             canonical = manifest["base_url"] + route
             navigation = nav_links(manifest, projects, key, lang, route)
             notes = "".join(f"<p>{escape(line)}</p>" for line in copy["home_notes"])
-            favicon = rel(route, "assets/corvus-mark.svg")
+            favicon = rel(route, "assets/corvus-mark.svg") + "?v=" + versions["assets/corvus-mark.svg"]
             header = header_template.substitute(
                 **navigation, favicon=favicon, navigation=escape(copy["navigation"]), languages=escape(copy["languages"]),
                 menu=escape(copy["menu"]), github=GITHUB_ORG, github_label=escape(copy["github"]), github_icon=GITHUB_ICON
@@ -435,7 +435,7 @@ def render() -> dict:
                     f'  <link rel="alternate" type="application/rss+xml" href="{escape(manifest["base_url"] + FEED_PATHS[lang])}" '
                     f'title="{escape(LABELS[lang]["feed"])}">'
                 ),
-                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, touch_icon=rel(route, "assets/apple-touch-icon.png"), styles=styles, font=rel(route, "assets/fonts/Geist-Variable.woff2"),
+                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, touch_icon=rel(route, "assets/apple-touch-icon.png") + "?v=" + versions["assets/apple-touch-icon.png"], styles=styles, font=rel(route, "assets/fonts/Geist-Variable.woff2"),
                 menu_script=f"{rel(route, script)}?v={versions[script]}", skip=escape(copy["skip"]),
                 header=header, body=body, footer=footer
             )
@@ -446,7 +446,8 @@ def render() -> dict:
         for lang, info in manifest["pages"][key]["translations"].items()
     }
     outputs[DOCS / "404.html"] = Template(read(SITE / "templates" / "404.html")).substitute(
-        base_path=escape(base_path), site_css=versions["assets/site.css"], **recovery_links
+        base_path=escape(base_path), site_css=versions["assets/site.css"],
+        mark=versions["assets/corvus-mark.svg"], touch=versions["assets/apple-touch-icon.png"], **recovery_links
     )
     for lang, path in FEED_PATHS.items():
         outputs[DOCS / path] = rss(manifest, news_items, lang)
