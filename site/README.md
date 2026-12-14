@@ -46,6 +46,12 @@ sans activité sur un dépôt public ; relancer ou réactiver le workflow depuis
 
 ## Cartes de partage des projets
 
+L’illustration principale du grand corbeau est une image générée, sans texte incrusté.
+L’accueil utilise ses variantes WebP (480, 800 et 1 200 px) et garde
+`docs/assets/raven-night.jpg` comme repli. La 404 et les cartes de partage réutilisent
+la même illustration. En cas de remplacement, conserver le ratio 4:3 ou mettre à jour
+les dimensions indiquées dans le HTML.
+
 Modifier `site/cards.json` pour les libellés, les couleurs et les noms de fichier. Pour régénérer
 les JPEG de partage (1200 × 630), lancer `python3 scripts/render_share_cards.py` après avoir installé
 les dépendances Chromium indiquées ci-dessous. Inclure les JPEG générés dans le commit.

@@ -183,7 +183,7 @@ def check_error_page(browser, base):
             expect(page.get_by_role("heading", name="404")).to_be_visible()
             expect(page.get_by_role("heading", name="Le corbeau a perdu la piste.")).to_be_visible()
             expect(page.get_by_role("heading", name="The raven lost the trail.")).to_be_visible()
-            expect(page.locator(".error-art img")).to_have_attribute("src", f"/{MOUNT}/assets/raven.svg")
+            expect(page.locator(".error-art img")).to_have_attribute("src", f"/{MOUNT}/assets/raven-night.jpg")
             assert page.locator(".error-art img").evaluate("(e) => e.complete && e.naturalWidth > 0")
             assert page.locator("body").evaluate("(e) => e.scrollWidth <= innerWidth")
             page.get_by_role("link", name=label, exact=True).click()
@@ -251,7 +251,7 @@ def check_screenshot_tour(browser, base):
             page.close()
 
 
-def check_observatory_and_draft(browser, base):
+def check_raven_home_and_draft(browser, base):
     statuses = {
         "fr": ("Préversion", "Prototype", "En développement"),
         "en": ("Prerelease", "Prototype", "In development"),
@@ -263,10 +263,12 @@ def check_observatory_and_draft(browser, base):
         try:
             home = href(base, "home", lang)
             page.goto(home)
-            hero = page.locator(".observatory")
+            hero = page.locator(".raven-home")
             raven = hero.get_by_role("img")
             expect(raven).to_be_visible()
             assert raven.evaluate("(img) => img.complete && img.naturalWidth > 0")
+            assert raven.evaluate("(img) => img.currentSrc").endswith("/assets/raven-night-480.webp")
+            expect(hero.locator("figure figcaption")).to_have_count(0)
             for width in (320, 390, 768, 769, 1024, 1440):
                 page.set_viewport_size({"width": width, "height": 800})
                 bounds = page.evaluate("""() => ({
@@ -276,13 +278,13 @@ def check_observatory_and_draft(browser, base):
                         .slice(0, 8).map(e => [e.localName, e.getAttribute('class'), e.getBoundingClientRect().right])
                 })""")
                 assert bounds["actual"] <= bounds["viewport"], f"{lang}/{width}: horizontal overflow {bounds}"
-            paths = hero.locator(".observatory-cards").get_by_role("link")
+            paths = hero.locator(".raven-cards").get_by_role("link")
             expect(paths).to_have_count(3)
             for idx, (key, fragment) in enumerate((("guide", "#download"), ("llm", ""), ("defender", ""))):
                 assert paths.nth(idx).evaluate("(a) => a.href") == href(base, key, lang) + fragment
                 expect(paths.nth(idx)).to_contain_text(statuses[lang][idx])
             page.set_viewport_size({"width": 390 if lang == "fr" else 1440, "height": 800})
-            hero.locator(".observatory-primary").click()
+            hero.locator(".raven-primary").click()
             page.wait_for_url(home + "#projects")
             expect(page.locator("#catalog")).to_be_in_viewport()
             paths.first.click()
@@ -378,11 +380,11 @@ def main():
             check_error_page(browser, base)
             check_share_cards_and_news(browser, base)
             check_screenshot_tour(browser, base)
-            check_observatory_and_draft(browser, base)
+            check_raven_home_and_draft(browser, base)
             check_repository_licenses_and_faq_links(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, Observatoire entry paths, issue draft, licenses and FAQ permalinks")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, Grand Corbeau entry paths, issue draft, licenses and FAQ permalinks")
 
 
 if __name__ == "__main__":

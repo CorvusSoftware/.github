@@ -17,18 +17,20 @@
     .accent { width: 88px; height: 4px; background: $accent; margin-top: 58px; border-radius: 2px; }
     h1 { font-size: 77px; line-height: 1.02; letter-spacing: -4px; margin: 25px 0 16px; }
     p { margin: 0; color: $accent; max-width: 485px; font-size: 30px; line-height: 1.25; }
-    .raven { width: 100%; border: 1px solid #53688a; border-radius: 18px; box-shadow: 0 22px 65px #070b17; }
+    .generic h1 { font-size: 64px; }
+    .generic p { font: 650 17px/1.35 ui-monospace, monospace; }
+    .raven { width: 100%; height: auto; border: 1px solid #53688a; border-radius: 18px; box-shadow: 0 22px 65px #070b17; }
   </style>
 </head>
 <body>
-  <main>
+  <main class="$layout">
     <div>
-      <div class="brand"><img src="$logo" alt="">CorvusSoftware</div>
+      <div class="brand"><img src="$logo" alt="">$brand_label</div>
       <div class="accent"></div>
       <h1>$project</h1>
       <p>$label</p>
     </div>
-    <img class="raven" src="$raven" alt="">
+    <img class="raven" src="$raven" width="800" height="600" alt="">
   </main>
 </body>
 </html>
