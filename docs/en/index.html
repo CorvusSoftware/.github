@@ -25,6 +25,7 @@
   <link rel="alternate" hreflang="en" href="./">
   <link rel="icon" type="image/svg+xml" href="../assets/corvus-mark.svg">
   <link rel="stylesheet" href="../assets/site.css?v=corvus-projects">
+  <link rel="stylesheet" href="../assets/resources.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +37,8 @@
       <nav class="menu" aria-label="Main navigation">
         <a href="#projects">Projects</a>
         <a class="ecosystem-nav" href="#ecosystem">Ecosystem</a>
-        <a href="#contribute">Contribute</a>
+        <a class="resources-nav-link" href="./news/">News</a>
+        <a href="./contribute/">Contribute</a>
         <div class="lang" role="group" aria-label="Languages">
           <a href="../" hreflang="fr" lang="fr" aria-label="Français">FR</a>
           <a href="./" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a>
@@ -151,6 +153,7 @@
         <h2 id="retro-preview">A look at the home screen</h2>
         <p class="lead">Resume your last game, open your library, and find your downloadable cores and saves in one place.</p>
         <a class="button primary" href="https://github.com/CorvusSoftware/CorvusRetro/releases">View Android releases <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="button retro-guide" href="./get-started/">Read the guide <svg class="arrow" width="15" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="retro-note">The game and artwork shown are not included with the app.</p>
       </div>
       <figure class="retro-shot">
@@ -158,13 +161,16 @@
         <figcaption>Android app screenshot. The interface shown is in French.</figcaption>
       </figure>
     </section>
-    <section class="contribute wrap" id="contribute" aria-labelledby="participate">
-      <div>
-        <p class="overline">Contribute</p>
-        <h2 id="participate">The code is open.</h2>
-        <p class="details">Have an idea, found a bug, or want to contribute? Read the relevant repository’s guide before opening an issue or pull request.</p>
+    <section class="resources-home wrap" id="contribute" aria-labelledby="resources-title">
+      <div class="section-head">
+        <div><p class="overline">Resources</p><h2 id="resources-title">Go further</h2></div>
+        <p>A getting-started guide, a release journal and practical ways to contribute.</p>
       </div>
-      <a class="button primary" href="https://github.com/orgs/CorvusSoftware/repositories">All repositories <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="resource-grid">
+          <li class="resource-tile"><svg class="resource-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4h14v-4"/></svg><div><a href="./get-started/">Get started with CorvusRetro <svg class="arrow" width="15" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p>Install the Android prerelease, load a core and open your first game.</p></div></li>
+          <li class="resource-tile"><svg class="resource-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><div><a href="./news/">What’s new <svg class="arrow" width="15" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p>Major CorvusSoftware releases and development milestones, with what changed and what still needs testing.</p></div></li>
+          <li class="resource-tile"><svg class="resource-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-8a3 3 0 0 0 0-6m4 14v-2a4 4 0 0 0-3-4"/></svg><div><a href="./contribute/">Your first contribution <svg class="arrow" width="15" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p>A clear bug report, a better translation or a focused fix: pick the contribution that suits you.</p></div></li>
+      </ul>
     </section>
   </main>
   <footer class="site-footer">
