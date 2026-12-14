@@ -1,0 +1,68 @@
+[
+  {
+    "id": "corvusretro-v0.24.0",
+    "published_at": "2026-11-05T11:14:15Z",
+    "release": "CorvusRetro v0.24.0",
+    "url": "https://github.com/CorvusSoftware/CorvusRetro/releases/tag/v0.24.0",
+    "translations": {
+      "fr": {
+        "date_label": "5 novembre 2026",
+        "kind": "Préversion Android",
+        "title": "Codes de triche dans le menu rapide",
+        "summary": "Ajout, modification et activation des codes depuis le menu rapide. Les listes de codes peuvent être importées ou exportées.",
+        "note": "Les états instantanés créés avec le cœur 0.15.0 nécessitent toujours cette version du cœur pour être chargés."
+      },
+      "en": {
+        "date_label": "November 5, 2026",
+        "kind": "Android prerelease",
+        "title": "Cheat codes in the quick menu",
+        "summary": "Add, edit and enable codes in the quick menu. Code lists can be imported or exported.",
+        "note": "Save states created with core 0.15.0 still require that core version to load."
+      }
+    }
+  },
+  {
+    "id": "corvusrepository-v0.16.0",
+    "published_at": "2026-11-04T23:17:51Z",
+    "release": "CorvusRepository v0.16.0",
+    "url": "https://github.com/CorvusSoftware/CorvusRepository/releases/tag/v0.16.0",
+    "translations": {
+      "fr": {
+        "date_label": "4 novembre 2026",
+        "kind": "Modules Android",
+        "title": "Nouveaux cœurs distribués séparément",
+        "summary": "Les modules officiels Game Boy, Game Boy Color et Game Boy Advance sont publiés pour Android ARM64 et x86_64, indépendamment de l’APK.",
+        "note": "La compatibilité Game Boy Advance reste expérimentale."
+      },
+      "en": {
+        "date_label": "November 4, 2026",
+        "kind": "Android modules",
+        "title": "New cores distributed separately",
+        "summary": "The official Game Boy, Game Boy Color and Game Boy Advance modules are available for Android ARM64 and x86_64, independently of the APK.",
+        "note": "Game Boy Advance compatibility remains experimental."
+      }
+    }
+  },
+  {
+    "id": "corvusretro-v0.23.1",
+    "published_at": "2026-11-04T18:12:27Z",
+    "release": "CorvusRetro v0.23.1",
+    "url": "https://github.com/CorvusSoftware/CorvusRetro/releases/tag/v0.23.1",
+    "translations": {
+      "fr": {
+        "date_label": "4 novembre 2026",
+        "kind": "Préversion Android",
+        "title": "Menu rapide réorganisé",
+        "summary": "Les commandes de session, les sauvegardes et les options sont mieux séparées ; les libellés de sauvegarde sont plus précis.",
+        "note": "Les cœurs restent à télécharger séparément."
+      },
+      "en": {
+        "date_label": "November 4, 2026",
+        "kind": "Android prerelease",
+        "title": "A reorganized quick menu",
+        "summary": "Session controls, saves and settings are grouped more clearly, with more precise save labels.",
+        "note": "Cores are still downloaded separately."
+      }
+    }
+  }
+]

@@ -12,6 +12,9 @@ from string import Template
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from check_retro_release import WEB as RETRO_RELEASES, featured_download
+from site_news import FEED_PATHS, LABELS, release_items, releases, rss
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 DOCS = ROOT / "docs"
@@ -97,8 +100,15 @@ def nav_links(manifest: dict, key: str, lang: str, route: str) -> dict:
     return {"home": home, "desktop": desktop, "mobile": mobile, "language_links": "\n".join(lang_anchors), "legal_links": legal}
 
 
-def social_tags(manifest: dict, lang: str, page: dict, url: str) -> str:
+def social_tags(manifest: dict, lang: str, page: dict, url: str, card: dict | None) -> str:
     locales, brand = manifest["locales"], manifest["brand"]
+    image = "assets/corvussoftware-share.jpg"
+    image_alt = locales[lang]["social_alt"]
+    if card:
+        image = f'assets/share-{card["slug"]}-{lang}.jpg'
+        if not (DOCS / image).is_file():
+            raise ValueError(f"Missing share card: {image}")
+        image_alt = f'{card["name"]}: {card["labels"][lang]}'
     tags = {
         "og:type": "website",
         "og:site_name": brand,
@@ -107,11 +117,11 @@ def social_tags(manifest: dict, lang: str, page: dict, url: str) -> str:
         "og:url": url,
         "og:locale": locales[lang]["locale"],
         "og:locale:alternate": next(copy["locale"] for code, copy in locales.items() if code != lang),
-        "og:image": manifest["base_url"] + "assets/corvussoftware-share.jpg",
+        "og:image": manifest["base_url"] + image,
         "og:image:type": "image/jpeg",
         "og:image:width": "1200",
         "og:image:height": "630",
-        "og:image:alt": locales[lang]["social_alt"],
+        "og:image:alt": image_alt,
     }
     return "\n".join(
         [f'  <meta property="{name}" content="{escape(value)}">' for name, value in tags.items()]
@@ -145,6 +155,9 @@ def render() -> dict:
     ]
     outputs = {}
     versions = asset_versions()
+    tag_name, apk = featured_download(SITE)
+    news_items = releases(SITE)
+    cards = json.loads(read(SITE / "cards.json"))
     for key, page in manifest["pages"].items():
         for lang, info in page["translations"].items():
             route = info["route"]
@@ -171,6 +184,16 @@ def render() -> dict:
             )
             script = "assets/menu.js"
             body = read(SITE / "pages" / lang / f"{key}.html").rstrip()
+            if key == "guide":
+                body = body.replace("{{version}}", escape(tag_name[1:])).replace(
+                    "{{apk_url}}", escape(f"{RETRO_RELEASES}download/{tag_name}/{apk}")
+                ).replace("{{tag_url}}", escape(f"{RETRO_RELEASES}tag/{tag_name}"))
+            if key == "news":
+                body = body.replace("{{release_items}}", release_items(SITE, news_items, lang)).replace(
+                    "{{feed_url}}", escape(rel(route, FEED_PATHS[lang]))
+                )
+            if "{{" in body:
+                raise ValueError(f"Unresolved page template marker: {lang}/{key}")
             main = re.fullmatch(r'(\s*<main\b[^>]*\sid="main"[^>]*)(>[\s\S]*</main>)', body)
             if not main:
                 raise ValueError(f'Source must contain a main section with id="main": {lang}/{key}')
@@ -179,7 +202,11 @@ def render() -> dict:
             outputs[DOCS / route / "index.html"] = template.substitute(
                 lang=lang, title=escape(info["title"] if key == "home" else f'{info["title"]} | {manifest["brand"]}'),
                 description=escape(info["description"]), canonical=escape(canonical), alternates=alternates,
-                social=social_tags(manifest, lang, info, canonical), favicon=favicon, styles=styles,
+                rss_link=(
+                    f'  <link rel="alternate" type="application/rss+xml" href="{escape(manifest["base_url"] + FEED_PATHS[lang])}" '
+                    f'title="{escape(LABELS[lang]["feed"])}">'
+                ),
+                social=social_tags(manifest, lang, info, canonical, cards.get(key)), favicon=favicon, styles=styles,
                 menu_script=f"{rel(route, script)}?v={versions[script]}", skip=escape(copy["skip"]),
                 header=header, body=body, footer=footer
             )
@@ -192,6 +219,8 @@ def render() -> dict:
     outputs[DOCS / "404.html"] = Template(read(SITE / "templates" / "404.html")).substitute(
         base_path=escape(base_path), site_css=versions["assets/site.css"], **recovery_links
     )
+    for lang, path in FEED_PATHS.items():
+        outputs[DOCS / path] = rss(manifest, news_items, lang)
     outputs[DOCS / "sitemap.xml"] = sitemap(manifest)
     return outputs
 
@@ -216,12 +245,12 @@ def main() -> int:
                 print(f"Not listed in site/site.json: {name}")
             print("Run python3 scripts/build_site.py and commit the generated files.")
             return 1
-        print(f"Generated files verified: {len(outputs) - 2} pages, 404 and sitemap")
+        print(f"Generated files verified: {len(outputs) - 4} pages, 404, RSS feeds and sitemap")
         return 0
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"Generated {len(outputs) - 2} pages, 404 and sitemap")
+    print(f"Generated {len(outputs) - 4} pages, 404, RSS feeds and sitemap")
     return 0
 
 

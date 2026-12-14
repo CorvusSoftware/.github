@@ -26,8 +26,30 @@ La génération n'a besoin que de Python 3.12 et de sa bibliothèque standard. L
 
 Vérifier la version, le statut de préversion, le fichier APK joint et les notes sur
 [les versions officielles de CorvusRetro](https://github.com/CorvusSoftware/CorvusRetro/releases).
-Modifier l’encadré `#download` des deux guides (`site/pages/{fr,en}/guide.html`), puis régénérer le site.
+Modifier `site/download.json`, puis régénérer le site. Les deux guides reprennent la même version et le même fichier.
 L’accueil pointe vers cet encadré dans la langue du visiteur.
+
+## Journal et flux RSS
+
+Les sorties publiques sont décrites une seule fois dans `site/releases.json` : date réelle de publication UTC,
+lien officiel, titres et résumés dans les deux langues. Le journal et les flux `docs/rss.xml` (FR) et
+`docs/en/rss.xml` (EN) sont régénérés ensemble. Garder l’identifiant `id` stable pour qu’un lecteur
+RSS ne présente pas une correction comme une nouvelle publication. Les jalons sans release restent dans le journal.
+
+## Contrôle du téléchargement Android
+
+Le workflow **CorvusRetro release check** vérifie chaque matin et à la demande que l’APK sélectionné
+est toujours publié. Une nouvelle release Android (préversion comprise) crée un avertissement dans le
+résumé du contrôle ; un APK manquant fait échouer le contrôle. Aucun fichier ni version affichée
+n’est modifié automatiquement. GitHub peut désactiver les déclenchements planifiés après 60 jours
+sans activité sur un dépôt public ; relancer ou réactiver le workflow depuis l’onglet Actions si besoin.
+
+## Cartes de partage des projets
+
+Modifier `site/cards.json` pour les libellés, les couleurs et les noms de fichier. Pour régénérer
+les JPEG de partage (1200 × 630), lancer `python3 scripts/render_share_cards.py` après avoir installé
+les dépendances Chromium indiquées ci-dessous. Inclure les JPEG générés dans le commit.
+Le site publié ne charge pas Chromium ni d’outil tiers pour les afficher.
 
 ## Vérifications automatiques
 

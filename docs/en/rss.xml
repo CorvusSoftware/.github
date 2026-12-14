@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>CorvusSoftware: published releases</title>
+    <link>https://corvussoftware.github.io/.github/en/news/</link>
+    <description>Major CorvusSoftware releases and development milestones, with what changed and what still needs testing.</description>
+    <language>en</language>
+    <atom:link href="https://corvussoftware.github.io/.github/en/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>CorvusRetro v0.24.0: Cheat codes in the quick menu</title>
+      <description>Android prerelease. Add, edit and enable codes in the quick menu. Code lists can be imported or exported. What to know: Save states created with core 0.15.0 still require that core version to load.</description>
+      <link>https://corvussoftware.github.io/.github/en/news/#corvusretro-v0.24.0</link>
+      <guid isPermaLink="true">https://corvussoftware.github.io/.github/en/news/#corvusretro-v0.24.0</guid>
+      <pubDate>Thu, 05 Nov 2026 11:14:15 GMT</pubDate>
+    </item>
+    <item>
+      <title>CorvusRepository v0.16.0: New cores distributed separately</title>
+      <description>Android modules. The official Game Boy, Game Boy Color and Game Boy Advance modules are available for Android ARM64 and x86_64, independently of the APK. What to know: Game Boy Advance compatibility remains experimental.</description>
+      <link>https://corvussoftware.github.io/.github/en/news/#corvusrepository-v0.16.0</link>
+      <guid isPermaLink="true">https://corvussoftware.github.io/.github/en/news/#corvusrepository-v0.16.0</guid>
+      <pubDate>Wed, 04 Nov 2026 23:17:51 GMT</pubDate>
+    </item>
+    <item>
+      <title>CorvusRetro v0.23.1: A reorganized quick menu</title>
+      <description>Android prerelease. Session controls, saves and settings are grouped more clearly, with more precise save labels. What to know: Cores are still downloaded separately.</description>
+      <link>https://corvussoftware.github.io/.github/en/news/#corvusretro-v0.23.1</link>
+      <guid isPermaLink="true">https://corvussoftware.github.io/.github/en/news/#corvusretro-v0.23.1</guid>
+      <pubDate>Wed, 04 Nov 2026 18:12:27 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

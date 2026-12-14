@@ -100,3 +100,6 @@
 }
 .guide-download .download-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
 .guide-download .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; margin-top: .85rem; }
+
+.rss-subscribe { margin: 0 0 .85rem; color: var(--bright); font-size: .9rem; }
+.rss-subscribe a { text-underline-offset: .24em; }

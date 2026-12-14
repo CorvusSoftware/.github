@@ -1,0 +1,29 @@
+{
+  "guide": {
+    "name": "CorvusRetro",
+    "slug": "corvusretro",
+    "accent": "#c0adff",
+    "labels": {
+      "fr": "Émulation rétro sur Android",
+      "en": "Retro emulation on Android"
+    }
+  },
+  "llm": {
+    "name": "CorvusLLM",
+    "slug": "corvusllm",
+    "accent": "#9cd5ff",
+    "labels": {
+      "fr": "Chat local avec des modèles GGUF",
+      "en": "Local chat with GGUF models"
+    }
+  },
+  "defender": {
+    "name": "cDefensor",
+    "slug": "cdefensor",
+    "accent": "#e6b5d7",
+    "labels": {
+      "fr": "Sécurité et revue des incidents Discord",
+      "en": "Discord security and incident review"
+    }
+  }
+}

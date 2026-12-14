@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <title>$project</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: 48px; align-items: center; width: 1200px; height: 630px; padding: 64px;
+      background: radial-gradient(ellipse at 86% 22%, #293955, transparent 62%), #0a0e17;
+      color: #f1f5fb; border: 1px solid #394b67; font-family: system-ui, sans-serif;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; }
+    .brand img { width: 49px; height: 49px; }
+    .accent { width: 88px; height: 4px; background: $accent; margin-top: 58px; border-radius: 2px; }
+    h1 { font-size: 77px; line-height: 1.02; letter-spacing: -4px; margin: 25px 0 16px; }
+    p { margin: 0; color: $accent; max-width: 485px; font-size: 30px; line-height: 1.25; }
+    .raven { width: 100%; border: 1px solid #53688a; border-radius: 18px; box-shadow: 0 22px 65px #070b17; }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="brand"><img src="$logo" alt="">CorvusSoftware</div>
+      <div class="accent"></div>
+      <h1>$project</h1>
+      <p>$label</p>
+    </div>
+    <img class="raven" src="$raven" alt="">
+  </main>
+</body>
+</html>

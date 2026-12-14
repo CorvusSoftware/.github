@@ -192,6 +192,31 @@ def check_error_page(browser, base):
             page.close()
 
 
+def check_share_cards_and_news(browser, base):
+    page = browser.new_page(viewport={"width": 390, "height": 800})
+    route(page, base)
+    try:
+        cards = {"guide": "corvusretro", "llm": "corvusllm", "defender": "cdefensor"}
+        origin = CONFIG["base_url"]
+        for lang, label in (("fr", "S’abonner aux sorties (RSS)"), ("en", "Subscribe to releases (RSS)")):
+            page.goto(href(base, "news", lang))
+            feed = "rss.xml" if lang == "fr" else "en/rss.xml"
+            link = page.get_by_role("link", name=label)
+            expect(link).to_be_visible()
+            assert link.evaluate("(a) => a.href") == base + feed
+            for key, project in cards.items():
+                page.goto(href(base, key, lang))
+                image = page.locator('meta[property="og:image"]').get_attribute("content")
+                target = f"assets/share-{project}-{lang}.jpg"
+                assert image == origin + target, (key, lang, image)
+                expect(page.locator('meta[name="twitter:card"]')).to_have_attribute("content", "summary_large_image")
+                response = page.goto(base + target)
+                assert response and response.ok and response.headers["content-type"] == "image/jpeg"
+                assert page.locator("img").evaluate("(e) => [e.naturalWidth, e.naturalHeight]") == [1200, 630]
+    finally:
+        page.close()
+
+
 def main():
     executable = os.getenv("CHROMIUM_EXECUTABLE")
     options = {"executable_path": executable} if executable else {}
@@ -202,9 +227,10 @@ def main():
             check_keyboard_and_desktop(browser, base)
             check_download_and_skip(browser, base)
             check_error_page(browser, base)
+            check_share_cards_and_news(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links and 404")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS and share cards")
 
 
 if __name__ == "__main__":
