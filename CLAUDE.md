@@ -20,7 +20,8 @@ scripts/build_site.py générateur (Python 3.12, bibliothèque standard uniqueme
 docs/                 SORTIE publiée — HTML généré, ne jamais éditer à la main
   assets/             CSS, JS, SVG, images, polices : écrits à la main, versionnés
 tests/                tests Python + Playwright (Chromium)
-.github/workflows/    site-checks, github-links, retro-release-check, project-versions (contrôle en lecture seule)
+.github/workflows/    site-checks, github-links, retro-release-check, project-versions (rafraîchissement hebdomadaire
+                      avec commit sur main ; contrôle en lecture seule sur push)
 ```
 
 Règles :

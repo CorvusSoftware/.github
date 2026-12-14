@@ -46,8 +46,11 @@ python3 scripts/update_project_versions.py   # interroge GitHub et réécrit le 
 python3 scripts/build_site.py
 ```
 
-Le workflow **Project versions check** compare chaque lundi (et à la demande) ce cache avec GitHub et signale
-un écart dans son résumé, sans modifier le dépôt. `GITHUB_TOKEN` est utilisé s’il est défini.
+Le workflow **Project versions** rafraîchit ce cache chaque lundi (et à la demande depuis l’onglet Actions) :
+il régénère le site, relance `build_site.py --check`, `check_site.py` et les tests de versions, puis, seulement
+s’il y a un changement, commit `chore: mettre à jour les versions des projets` sur `main` et demande une
+publication GitHub Pages. Sur un push qui touche ces fichiers, il se contente de comparer le cache avec GitHub,
+sans écrire. `GITHUB_TOKEN` est utilisé s’il est défini.
 
 ## Journal et flux RSS
 
