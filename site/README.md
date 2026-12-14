@@ -8,6 +8,7 @@ Aucun générateur ni JavaScript tiers n'est exécuté pour servir les pages.
 - **Textes des pages :** `site/pages/fr/` et `site/pages/en/`. Chaque fichier contient uniquement le bloc principal `<main>`.
 - **Routes, titres, descriptions et libellés bilingues :** `site/site.json`. Chaque page possède une version française et une version anglaise.
 - **En-tête, navigation, pied de page et structure :** `site/templates/`.
+- **Page d’erreur bilingue :** `site/templates/404.html` génère `docs/404.html`. Elle reste hors du plan du site et ses liens partent de la racine du site, même sur une URL introuvable profonde.
 - **Images, styles et script du menu :** `docs/assets/`. Ces fichiers restent écrits à la main.
 
 Ne pas éditer directement les fichiers HTML générés dans `docs/`. Après une modification, régénérer les pages et le plan du site, puis inclure les sources et les fichiers générés dans le même commit :
@@ -21,9 +22,16 @@ python3 scripts/check_site.py
 La génération n'a besoin que de Python 3.12 et de sa bibliothèque standard. Le plan du site public est disponible à
 `https://corvussoftware.github.io/.github/sitemap.xml`. Les URL canoniques et les paires français/anglais sont générées depuis le même manifeste.
 
+## Mettre à jour le téléchargement CorvusRetro
+
+Vérifier la version, le statut de préversion, le fichier APK joint et les notes sur
+[les versions officielles de CorvusRetro](https://github.com/CorvusSoftware/CorvusRetro/releases).
+Modifier l’encadré `#download` des deux guides (`site/pages/{fr,en}/guide.html`), puis régénérer le site.
+L’accueil pointe vers cet encadré dans la langue du visiteur.
+
 ## Vérifications automatiques
 
-Le workflow **Site checks** vérifie que les pages générées sont à jour, les liens internes et les ancres existent, et le plan du site correspond exactement aux pages traduites. Il teste aussi la navigation tactile et clavier dans Chromium, en local. Il ne modifie pas les paramètres de publication GitHub Pages et ne vérifie pas la disponibilité permanente des sites externes.
+Le workflow **Site checks** vérifie que les pages générées sont à jour, les liens internes et les ancres existent, et le plan du site correspond exactement aux pages traduites. Il teste aussi la navigation tactile et clavier, le raccourci vers le contenu, le téléchargement et la page 404 dans Chromium, en local. Il ne modifie pas les paramètres de publication GitHub Pages et ne vérifie pas la disponibilité permanente des sites externes.
 
 Pour exécuter le test navigateur localement dans un environnement Python isolé :
 

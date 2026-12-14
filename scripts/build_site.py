@@ -171,8 +171,11 @@ def render() -> dict:
             )
             script = "assets/menu.js"
             body = read(SITE / "pages" / lang / f"{key}.html").rstrip()
-            if not re.fullmatch(r"\s*<main\b[\s\S]*</main>", body):
-                raise ValueError(f"Source must contain one main section: {lang}/{key}")
+            main = re.fullmatch(r'(\s*<main\b[^>]*\sid="main"[^>]*)(>[\s\S]*</main>)', body)
+            if not main:
+                raise ValueError(f'Source must contain a main section with id="main": {lang}/{key}')
+            # The skip link moves keyboard focus to main without adding a tab stop.
+            body = f'{main[1]} tabindex="-1"{main[2]}'
             outputs[DOCS / route / "index.html"] = template.substitute(
                 lang=lang, title=escape(info["title"] if key == "home" else f'{info["title"]} | {manifest["brand"]}'),
                 description=escape(info["description"]), canonical=escape(canonical), alternates=alternates,
@@ -180,6 +183,15 @@ def render() -> dict:
                 menu_script=f"{rel(route, script)}?v={versions[script]}", skip=escape(copy["skip"]),
                 header=header, body=body, footer=footer
             )
+    base_path = urlsplit(manifest["base_url"]).path
+    recovery_links = {
+        f"{lang}_{key}": escape(base_path + info["route"])
+        for key in ("home", "news")
+        for lang, info in manifest["pages"][key]["translations"].items()
+    }
+    outputs[DOCS / "404.html"] = Template(read(SITE / "templates" / "404.html")).substitute(
+        base_path=escape(base_path), site_css=versions["assets/site.css"], **recovery_links
+    )
     outputs[DOCS / "sitemap.xml"] = sitemap(manifest)
     return outputs
 
@@ -204,12 +216,12 @@ def main() -> int:
                 print(f"Not listed in site/site.json: {name}")
             print("Run python3 scripts/build_site.py and commit the generated files.")
             return 1
-        print(f"Generated files verified: {len(outputs) - 1} pages and sitemap")
+        print(f"Generated files verified: {len(outputs) - 2} pages, 404 and sitemap")
         return 0
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"Generated {len(outputs) - 1} pages and sitemap")
+    print(f"Generated {len(outputs) - 2} pages, 404 and sitemap")
     return 0
 
 

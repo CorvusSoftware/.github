@@ -20,7 +20,11 @@ body {
   color: var(--text);
 }
 a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--bright); outline-offset: 5px; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid #e6d9ff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
 img { display: block; max-width: 100%; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
@@ -30,8 +34,9 @@ h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
   letter-spacing: .095em;
   text-transform: uppercase;
 }
-.skip { position: absolute; z-index: 4; left: 1rem; top: 1rem; padding: .6rem 1rem; background: var(--bright); color: var(--bg); transform: translateY(-250%); }
+.skip { position: fixed; z-index: 4; left: 1rem; top: 1rem; padding: .6rem 1rem; background: var(--bright); color: var(--bg); transform: translateY(-250%); border-radius: .45rem; font-weight: 720; }
 .skip:focus { transform: none; }
+main[tabindex="-1"]:focus { outline: none; }
 header { border-bottom: 1px solid var(--line); }
 .top { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: inline-flex; gap: .7rem; align-items: center; text-decoration: none; font-weight: 720; letter-spacing: -.025em; }
@@ -124,15 +129,16 @@ header { border-bottom: 1px solid var(--line); }
   align-items: center;
   min-height: 2.75rem;
   padding: .48rem .85rem;
-  border: 1px solid var(--line);
+  border: 1px solid #64799d;
   border-radius: .45rem;
-  color: var(--muted);
+  color: var(--text);
   font-size: .88rem;
   font-weight: 630;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: .23em;
 }
 .footer-nav a:hover, .footer-nav a[aria-current="page"] {
-  border-color: #526b94;
+  border-color: #8196bb;
   color: var(--bright);
   background: #1c2a43;
 }
@@ -371,4 +377,36 @@ header { border-bottom: 1px solid var(--line); }
 @media (max-width: 42rem) {
   .retro-showcase { grid-template-columns: 1fr; }
   .retro-shot { width: min(100%, 14.5rem); }
+}
+
+/* The GitHub Pages error document also serves for deeply nested missing URLs. */
+.error-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  min-height: 100vh;
+  padding-block: clamp(2.3rem, 7vw, 5.5rem);
+}
+.error-page h1 {
+  margin-block: .5rem 1.2rem;
+  color: var(--bright);
+  font-size: clamp(4.5rem, 12vw, 9.5rem);
+  line-height: .96;
+  letter-spacing: -.08em;
+}
+.error-languages { display: grid; gap: .85rem; }
+.error-languages section {
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--panel);
+}
+.error-languages h2 { font-size: clamp(1.25rem, 2.8vw, 1.8rem); }
+.error-languages p { margin-top: .5rem; color: var(--muted); }
+.error-languages nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+.error-art img { width: 100%; height: auto; }
+@media (max-width: 48rem) {
+  .error-page { grid-template-columns: 1fr; }
+  .error-art { width: min(100%, 30rem); justify-self: center; }
 }

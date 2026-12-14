@@ -49,7 +49,7 @@
     text-decoration: none;
   }
   .mobile-links a:hover, .mobile-links a[aria-current="page"] { color: var(--bright); background: #22314b; }
-  .mobile-links a:focus-visible { outline-offset: -2px; }
+  .mobile-links a:focus-visible { outline-offset: -3px; box-shadow: none; }
 }
 @media (max-width: 27rem) {
   header .top { gap: .55rem; }

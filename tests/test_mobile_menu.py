@@ -6,6 +6,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -19,9 +20,23 @@ DOCS = ROOT / "docs"
 CONFIG = json.loads((ROOT / "site" / "site.json").read_text(encoding="utf-8"))
 
 
+MOUNT = urlsplit(CONFIG["base_url"]).path.strip("/")
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
+
+    def send_error(self, code, message=None, explain=None):
+        if code != 404 or not urlsplit(self.path).path.startswith(f"/{MOUNT}/"):
+            return super().send_error(code, message, explain)
+        content = (DOCS / "404.html").read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(content)
 
     def copyfile(self, source, outputfile):
         try:
@@ -32,15 +47,14 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 @contextmanager
 def serve():
-    mount = urlsplit(CONFIG["base_url"]).path.strip("/")
     with TemporaryDirectory() as tmp:
-        shutil.copytree(DOCS, Path(tmp) / mount)
+        shutil.copytree(DOCS, Path(tmp) / MOUNT)
         handler = partial(QuietHandler, directory=tmp)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
-                yield f"http://127.0.0.1:{server.server_port}/{mount}/"
+                yield f"http://127.0.0.1:{server.server_port}/{MOUNT}/"
             finally:
                 server.shutdown()
                 thread.join()
@@ -118,6 +132,66 @@ def check_keyboard_and_desktop(browser, base):
         page.close()
 
 
+def check_download_and_skip(browser, base):
+    urls = []
+    for width, lang in ((360, "fr"), (1280, "en")):
+        page = browser.new_page(viewport={"width": width, "height": 800}, reduced_motion="reduce")
+        route(page, base)
+        try:
+            page.goto(href(base, "home", lang))
+            page.keyboard.press("Tab")
+            skip = page.get_by_role("link", name=CONFIG["locales"][lang]["skip"], exact=True)
+            expect(skip).to_be_focused()
+            expect(skip).to_be_in_viewport()
+            expect(skip).to_have_css("outline-width", "3px")
+            page.keyboard.press("Enter")
+            expect(page.locator("main")).to_be_focused()
+            page.keyboard.press("Tab")
+            expect(page.locator("main a").first).to_be_focused()
+
+            anchor = page.locator(".retro-intro").get_by_role(
+                "link", name="Téléchargement Android" if lang == "fr" else "Android download"
+            )
+            anchor.click()
+            page.wait_for_url(href(base, "guide", lang) + "#download")
+            panel = page.locator("#download")
+            expect(panel).to_be_in_viewport()
+            expect(panel).to_contain_text("Préversion" if lang == "fr" else "Prerelease")
+            expect(panel).to_contain_text("Android 8.0")
+            asset = panel.get_by_role("link", name=re.compile(r"APK"))
+            url = asset.get_attribute("href")
+            assert url, f"{lang}: missing APK URL"
+            prefix = "https://github.com/CorvusSoftware/CorvusRetro/releases/"
+            match = re.fullmatch(re.escape(prefix) + r"download/v(\d+\.\d+\.\d+)/CorvusRetro-\1-base-release\.apk", url)
+            assert match, f"{lang}: APK is not a versioned CorvusRetro release asset"
+            version = match[1]
+            expect(panel).to_contain_text(f"CorvusRetro {version}")
+            expect(panel.locator(".download-actions a").last).to_have_attribute("href", prefix + "tag/v" + version)
+            urls.append(url)
+        finally:
+            page.close()
+    assert len(set(urls)) == 1, "The two languages must offer the same APK"
+
+
+def check_error_page(browser, base):
+    for width, lang, label in ((320, "fr", "Accueil"), (1280, "en", "Home")):
+        page = browser.new_page(viewport={"width": width, "height": 800}, java_script_enabled=False)
+        route(page, base)
+        try:
+            response = page.goto(base + "en/unknown/deep/path/")
+            assert response and response.status == 404
+            expect(page.get_by_role("heading", name="404")).to_be_visible()
+            expect(page.get_by_role("heading", name="Le corbeau a perdu la piste.")).to_be_visible()
+            expect(page.get_by_role("heading", name="The raven lost the trail.")).to_be_visible()
+            expect(page.locator(".error-art img")).to_have_attribute("src", f"/{MOUNT}/assets/raven.svg")
+            assert page.locator(".error-art img").evaluate("(e) => e.complete && e.naturalWidth > 0")
+            assert page.locator("body").evaluate("(e) => e.scrollWidth <= innerWidth")
+            page.get_by_role("link", name=label, exact=True).click()
+            page.wait_for_url(href(base, "home", lang))
+        finally:
+            page.close()
+
+
 def main():
     executable = os.getenv("CHROMIUM_EXECUTABLE")
     options = {"executable_path": executable} if executable else {}
@@ -126,9 +200,11 @@ def main():
         try:
             check_touch(browser, base)
             check_keyboard_and_desktop(browser, base)
+            check_download_and_skip(browser, base)
+            check_error_page(browser, base)
         finally:
             browser.close()
-    print("Mobile menu verified in both languages: touch, keyboard, navigation and FAQ")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links and 404")
 
 
 if __name__ == "__main__":

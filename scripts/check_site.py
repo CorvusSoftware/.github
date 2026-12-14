@@ -18,12 +18,15 @@ class Page(HTMLParser):
         self.alternates = []
         self.canonicals = []
         self.language = ""
+        self.robots = []
         self.feed(read(path))
 
     def handle_starttag(self, name, pairs):
         attrs = dict(pairs)
         if name == "html":
             self.language = attrs.get("lang", "")
+        if name == "meta" and attrs.get("name") == "robots":
+            self.robots.append(attrs.get("content"))
         if attrs.get("id"):
             self.ids[attrs["id"]] += 1
         for attribute in ("href", "src"):
@@ -85,6 +88,21 @@ def main():
             parsed[path] = Page(path)
         return parsed[path]
 
+    def check_references(doc, url):
+        nonlocal internal_links
+        for identifier, count in doc.ids.items():
+            if count != 1:
+                problems.append(f"{url}: duplicate ID {identifier}")
+        for ref in doc.references:
+            try:
+                target, fragment = local_file(ref, url, base)
+                if target:
+                    internal_links += 1
+                if fragment and target.suffix == ".html" and fragment not in load_page(target).ids:
+                    raise ValueError(f"Missing fragment: {ref}")
+            except ValueError as exc:
+                problems.append(f"{url}: {exc}")
+
     for page in manifest["pages"].values():
         translations = page["translations"]
         pair = [(lang, home + info["route"]) for lang, info in translations.items()]
@@ -95,18 +113,16 @@ def main():
             expected[url] = pair
             if doc.language != lang or doc.alternates != pair or doc.canonicals != [url]:
                 problems.append(f"{url}: inconsistent locale, alternate links or canonical URL")
-            for identifier, count in doc.ids.items():
-                if count != 1:
-                    problems.append(f"{url}: duplicate ID {identifier}")
-            for ref in doc.references:
-                try:
-                    target, fragment = local_file(ref, url, base)
-                    if target:
-                        internal_links += 1
-                    if fragment and target.suffix == ".html" and fragment not in load_page(target).ids:
-                        raise ValueError(f"Missing fragment: {ref}")
-                except ValueError as exc:
-                    problems.append(f"{url}: {exc}")
+            check_references(doc, url)
+    error_path = DOCS / "404.html"
+    if not error_path.is_file():
+        problems.append("docs/404.html is missing")
+    else:
+        error = load_page(error_path)
+        if error.robots != ["noindex"] or error.canonicals or error.alternates:
+            problems.append("404 must be marked noindex without a canonical or alternates")
+        # GitHub Pages serves this document at the missing URL, not at /404.html.
+        check_references(error, home + "en/missing/nested/page/")
     try:
         check_sitemap(expected)
     except (ValueError, ET.ParseError) as exc:
@@ -116,7 +132,7 @@ def main():
     if problems:
         print("\n".join(problems))
         return 1
-    print(f"{len(expected)} pages, {internal_links} internal links and bilingual sitemap verified")
+    print(f"{len(expected)} pages, 404, {internal_links} internal links and bilingual sitemap verified")
     return 0
 
 

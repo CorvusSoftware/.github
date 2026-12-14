@@ -13,7 +13,7 @@
 .resource-tile a { display: inline-flex; align-items: center; gap: .35rem; min-height: 1.65rem; color: var(--text); font-weight: 720; line-height: 1.25; text-decoration: none; }
 .resource-tile a::after { content: ""; position: absolute; inset: 0; border-radius: .65rem; }
 .resource-tile a:focus-visible { outline: none; }
-.resource-tile:focus-within { outline: 2px solid var(--bright); outline-offset: 3px; }
+.resource-tile:focus-within { outline: 3px solid #e6d9ff; outline-offset: 3px; }
 .resource-tile a:hover { color: var(--bright); }
 .resource-tile a .arrow { color: var(--bright); }
 .resource-tile p { color: var(--muted); font-size: .88rem; margin-top: .35rem; }
@@ -88,3 +88,15 @@
 .status-panel li + li { margin-top: .4rem; }
 .status-panel li::marker { color: var(--bright); }
 .status-next { margin-top: .85rem; }
+
+/* Verified CorvusRetro release in the first step of the guide. */
+.guide-download {
+  margin-top: .85rem;
+  padding: clamp(.85rem, 2.6vw, 1.15rem);
+  border: 1px solid #64799d;
+  border-radius: .55rem;
+  background: #101a2d;
+  scroll-margin-top: 1rem;
+}
+.guide-download .download-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
+.guide-download .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; margin-top: .85rem; }

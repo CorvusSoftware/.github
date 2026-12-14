@@ -28,5 +28,5 @@ jobs:
         run: |
           python -m pip install -r tests/requirements.txt
           python -m playwright install --with-deps --only-shell chromium
-      - name: Test the mobile menu
+      - name: Test site navigation and recovery
         run: python tests/test_mobile_menu.py
