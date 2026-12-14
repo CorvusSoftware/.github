@@ -26,34 +26,50 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/corvus-mark.svg">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=eb98d562e1">
+  <link rel="stylesheet" href="assets/site.css?v=8e6407ce98">
   <link rel="stylesheet" href="assets/resources.css?v=19ae789d07">
-  <link rel="stylesheet" href="assets/navigation.css?v=a574aef5b6">
-  <script src="assets/menu.js?v=3123ab3945" defer></script>
+  <link rel="stylesheet" href="assets/navigation.css?v=fdc707d369">
+  <script src="assets/menu.js?v=2135c7e8d2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
-  <header>
+  <header class="site-header">
     <div class="wrap top">
       <a class="brand" href="./"><img src="assets/corvus-mark.svg" width="32" height="32" alt="">CorvusSoftware</a>
       <nav class="menu" aria-label="Navigation principale">
-        <a href="./#projects">Projets</a>
-        <a class="ecosystem-nav" href="./#ecosystem">Écosystème</a>
-        <a class="resources-nav-link" href="nouveautes/">Nouveautés</a>
+        <details class="nav-projects" data-menu>
+          <summary>Projets<svg class="chevron" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="nav-panel">
+            <div class="nav-pole emulation"><p class="overline">Émulation et interopérabilité</p><ul><li><a href="demarrer/"><strong>CorvusRetro</strong><span>Application Android</span></a></li><li><a href="https://github.com/CorvusSoftware/CorvusCore"><strong>CorvusCore<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong><span>Moteurs C++20</span></a></li><li><a href="https://github.com/CorvusSoftware/CorvusAPI"><strong>CorvusAPI<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong><span>Interface C</span></a></li><li><a href="https://github.com/CorvusSoftware/CorvusRepository"><strong>CorvusRepository<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong><span>Distribution des cœurs</span></a></li></ul></div>
+            <div class="nav-pole ai"><p class="overline">IA locale et recherche</p><ul><li><a href="corvusllm/"><strong>CorvusLLM</strong><span>IA locale, modèles GGUF</span></a></li><li><a href="https://github.com/CorvusSoftware/CorvusAI"><strong>CorvusAI<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong><span>Recherche expérimentale</span></a></li></ul></div>
+            <div class="nav-pole security"><p class="overline">Sécurité Discord</p><ul><li><a href="cdefensor/"><strong>cDefensor</strong><span>Bot de sécurité Discord</span></a></li></ul></div>
+            <a class="nav-all" href="./#projects">Tous les projets <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+        <a href="demarrer/">Guide CorvusRetro</a>
+        <a href="nouveautes/">Nouveautés</a>
         <a href="contribuer/">Contribuer</a>
-        <details class="mobile-nav">
+        <details class="mobile-nav" data-menu>
           <summary><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4h11m-11 4h11m-11 4h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Menu</span></summary>
+          <div class="mobile-panel">
           <ul class="mobile-links">
             <li><a href="./#projects">Projets</a></li>
             <li><a href="demarrer/">Guide CorvusRetro</a></li>
             <li><a href="nouveautes/">Nouveautés</a></li>
             <li><a href="contribuer/">Contribuer</a></li>
           </ul>
+          <div class="mobile-projects">
+            <div class="emulation"><p class="overline">Émulation et interopérabilité</p><ul><li><a href="demarrer/">CorvusRetro</a></li><li><a href="https://github.com/CorvusSoftware/CorvusCore">CorvusCore<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/CorvusSoftware/CorvusAPI">CorvusAPI<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/CorvusSoftware/CorvusRepository">CorvusRepository<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+            <div class="ai"><p class="overline">IA locale et recherche</p><ul><li><a href="corvusllm/">CorvusLLM</a></li><li><a href="https://github.com/CorvusSoftware/CorvusAI">CorvusAI<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+            <div class="security"><p class="overline">Sécurité Discord</p><ul><li><a href="cdefensor/">cDefensor</a></li></ul></div>
+          </div>
+          </div>
         </details>
         <div class="lang" role="group" aria-label="Langues">
           <a href="./" hreflang="fr" lang="fr" aria-label="Français" aria-current="page">FR</a>
           <a href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
         </div>
+        <a class="nav-github" href="https://github.com/CorvusSoftware" aria-label="CorvusSoftware sur GitHub"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.6 7.6 0 0 0-4 0C3.49 2.1 2.82 2.32 2.82 2.32c-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8 8 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -229,14 +245,24 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-frame">
-      <div class="footer-main">
-        <a class="brand footer-brand" href="./"><img src="assets/corvus-mark.svg" width="32" height="32" alt="">CorvusSoftware</a>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand footer-brand" href="./"><img src="assets/corvus-mark.svg" width="32" height="32" alt="">CorvusSoftware</a>
+          <p class="footer-tagline">Des logiciels ouverts, modulaires et indépendants : émulation rétro, IA locale et sécurité Discord.</p>
+          <div class="footer-social">
+            <a class="footer-chip" href="https://github.com/CorvusSoftware"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.6 7.6 0 0 0-4 0C3.49 2.1 2.82 2.32 2.82 2.32c-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8 8 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+            <a class="footer-chip" href="rss.xml"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3a10 10 0 0 1 10 10M3 7.5A5.5 5.5 0 0 1 8.5 13"/><circle cx="3.75" cy="12.25" r="1" fill="currentColor" stroke="none"/></svg>RSS</a>
+          </div>
+        </div>
         <nav class="footer-nav" aria-label="Informations du site">
-          <a href="confidentialite/">Confidentialité</a>
-          <a href="mentions-legales/">Mentions légales</a>
+        <div class="footer-col emulation"><h2 class="overline">Émulation et interopérabilité</h2><ul><li><a href="demarrer/">CorvusRetro</a></li><li><a href="https://github.com/CorvusSoftware/CorvusCore">CorvusCore<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/CorvusSoftware/CorvusAPI">CorvusAPI<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://github.com/CorvusSoftware/CorvusRepository">CorvusRepository<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+        <div class="footer-col ai"><h2 class="overline">IA locale et recherche</h2><ul><li><a href="corvusllm/">CorvusLLM</a></li><li><a href="https://github.com/CorvusSoftware/CorvusAI">CorvusAI<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+        <div class="footer-col security"><h2 class="overline">Sécurité Discord</h2><ul><li><a href="cdefensor/">cDefensor</a></li></ul></div>
+        <div class="footer-col"><h2 class="overline">Ressources</h2><ul><li><a href="demarrer/">Guide CorvusRetro</a></li><li><a href="nouveautes/">Nouveautés</a></li><li><a href="contribuer/">Contribuer</a></li></ul></div>
+        <div class="footer-col"><h2 class="overline">Le site</h2><ul><li><a href="confidentialite/">Confidentialité</a></li><li><a href="mentions-legales/">Mentions légales</a></li><li><a href="https://github.com/CorvusSoftware/.github">Code source du site<span class="sr-only"> (site externe)</span><svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
         </nav>
       </div>
-      <div class="footer-meta"><p>Les licences publiées sont indiquées sur les fiches des projets.</p><p>Aucun jeu commercial, ROM ou BIOS protégé n’est fourni. CorvusSoftware n’est pas affilié à Nintendo.</p></div>
+      <div class="footer-meta"><p>Les licences publiées sont indiquées sur les fiches des projets.</p><p>Aucun jeu commercial, ROM ou BIOS protégé n’est fourni. CorvusSoftware n’est pas affilié à Nintendo.</p><p>© 2026 CorvusSoftware</p></div>
     </div>
   </footer>
 </body>

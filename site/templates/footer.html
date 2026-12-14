@@ -1,10 +1,20 @@
   <footer class="site-footer">
     <div class="wrap footer-frame">
-      <div class="footer-main">
-        <a class="brand footer-brand" href="$home"><img src="$favicon" width="32" height="32" alt="">CorvusSoftware</a>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand footer-brand" href="$home"><img src="$favicon" width="32" height="32" alt="">CorvusSoftware</a>
+          <p class="footer-tagline">$tagline</p>
+          <div class="footer-social">
+            <a class="footer-chip" href="$github">${github_icon}GitHub</a>
+            <a class="footer-chip" href="$feed">${rss_icon}RSS</a>
+          </div>
+        </div>
         <nav class="footer-nav" aria-label="$footer">
-$legal_links
+$footer_poles
+        <div class="footer-col"><h2 class="overline">$resources</h2><ul>$footer_resources</ul></div>
+        <div class="footer-col"><h2 class="overline">$site</h2><ul>$footer_site</ul></div>
         </nav>
-      </div>$notes
+      </div>
+      <div class="footer-meta">$notes<p>© $year $brand</p></div>
     </div>
   </footer>

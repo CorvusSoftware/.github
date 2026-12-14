@@ -1,0 +1,56 @@
+{
+  "poles": [
+    {
+      "id": "emulation",
+      "labels": { "fr": "Émulation et interopérabilité", "en": "Emulation and interoperability" },
+      "projects": ["CorvusRetro", "CorvusCore", "CorvusAPI", "CorvusRepository"]
+    },
+    {
+      "id": "ai",
+      "labels": { "fr": "IA locale et recherche", "en": "Local AI and research" },
+      "projects": ["CorvusLLM", "CorvusAI"]
+    },
+    {
+      "id": "security",
+      "labels": { "fr": "Sécurité Discord", "en": "Discord security" },
+      "projects": ["cDefensor"]
+    }
+  ],
+  "projects": {
+    "CorvusRetro": {
+      "repo": "CorvusRetro",
+      "page": "guide",
+      "summary": { "fr": "Application Android", "en": "Android app" }
+    },
+    "CorvusCore": {
+      "repo": "CorvusCore",
+      "page": null,
+      "summary": { "fr": "Moteurs C++20", "en": "C++20 cores" }
+    },
+    "CorvusAPI": {
+      "repo": "CorvusAPI",
+      "page": null,
+      "summary": { "fr": "Interface C", "en": "C interface" }
+    },
+    "CorvusRepository": {
+      "repo": "CorvusRepository",
+      "page": null,
+      "summary": { "fr": "Distribution des cœurs", "en": "Core distribution" }
+    },
+    "CorvusLLM": {
+      "repo": "CorvusLLM",
+      "page": "llm",
+      "summary": { "fr": "IA locale, modèles GGUF", "en": "Local AI, GGUF models" }
+    },
+    "CorvusAI": {
+      "repo": "CorvusAI",
+      "page": null,
+      "summary": { "fr": "Recherche expérimentale", "en": "Experimental research" }
+    },
+    "cDefensor": {
+      "repo": "cDefensor",
+      "page": "defender",
+      "summary": { "fr": "Bot de sécurité Discord", "en": "Discord security bot" }
+    }
+  }
+}

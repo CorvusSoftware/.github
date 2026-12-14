@@ -8,6 +8,7 @@ Aucun générateur ni JavaScript tiers n'est exécuté pour servir les pages.
 - **Textes des pages :** `site/pages/fr/` et `site/pages/en/`. Chaque fichier contient uniquement le bloc principal `<main>`.
 - **Routes, titres, descriptions et libellés bilingues :** `site/site.json`. Chaque page possède une version française et une version anglaise.
 - **En-tête, navigation, pied de page et structure :** `site/templates/`.
+- **Pôles et projets :** `site/projects.json` alimente le menu « Projets », le menu mobile et le pied de page. `page` désigne la clé d’une page de `site.json`, ou `null` pour renvoyer vers le dépôt GitHub en attendant une fiche.
 - **Page d’erreur bilingue :** `site/templates/404.html` génère `docs/404.html`. Elle reste hors du plan du site et ses liens partent de la racine du site, même sur une URL introuvable profonde.
 - **Images, styles et script du menu :** `docs/assets/`. Ces fichiers restent écrits à la main.
 - **Polices :** Geist et Geist Mono (OFL) dans `docs/assets/fonts/`, réduites au latin. Pour les régénérer depuis le paquet npm `geist` :

@@ -24,13 +24,36 @@ ET.register_namespace("", SITEMAP_NS)
 ET.register_namespace("xhtml", XHTML_NS)
 
 DESKTOP = {
-    "home": ("projects", "ecosystem", "news", "help"),
-    "resource": ("projects", "resources"),
-    "status": ("projects", "news"),
-    "legal": ("projects",),
+    "home": ("guide", "news", "help"),
+    "resource": ("guide", "news", "help"),
+    "status": ("guide", "news", "help"),
+    "legal": ("guide", "news", "help"),
 }
 MOBILE = ("projects", "guide", "news", "help")
 ANCHORS = {"projects": "#projects", "ecosystem": "#ecosystem", "resources": "#contribute"}
+GITHUB_ORG = "https://github.com/CorvusSoftware"
+SITE_SOURCE = GITHUB_ORG + "/.github"
+GITHUB_ICON = (
+    '<svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" '
+    'd="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 '
+    '1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82a7.6 7.6 0 0 0-4 0C3.49 '
+    '2.1 2.82 2.32 2.82 2.32c-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 '
+    '1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 '
+    '.67.01 1.3.01 1.49 0 .21-.15.45-.55.38A8 8 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'
+)
+RSS_ICON = (
+    '<svg class="icon" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
+    'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3a10 10 0 0 1 10 10M3 7.5A5.5 5.5 0 0 1 8.5 13"/>'
+    '<circle cx="3.75" cy="12.25" r="1" fill="currentColor" stroke="none"/></svg>'
+)
+EXTERNAL_ICON = (
+    '<svg class="arrow" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" '
+    'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+CHEVRON_ICON = (
+    '<svg class="chevron" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" '
+    'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
 
 
 def read(path: Path) -> str:
@@ -76,18 +99,79 @@ def tag(name: str, url: str, label: str, page: str, css: str = "") -> str:
     return f'<a{class_attr} href="{escape(url)}"{current}>{escape(label)}</a>'
 
 
-def nav_links(manifest: dict, key: str, lang: str, route: str) -> dict:
+def load_projects(manifest: dict) -> dict:
+    data = json.loads(read(SITE / "projects.json"))
+    listed = [name for pole in data["poles"] for name in pole["projects"]]
+    if sorted(listed) != sorted(data["projects"]) or len(set(listed)) != len(listed):
+        raise ValueError("Each project in site/projects.json must belong to exactly one pole")
+    for name, info in data["projects"].items():
+        if info["page"] is not None and info["page"] not in manifest["pages"]:
+            raise ValueError(f"Unknown page for {name}: {info['page']}")
+        if set(info["summary"]) != set(manifest["locales"]):
+            raise ValueError(f"Missing summary translation for {name}")
+    return data
+
+
+def project_entries(manifest: dict, projects: dict, key: str, lang: str, route: str):
+    """Yield (pole, [(name, href, summary, current, external)]) for menus and footers."""
+    pages = manifest["pages"]
+    for pole in projects["poles"]:
+        items = []
+        for name in pole["projects"]:
+            info = projects["projects"][name]
+            page = info["page"]
+            if page:
+                href, external = rel(route, pages[page]["translations"][lang]["route"]), False
+            else:
+                href, external = f"{GITHUB_ORG}/{info['repo']}", True
+            items.append((name, href, info["summary"][lang], page == key, external))
+        yield pole, items
+
+
+def project_link(copy: dict, name: str, href: str, summary: str, current: bool, external: bool, detailed: bool) -> str:
+    aria = ' aria-current="page"' if current else ""
+    extra = f'<span class="sr-only"> {escape(copy["external"])}</span>{EXTERNAL_ICON}' if external else ""
+    if detailed:
+        inner = f'<strong>{escape(name)}{extra}</strong><span>{escape(summary)}</span>'
+    else:
+        inner = f"{escape(name)}{extra}"
+    return f'<a href="{escape(href)}"{aria}>{inner}</a>'
+
+
+def nav_links(manifest: dict, projects: dict, key: str, lang: str, route: str) -> dict:
     pages, locales = manifest["pages"], manifest["locales"]
     copy = locales[lang]
     home = rel(route, pages["home"]["translations"][lang]["route"])
 
     def nav_tag(name: str, desktop: bool = False) -> str:
-        css = {"ecosystem": "ecosystem-nav", "news": "resources-nav-link"}.get(name, "") if desktop and key == "home" else ""
         href = home + ANCHORS[name] if name in ANCHORS else rel(route, pages[name]["translations"][lang]["route"])
-        return tag(name, href, copy[name], "" if desktop else key, css)
+        return tag(name, href, copy[name], key, "")
 
-    desktop = "\n".join(f"        {nav_tag(name, True)}" for name in DESKTOP[pages[key]["layout"]])
+    entries = list(project_entries(manifest, projects, key, lang, route))
+    poles = []
+    for pole, items in entries:
+        links = "".join(f"<li>{project_link(copy, *item, detailed=True)}</li>" for item in items)
+        poles.append(
+            f'            <div class="nav-pole {pole["id"]}"><p class="overline">{escape(pole["labels"][lang])}</p>'
+            f"<ul>{links}</ul></div>"
+        )
+    project_menu = (
+        f'        <details class="nav-projects" data-menu>\n'
+        f'          <summary>{escape(copy["projects"])}{CHEVRON_ICON}</summary>\n'
+        f'          <div class="nav-panel">\n' + "\n".join(poles) + "\n"
+        f'            <a class="nav-all" href="{escape(home + ANCHORS["projects"])}">{escape(copy["all_projects"])} '
+        f'<span aria-hidden="true">→</span></a>\n'
+        f"          </div>\n"
+        f"        </details>"
+    )
+    desktop = "\n".join([project_menu] + [f"        {nav_tag(name, True)}" for name in DESKTOP[pages[key]["layout"]]])
     mobile = "\n".join(f"            <li>{nav_tag(name)}</li>" for name in MOBILE)
+    mobile_projects = "\n".join(
+        f'            <div class="{pole["id"]}"><p class="overline">{escape(pole["labels"][lang])}</p><ul>'
+        + "".join(f"<li>{project_link(copy, *item, detailed=False)}</li>" for item in items)
+        + "</ul></div>"
+        for pole, items in entries
+    )
     lang_anchors = []
     for code, labels in locales.items():
         href = rel(route, pages[key]["translations"][code]["route"])
@@ -96,8 +180,23 @@ def nav_links(manifest: dict, key: str, lang: str, route: str) -> dict:
             f'          <a href="{escape(href)}" hreflang="{code}" lang="{code}" '
             f'aria-label="{escape(labels["language_name"])}"{current}>{code.upper()}</a>'
         )
-    legal = "\n".join(f"          {nav_tag(name)}" for name in ("privacy", "legal"))
-    return {"home": home, "desktop": desktop, "mobile": mobile, "language_links": "\n".join(lang_anchors), "legal_links": legal}
+    footer_poles = "\n".join(
+        f'        <div class="footer-col {pole["id"]}"><h2 class="overline">{escape(pole["labels"][lang])}</h2><ul>'
+        + "".join(f"<li>{project_link(copy, *item, detailed=False)}</li>" for item in items)
+        + "</ul></div>"
+        for pole, items in entries
+    )
+    footer_resources = "".join(f"<li>{nav_tag(name)}</li>" for name in ("guide", "news", "help"))
+    feed = rel(route, FEED_PATHS[lang])
+    footer_site = (
+        "".join(f"<li>{nav_tag(name)}</li>" for name in ("privacy", "legal"))
+        + f'<li><a href="{SITE_SOURCE}">{escape(copy["source"])}<span class="sr-only"> {escape(copy["external"])}</span>{EXTERNAL_ICON}</a></li>'
+    )
+    return {
+        "home": home, "desktop": desktop, "mobile": mobile, "mobile_projects": mobile_projects,
+        "language_links": "\n".join(lang_anchors), "footer_poles": footer_poles,
+        "footer_resources": footer_resources, "footer_site": footer_site, "feed": feed,
+    }
 
 
 def social_tags(manifest: dict, lang: str, page: dict, url: str, card: dict | None) -> str:
@@ -185,20 +284,25 @@ def render() -> dict:
         raise ValueError("docs_tag must match the featured APK tag, or be removed if the docs are unverified")
     news_items = releases(SITE)
     cards = json.loads(read(SITE / "cards.json"))
+    projects = load_projects(manifest)
+    year = max(item["published_at"][:4] for item in news_items) if news_items else "2026"
     for key, page in manifest["pages"].items():
         for lang, info in page["translations"].items():
             route = info["route"]
             copy = manifest["locales"][lang]
             canonical = manifest["base_url"] + route
-            navigation = nav_links(manifest, key, lang, route)
-            notes = ""
-            if key == "home":
-                notes = '\n      <div class="footer-meta">' + "".join(f"<p>{escape(line)}</p>" for line in copy["home_notes"]) + "</div>"
+            navigation = nav_links(manifest, projects, key, lang, route)
+            notes = "".join(f"<p>{escape(line)}</p>" for line in copy["home_notes"])
             favicon = rel(route, "assets/corvus-mark.svg")
             header = header_template.substitute(
-                **navigation, favicon=favicon, navigation=escape(copy["navigation"]), languages=escape(copy["languages"]), menu=escape(copy["menu"])
+                **navigation, favicon=favicon, navigation=escape(copy["navigation"]), languages=escape(copy["languages"]),
+                menu=escape(copy["menu"]), github=GITHUB_ORG, github_label=escape(copy["github"]), github_icon=GITHUB_ICON
             ).rstrip()
-            footer = footer_template.substitute(**navigation, favicon=favicon, footer=escape(copy["footer"]), notes=notes).rstrip()
+            footer = footer_template.substitute(
+                **navigation, favicon=favicon, footer=escape(copy["footer"]), notes=notes, tagline=escape(copy["tagline"]),
+                resources=escape(copy["resources"]), site=escape(copy["site"]), github=GITHUB_ORG, github_icon=GITHUB_ICON,
+                rss_icon=RSS_ICON, rss=escape(copy["rss"]), year=year, brand=escape(manifest["brand"]),
+            ).rstrip()
             alternates = "\n".join(
                 f'  <link rel="alternate" hreflang="{code}" href="{escape(manifest["base_url"] + peer["route"])}">'
                 for code, peer in page["translations"].items()

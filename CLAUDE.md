@@ -12,7 +12,8 @@ site/                 SOURCES — on édite ici
   site.json           manifeste : pages, routes FR/EN, titres, descriptions, libellés UI
   pages/{fr,en}/      contenu <main> seul, un fichier par page et par langue
   templates/          page.html, header.html, footer.html, 404.html, share-card.html…
-  *.json              données : releases, download, cards, project-licenses (+ projects)
+  projects.json       pôles et projets (source unique du menu « Projets », du pied de page et des fiches)
+  *.json              autres données : releases, download, cards, project-licenses
 scripts/build_site.py générateur (Python 3.12, bibliothèque standard uniquement)
 docs/                 SORTIE publiée — HTML généré, ne jamais éditer à la main
   assets/             CSS, JS, SVG, images, polices : écrits à la main, versionnés
@@ -109,6 +110,8 @@ Contraste WCAG AA minimum pour tout texte ; focus visible `outline: 3px solid va
 - HTML sémantique, une seule `<h1>` par page, landmarks (`header`, `nav`, `main#main`, `footer`).
 - CSS : un point d'entrée `site.css` organisé en couches `@layer reset, tokens, base, layout, components, pages, utilities;`.
   Les fichiers spécialisés (`resources.css`, `navigation.css`) restent possibles mais consomment les tokens.
+- Menus : `<details data-menu>` (menu « Projets » bureau, menu mobile). `menu.js` ne fait que les refermer
+  (choix, Échap, clic extérieur, un seul ouvert) ; aucun lien ne doit dépendre du script.
 - JavaScript : **amélioration progressive** seulement. Le site doit être entièrement utilisable sans JS
   (menu en `<details>`, FAQ en `<details>`). Scripts en `defer`, modules ES, aucun framework.
 - Images : `width`/`height` explicites, `loading="lazy"` hors premier écran, WebP + repli JPEG, `alt` traduit.

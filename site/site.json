@@ -22,7 +22,14 @@
       "home_notes": [
         "Les licences publiées sont indiquées sur les fiches des projets.",
         "Aucun jeu commercial, ROM ou BIOS protégé n’est fourni. CorvusSoftware n’est pas affilié à Nintendo."
-      ]
+      ],
+      "all_projects": "Tous les projets",
+      "github": "CorvusSoftware sur GitHub",
+      "rss": "Flux RSS",
+      "tagline": "Des logiciels ouverts, modulaires et indépendants : émulation rétro, IA locale et sécurité Discord.",
+      "site": "Le site",
+      "source": "Code source du site",
+      "external": "(site externe)"
     },
     "en": {
       "locale": "en_US",
@@ -44,7 +51,14 @@
       "home_notes": [
         "Published licenses are shown on the project cards.",
         "No commercial games, ROMs or protected BIOS files are provided. CorvusSoftware is not affiliated with Nintendo."
-      ]
+      ],
+      "all_projects": "All projects",
+      "github": "CorvusSoftware on GitHub",
+      "rss": "RSS feed",
+      "tagline": "Open, modular, independent software: retro emulation, local AI and Discord security.",
+      "site": "About this site",
+      "source": "Site source code",
+      "external": "(external site)"
     }
   },
   "pages": {

@@ -1,6 +1,100 @@
-/* Menu mobile en <details> : fonctionne sans JavaScript, menu.js ne fait que le refermer. */
+/* Menus en <details data-menu> : utilisables sans JavaScript, menu.js ne fait que les refermer. */
 @layer components {
-  .mobile-nav { position: static; display: block; }
+  header .top { position: relative; }
+
+  /* ── Lien GitHub (icône) ── */
+  .nav-github {
+    display: none;
+    padding: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-s);
+    color: var(--muted);
+    transition: color .15s, background-color .15s;
+  }
+  .nav-github:hover { color: var(--text); background: var(--moon-soft); }
+
+  /* ── Menu « Projets » (bureau) ── */
+  .nav-projects { display: none; }
+  .nav-projects summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .4rem .65rem;
+    border-radius: var(--radius-s);
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+    transition: color .15s, background-color .15s;
+  }
+  .nav-projects summary::-webkit-details-marker { display: none; }
+  .nav-projects summary:hover, .nav-projects[open] summary { color: var(--text); background: var(--moon-soft); }
+  .nav-projects .chevron { transition: transform .2s var(--ease); }
+  .nav-projects[open] .chevron { transform: rotate(180deg); }
+  .nav-panel {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + .5rem);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(ellipse 30rem 14rem at 100% 0, color-mix(in oklab, var(--moon-warm) 6%, transparent), transparent 70%),
+      var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .nav-pole > .overline {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 var(--space-2) var(--space-2);
+    color: var(--faint);
+  }
+  .nav-pole > .overline::before {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 .5rem var(--accent);
+  }
+  .nav-pole ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .nav-pole.emulation ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-pole a {
+    display: grid;
+    gap: .1rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition: background-color .15s;
+  }
+  .nav-pole a:hover, .nav-pole a[aria-current="page"] { background: var(--surface-2); }
+  .nav-pole a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--accent); }
+  .nav-pole strong { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; letter-spacing: -.01em; }
+  .nav-pole strong .arrow { color: var(--faint); }
+  .nav-pole span { color: var(--muted); font-size: var(--step--1); }
+  .nav-all {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-s);
+    color: var(--moon);
+    font-size: var(--step--1);
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .nav-all:hover { background: var(--moon-soft); }
+
+  /* ── Menu mobile ── */
+  .mobile-nav { display: block; }
   .mobile-nav summary {
     display: flex;
     align-items: center;
@@ -19,39 +113,55 @@
   }
   .mobile-nav summary::-webkit-details-marker { display: none; }
   .mobile-nav[open] summary { border-color: var(--moon-line); background: var(--surface-2); }
-  .mobile-links {
+  .mobile-panel {
     position: absolute;
     z-index: 30;
     top: calc(100% + .5rem);
     right: 0;
-    width: min(20rem, 100%);
-    display: grid;
-    gap: 2px;
-    margin: 0;
+    width: min(22rem, 100%);
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-2);
-    list-style: none;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-m);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
-  .mobile-links a {
+  .mobile-links { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .mobile-links a, .mobile-projects a {
     display: flex;
     align-items: center;
+    gap: .35rem;
     min-height: 2.75rem;
     padding: .5rem .75rem;
     border-radius: var(--radius-s);
     color: var(--text);
-    font-size: var(--step-0);
     text-decoration: none;
   }
-  .mobile-links a:hover, .mobile-links a[aria-current="page"] { background: var(--moon-soft); }
-  .mobile-links a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--moon); }
-  .mobile-links a:focus-visible { outline-offset: -3px; }
+  .mobile-links a:hover, .mobile-projects a:hover, .mobile-links a[aria-current="page"], .mobile-projects a[aria-current="page"] {
+    background: var(--moon-soft);
+  }
+  .mobile-links a[aria-current="page"], .mobile-projects a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--moon); }
+  .mobile-links a:focus-visible, .mobile-projects a:focus-visible { outline-offset: -3px; }
+  .mobile-projects { display: grid; gap: var(--space-3); margin-top: var(--space-2); padding: var(--space-3) 0 var(--space-1); border-top: 1px solid var(--line); }
+  .mobile-projects .overline {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 0 .75rem var(--space-1);
+    color: var(--faint);
+  }
+  .mobile-projects .overline::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); }
+  .mobile-projects ul { display: grid; margin: 0; padding: 0; list-style: none; }
+  .mobile-projects a { min-height: 2.5rem; color: var(--muted); font-size: var(--step--1); }
+  .mobile-projects .arrow { color: var(--faint); }
 
-  header .top { position: relative; }
-
+  @media (min-width: 40rem) {
+    .nav-github { display: grid; }
+  }
   @media (min-width: 64rem) {
     .mobile-nav { display: none; }
+    .nav-projects { display: block; }
   }
 }

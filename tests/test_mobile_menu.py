@@ -18,6 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CONFIG = json.loads((ROOT / "site" / "site.json").read_text(encoding="utf-8"))
+PROJECTS = json.loads((ROOT / "site" / "projects.json").read_text(encoding="utf-8"))
 
 
 MOUNT = urlsplit(CONFIG["base_url"]).path.strip("/")
@@ -126,7 +127,21 @@ def check_keyboard_and_desktop(browser, base):
         page.set_viewport_size({"width": 1280, "height": 820})
         page.goto(href(base, "home", "en"))
         expect(page.locator(".mobile-nav summary")).not_to_be_visible()
-        expect(page.locator(".menu").get_by_role("link", name="Projects", exact=True)).to_be_visible()
+        projects = page.locator(".nav-projects")
+        expect(projects.locator("summary")).to_have_text("Projects")
+        expect(projects.locator(".nav-panel")).not_to_be_visible()
+        projects.locator("summary").click()
+        panel_links = projects.locator(".nav-panel a")
+        expect(panel_links).to_have_count(len(PROJECTS["projects"]) + 1)
+        expect(projects.get_by_role("link", name="All projects", exact=True)).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(projects.locator(".nav-panel")).not_to_be_visible()
+        expect(projects.locator("summary")).to_be_focused()
+        projects.locator("summary").click()
+        projects.get_by_role("link", name="All projects", exact=True).click()
+        page.wait_for_url(href(base, "home", "en") + "#projects")
+        expect(projects.locator(".nav-panel")).not_to_be_visible()
+        expect(page.locator(".site-footer .footer-col a")).to_have_count(len(PROJECTS["projects"]) + 6)
         expect(page.locator(".resources-home .resource-tile a")).to_have_count(3)
     finally:
         page.close()

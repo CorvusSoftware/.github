@@ -1,17 +1,23 @@
-  <header>
+  <header class="site-header">
     <div class="wrap top">
       <a class="brand" href="$home"><img src="$favicon" width="32" height="32" alt="">CorvusSoftware</a>
       <nav class="menu" aria-label="$navigation">
 $desktop
-        <details class="mobile-nav">
+        <details class="mobile-nav" data-menu>
           <summary><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4h11m-11 4h11m-11 4h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>$menu</span></summary>
+          <div class="mobile-panel">
           <ul class="mobile-links">
 $mobile
           </ul>
+          <div class="mobile-projects">
+$mobile_projects
+          </div>
+          </div>
         </details>
         <div class="lang" role="group" aria-label="$languages">
 $language_links
         </div>
+        <a class="nav-github" href="$github" aria-label="$github_label">$github_icon</a>
       </nav>
     </div>
   </header>
