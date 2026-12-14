@@ -5,5 +5,5 @@
   "CorvusRepository": {"label": "MIT", "path": "main/LICENSE"},
   "CorvusLLM": {"label": "AGPL v3", "path": "main/LICENSE"},
   "CorvusAI": {"label": "AGPL v3", "path": "main/LICENSE"},
-  "cDefensor": null
+  "cDefensor": {"label": "AGPL v3", "path": "main/LICENSE"}
 }
