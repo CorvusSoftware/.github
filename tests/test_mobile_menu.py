@@ -217,6 +217,40 @@ def check_share_cards_and_news(browser, base):
         page.close()
 
 
+def check_screenshot_tour(browser, base):
+    assets = DOCS / "assets"
+    original = (assets / "corvusretro-android.jpg").stat().st_size
+    for pixels in (480, 768):
+        assert (assets / f"corvusretro-android-{pixels}.webp").stat().st_size < original * .4
+    for width, ratio, lang, expected, label in (
+        (360, 2, "fr", "480.webp", "Voir les repères sur la capture"),
+        (390, 3, "en", "768.webp", "See the screenshot guide"),
+    ):
+        page = browser.new_page(viewport={"width": width, "height": 780},
+                                device_scale_factor=ratio, java_script_enabled=False)
+        route(page, base)
+        try:
+            page.goto(href(base, "home", lang))
+            capture = page.locator(".retro-shot img")
+            capture.scroll_into_view_if_needed()
+            page.wait_for_load_state("load")
+            assert capture.evaluate("(e) => e.currentSrc").endswith(expected)
+            page.get_by_role("link", name=label, exact=True).click()
+            page.wait_for_url(href(base, "guide", lang) + "#tour")
+            tour = page.locator(".guide-tour")
+            expect(tour).to_be_in_viewport()
+            expect(tour.get_by_role("listitem")).to_have_count(3)
+            expect(tour.locator(".tour-markers")).to_have_attribute("aria-hidden", "true")
+            expect(tour.locator(".tour-marker")).to_have_count(3)
+            page.wait_for_load_state("load")
+            assert tour.locator("img").evaluate(
+                "(e) => e.complete && e.naturalWidth > 0 && e.currentSrc.endsWith('.webp')"
+            )
+            assert page.locator("body").evaluate("(e) => e.scrollWidth <= innerWidth")
+        finally:
+            page.close()
+
+
 def main():
     executable = os.getenv("CHROMIUM_EXECUTABLE")
     options = {"executable_path": executable} if executable else {}
@@ -228,9 +262,10 @@ def main():
             check_download_and_skip(browser, base)
             check_error_page(browser, base)
             check_share_cards_and_news(browser, base)
+            check_screenshot_tour(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS and share cards")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards and responsive tour")
 
 
 if __name__ == "__main__":

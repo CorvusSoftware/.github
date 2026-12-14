@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../../assets/corvus-mark.svg">
   <link rel="stylesheet" href="../../assets/site.css?v=ba7b0d7203">
-  <link rel="stylesheet" href="../../assets/resources.css?v=8eb3b19696">
+  <link rel="stylesheet" href="../../assets/resources.css?v=2ae2c5ea08">
   <link rel="stylesheet" href="../../assets/navigation.css?v=f87b81171d">
   <script src="../../assets/menu.js?v=3123ab3945" defer></script>
 </head>
@@ -60,6 +60,7 @@
       <div><p class="overline">Android guide</p><h1>Get started with CorvusRetro</h1><p class="lead">Install the Android prerelease, load a core and open your first game.</p></div>
       <div class="resource-emblem"><svg class="resource-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4h14v-4"/></svg></div>
     </div>
+    <p class="tour-jump"><a href="#tour">See the three markers on the screenshot</a></p>
     <div class="guide-layout">
       <ol class="guide-steps">
         <li class="resource-detail">
@@ -92,9 +93,27 @@
           <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusRetro/blob/main/docs/navigation.md">See the CorvusRetro menus <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </li>
       </ol>
-      <figure class="guide-shot">
-        <img src="../../assets/corvusretro-android.jpg" width="922" height="2048" loading="eager" decoding="async" alt="CorvusRetro’s Android home screen with shortcuts to the game library, cores and saves.">
-        <figcaption>CorvusRetro on Android, shown in French. The pictured game and artwork are not included.</figcaption>
+      <figure class="guide-shot guide-tour" id="tour" aria-labelledby="tour-title">
+        <div class="tour-screen">
+          <picture>
+            <source type="image/webp" srcset="../../assets/corvusretro-android-480.webp 480w, ../../assets/corvusretro-android-768.webp 768w" sizes="232px">
+            <img src="../../assets/corvusretro-android.jpg" width="922" height="2048" loading="eager" decoding="async" alt="CorvusRetro’s Android home screen with shortcuts to the game library, cores and saves.">
+          </picture>
+          <div class="tour-markers" aria-hidden="true">
+            <span class="tour-marker tour-marker-1">1</span>
+            <span class="tour-marker tour-marker-2">2</span>
+            <span class="tour-marker tour-marker-3">3</span>
+          </div>
+        </div>
+        <figcaption>
+          <h2 id="tour-title">Quick tour</h2>
+          <ol class="tour-key">
+            <li><strong>Library (Bibliothèque)</strong><span>Find the games you have imported.</span></li>
+            <li><strong>Cores (Cœurs)</strong><span>Load the emulator core for your game’s console.</span></li>
+            <li><strong>Saves</strong><span>Find your game saves.</span></li>
+          </ol>
+          <p class="tour-caption">Android screen shown in French. The game and artwork are not included.</p>
+        </figcaption>
       </figure>
     </div>
     <p class="resource-note">The base APK includes no cores or games. If the home screen shows that no core is active, go back to step 2.</p>

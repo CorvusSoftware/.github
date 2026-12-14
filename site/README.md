@@ -51,6 +51,28 @@ les JPEG de partage (1200 × 630), lancer `python3 scripts/render_share_cards.py
 les dépendances Chromium indiquées ci-dessous. Inclure les JPEG générés dans le commit.
 Le site publié ne charge pas Chromium ni d’outil tiers pour les afficher.
 
+## Mini-visite CorvusRetro
+
+Les repères numérotés sont superposés à la capture dans les guides FR et EN
+(positions et styles dans `docs/assets/resources.css`). Les légendes restent lisibles sans JavaScript.
+Les pages d’accueil et les guides chargent une variante WebP adaptée à la densité de l’écran ;
+le JPEG original reste le repli. À chaque changement de capture, vérifier les trois repères et
+régénérer les variantes, par exemple avec ImageMagick :
+
+```sh
+for width in 480 768; do
+  magick docs/assets/corvusretro-android.jpg -strip -resize "${width}x" -define webp:method=6 -quality 87 "docs/assets/corvusretro-android-${width}.webp"
+done
+```
+
+## Liens publics GitHub
+
+Le workflow **CorvusSoftware GitHub links** contrôle les liens publics vers l’organisation
+(articles de documentation, dépôts, versions et pages GitHub), chaque lundi, à la demande
+et après une mise à jour des sources. Un lien n’est signalé comme cassé que si deux requêtes
+confirment une absence HTTP 404 ou 410. Les pannes et limitations sont indiquées séparément.
+Les APK, déjà vérifiés par un autre workflow, ne sont pas téléchargés.
+
 ## Vérifications automatiques
 
 Le workflow **Site checks** vérifie que les pages générées sont à jour, les liens internes et les ancres existent, et le plan du site correspond exactement aux pages traduites. Il teste aussi la navigation tactile et clavier, le raccourci vers le contenu, le téléchargement et la page 404 dans Chromium, en local. Il ne modifie pas les paramètres de publication GitHub Pages et ne vérifie pas la disponibilité permanente des sites externes.

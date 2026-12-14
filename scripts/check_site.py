@@ -35,6 +35,8 @@ class Page(HTMLParser):
         for attribute in ("href", "src"):
             if attrs.get(attribute):
                 self.references.append(attrs[attribute])
+        if name == "source" and attrs.get("type") == "image/webp" and attrs.get("srcset"):
+            self.references.extend(part.strip().split()[0] for part in attrs["srcset"].split(",") if part.strip())
         if name == "link" and attrs.get("rel") == "alternate":
             if attrs.get("type") == "application/rss+xml":
                 self.feeds.append(attrs.get("href"))

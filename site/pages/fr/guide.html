@@ -4,6 +4,7 @@
       <div><p class="overline">Guide Android</p><h1>Démarrer avec CorvusRetro</h1><p class="lead">Installez la préversion Android, chargez un cœur, puis ouvrez votre premier jeu.</p></div>
       <div class="resource-emblem"><svg class="resource-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4h14v-4"/></svg></div>
     </div>
+    <p class="tour-jump"><a href="#tour">Voir les trois repères sur la capture</a></p>
     <div class="guide-layout">
       <ol class="guide-steps">
         <li class="resource-detail">
@@ -36,9 +37,27 @@
           <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusRetro/blob/main/docs/navigation.md">Voir les menus CorvusRetro <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </li>
       </ol>
-      <figure class="guide-shot">
-        <img src="../assets/corvusretro-android.jpg" width="922" height="2048" loading="eager" decoding="async" alt="Écran d’accueil de CorvusRetro avec les accès à la bibliothèque, aux cœurs et aux sauvegardes.">
-        <figcaption>Capture d’écran de CorvusRetro sur Android. Le jeu et la jaquette visibles ne sont pas inclus.</figcaption>
+      <figure class="guide-shot guide-tour" id="tour" aria-labelledby="tour-title">
+        <div class="tour-screen">
+          <picture>
+            <source type="image/webp" srcset="../assets/corvusretro-android-480.webp 480w, ../assets/corvusretro-android-768.webp 768w" sizes="232px">
+            <img src="../assets/corvusretro-android.jpg" width="922" height="2048" loading="eager" decoding="async" alt="Écran d’accueil de CorvusRetro avec les accès à la bibliothèque, aux cœurs et aux sauvegardes.">
+          </picture>
+          <div class="tour-markers" aria-hidden="true">
+            <span class="tour-marker tour-marker-1">1</span>
+            <span class="tour-marker tour-marker-2">2</span>
+            <span class="tour-marker tour-marker-3">3</span>
+          </div>
+        </div>
+        <figcaption>
+          <h2 id="tour-title">Mini-visite</h2>
+          <ol class="tour-key">
+            <li><strong>Bibliothèque</strong><span>Retrouvez les jeux que vous avez importés.</span></li>
+            <li><strong>Cœurs</strong><span>Chargez le moteur qui correspond à la console de votre jeu.</span></li>
+            <li><strong>Sauvegardes (Saves)</strong><span>Retrouvez les sauvegardes de vos parties.</span></li>
+          </ol>
+          <p class="tour-caption">Écran Android en français. Le jeu et la jaquette ne sont pas inclus.</p>
+        </figcaption>
       </figure>
     </div>
     <p class="resource-note">L’APK de base ne contient ni cœur ni jeu. Si l’accueil indique « Aucun cœur actif », revenez à l’étape 2.</p>
