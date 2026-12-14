@@ -8,13 +8,13 @@
 
   <p><strong>Des logiciels ouverts, modulaires et indépendants.</strong></p>
 
-  <p>Émulation rétro · Interopérabilité native · Recherche en intelligence artificielle</p>
+  <p>Émulation rétro · Interopérabilité native · IA locale et recherche</p>
 
-  <p><sub>Open-source retro emulation, native interoperability & experimental AI research.</sub></p>
+  <p><sub>Open-source retro emulation, native interoperability, local-first AI and language-model research.</sub></p>
 
   <p>
-    <a href="#nos-projets">Découvrir les projets</a> ·
-    <a href="#notre-écosystème">Comprendre l’écosystème</a> ·
+    <a href="#pour-commencer">Pour commencer</a> ·
+    <a href="#nos-projets">Nos projets</a> ·
     <a href="#contribuer">Contribuer</a>
   </p>
 
@@ -24,9 +24,13 @@
 
 ## Qui sommes-nous ?
 
-**CorvusSoftware** développe des projets open source autour de l’émulation de consoles classiques, des interfaces natives réutilisables et de la recherche en intelligence artificielle.
+CorvusSoftware développe des logiciels open source pour l’émulation de consoles classiques et l’intelligence artificielle. Les moteurs, les interfaces et les applications sont documentés et peuvent évoluer séparément.
 
-Notre approche privilégie la **séparation des responsabilités**, les **interfaces documentées** et le **développement ouvert**. Chaque dépôt a un rôle précis : moteur, contrat d’intégration, application, distribution ou expérimentation.
+## Pour commencer
+
+- **Jouer sur Android :** [télécharger CorvusRetro](https://github.com/CorvusSoftware/CorvusRetro/releases), puis installer un cœur depuis l’application.
+- **Intégrer un cœur :** suivre le [guide CorvusAPI](https://github.com/CorvusSoftware/CorvusAPI/blob/main/docs/GETTING-STARTED.md) pour relier un moteur à une application.
+- **Explorer l’IA locale :** consulter la [documentation CorvusLLM](https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/README.md) et sa [feuille de route](https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/roadmap/ROADMAP.md).
 
 ## Nos projets
 
@@ -34,47 +38,35 @@ Notre approche privilégie la **séparation des responsabilités**, les **interf
 
 | Projet | Rôle |
 | :--- | :--- |
-| **[CorvusCore](https://github.com/CorvusSoftware/CorvusCore)** | Moteurs d’émulation **Game Boy, Game Boy Color et Game Boy Advance**, développés en **C++20**. Le support GBA reste expérimental. |
-| **[CorvusAPI](https://github.com/CorvusSoftware/CorvusAPI)** | Contrat d’interopérabilité **C** entre cœurs natifs et frontends. L’ABI de base est encore expérimentale. |
-| **[CorvusRetro](https://github.com/CorvusSoftware/CorvusRetro)** | Frontend **Android natif en C11** : bibliothèque de jeux, commandes tactiles, sauvegardes et chargement de cœurs. |
-| **[CorvusRepository](https://github.com/CorvusSoftware/CorvusRepository)** | Catalogue, validation et distribution indépendante des modules d’émulation compatibles avec CorvusAPI. |
+| **[CorvusRetro](https://github.com/CorvusSoftware/CorvusRetro)** | Application Android native en C11, avec bibliothèque de jeux, commandes tactiles et cœurs téléchargeables séparément. |
+| **[CorvusCore](https://github.com/CorvusSoftware/CorvusCore)** | Moteurs d’émulation Game Boy, Game Boy Color et Game Boy Advance en C++20. La compatibilité GBA reste expérimentale. |
+| **[CorvusAPI](https://github.com/CorvusSoftware/CorvusAPI)** | Interface binaire (ABI) en C permettant à une application de charger des cœurs natifs. L’ABI de base reste expérimentale. |
+| **[CorvusRepository](https://github.com/CorvusSoftware/CorvusRepository)** | Catalogue et distribution des cœurs compatibles avec CorvusAPI, indépendamment de l’application Android. |
 
-### Recherche en intelligence artificielle
+### IA locale et recherche
 
-**[CorvusAI](https://github.com/CorvusSoftware/CorvusAI)** explore la création d’un modèle de langage à partir d’une initialisation aléatoire, avec **Python et PyTorch** :
-
-- **CorvusBrain** : modèle, tokenisation, entraînement et inférence locale.
-- **CorvusCode** : projet d’assistant de programmation à plus long terme.
-
-> CorvusAI est un projet de recherche **expérimental** ; il ne s’agit pas d’un assistant de programmation prêt pour la production.
+| Projet | Rôle |
+| :--- | :--- |
+| **[CorvusLLM](https://github.com/CorvusSoftware/CorvusLLM)** | Application d’IA personnelle en développement, conçue pour privilégier les modèles locaux GGUF et demander l’accord de l’utilisateur avant tout traitement distant. Le prototype de chat local a été testé sous Linux ; les versions mobiles restent à valider, et Companion et Work sont prévus. |
+| **[CorvusAI](https://github.com/CorvusSoftware/CorvusAI)** | Recherche en Python et PyTorch sur l’entraînement de modèles de langage sans poids préentraînés. CorvusBrain est le socle expérimental ; CorvusCode reste un projet d’assistant de programmation. |
 
 ## Notre écosystème
 
-- **CorvusCore** fournit les moteurs natifs.
-- **CorvusAPI** définit le contrat commun permettant aux frontends d’utiliser des cœurs compatibles.
-- **CorvusRetro** exploite ce contrat dans une application Android.
-- **CorvusRepository** maintient les catalogues et les archives de cœurs distribués séparément de l’application.
-- **CorvusAI** constitue une branche de recherche indépendante consacrée aux modèles de langage.
-
-Cette architecture permet de faire évoluer les moteurs, les interfaces, l’application et leur distribution sans les confondre.
-
-## Technologies
-
-**C11** · **C++20** · **Python** · **PyTorch** · **Android** · **CMake** · **GitHub Actions**
+CorvusRetro charge les cœurs via CorvusAPI. CorvusCore fournit les moteurs officiels, distribués par CorvusRepository : un cœur compatible peut être mis à jour sans publier une nouvelle version de l’application Android. Côté IA, CorvusLLM développe l’application, tandis que CorvusAI étudie l’entraînement de modèles.
 
 ## Contribuer
 
-Les retours techniques, les signalements de bugs et les propositions d’amélioration sont les bienvenus. Consultez la documentation et les consignes de contribution du dépôt concerné avant d’ouvrir une issue ou une pull request.
+Les retours, les signalements de bugs et les contributions sont les bienvenus. Consultez le guide du dépôt concerné avant d’ouvrir une issue ou une pull request.
 
-- [Explorer tous les dépôts](https://github.com/orgs/CorvusSoftware/repositories)
+- [Tous les dépôts publics](https://github.com/orgs/CorvusSoftware/repositories)
 - [Contribuer à CorvusCore](https://github.com/CorvusSoftware/CorvusCore/blob/main/CONTRIBUTING.md)
 - [Contribuer à CorvusAI](https://github.com/CorvusSoftware/CorvusAI/blob/main/CONTRIBUTING.md)
 
 ## Licences et transparence
 
-Les projets sont publiés sous des licences open source propres à chaque dépôt, notamment **AGPL-3.0-only** et **MIT**. Consultez les fichiers `LICENSE` correspondants avant toute réutilisation.
+Les licences varient selon le dépôt, notamment **AGPL-3.0-only** et **MIT**. Consultez le fichier `LICENSE` du projet avant de réutiliser son code.
 
-**Émulation :** aucun jeu commercial, ROM ou BIOS protégé n’est fourni avec les projets. CorvusSoftware n’est pas affilié à Nintendo.
+**Émulation :** aucun jeu commercial, ROM ou BIOS protégé n’est fourni. CorvusSoftware n’est pas affilié à Nintendo.
 
 ---
 
