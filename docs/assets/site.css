@@ -104,3 +104,16 @@ footer { border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
 .arrow { flex: none; vertical-align: -.1em; }
 .card h4 .arrow { color: var(--accent); margin-inline-start: .2rem; }
+
+.foot-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; text-underline-offset: .26em; }
+.foot-links a:hover, .info-page a:hover { color: var(--bright); }
+.info-page { padding-block: clamp(2.4rem, 7vw, 5.3rem); }
+.info-page article { max-width: 46rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; margin-bottom: 1.4rem; color: var(--muted); font-size: .88rem; }
+.info-page h1 { font-size: clamp(2.1rem, 5vw, 4.1rem); letter-spacing: -.055em; overflow-wrap: anywhere; }
+.info-page .lead { max-width: 42rem; margin-top: 1rem; }
+.info-date { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+.info-page section { margin-top: 2rem; padding-top: 1.35rem; border-top: 1px solid var(--line); }
+.info-page h2 { font-size: 1.38rem; margin-bottom: .65rem; }
+.info-page section p + p { margin-top: .65rem; }
+.info-page a { text-underline-offset: .22em; }
