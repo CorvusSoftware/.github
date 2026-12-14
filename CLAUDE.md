@@ -135,6 +135,10 @@ Composants : `.project-hero`, `.project-facts`, `.engine-list`, `.key-points`, `
 (`emulation`, `ai`, `security`) sur `<main>` fixe `--accent`.
 Ne jamais inventer de version, de statistique ou de fonctionnalité : la source de vérité est le dépôt GitHub.
 Un lien vers une documentation uniquement en français est signalé « (French) » dans la version anglaise.
+Accueil (4 sections) : `.raven-home` (corbeau + 3 projets en vedette), `#projects` (trois `.pole` avec cartes
+`.card` entièrement cliquables vers les fiches), `#ecosystem` (schéma + aperçu CorvusRetro), `#contribute`
+(`{{latest_news}}` généré depuis `releases.json` + 3 tuiles). Un pseudo-élément décoratif dans un titre utilise
+`content: "…" / ""` pour ne pas modifier son nom accessible.
 Rappel légal permanent : aucune ROM, BIOS ou jeu commercial fourni ; pas d'affiliation à Nintendo.
 
 ## 6. Git

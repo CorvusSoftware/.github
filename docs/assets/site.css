@@ -541,26 +541,22 @@
     }
   }
 
-  /* ── Catalogue des projets ── */
+  /* ── Catalogue : trois pôles ── */
   .projects { padding-block: var(--space-8); border-top: 1px solid var(--line); }
-  .cluster + .cluster { margin-top: var(--space-7); }
-  .cluster-heading {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--line);
-  }
-  .cluster-heading h3 { font-size: var(--step-1); letter-spacing: -.02em; }
-  .cluster .number {
+  .poles { display: grid; gap: var(--space-7); }
+  .pole { display: grid; gap: var(--space-4); }
+  .pole-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-3); }
+  .pole-intro h3 { font-size: var(--step-2); letter-spacing: -.03em; }
+  .pole-intro p { grid-column: 1 / -1; max-width: 34rem; color: var(--muted); font-size: var(--step--1); }
+  .pole .number {
     display: grid;
     place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 2rem;
+    height: 2rem;
     border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent);
     border-radius: 50%;
     color: var(--accent);
+    box-shadow: 0 0 1rem -.3rem var(--accent);
   }
   .cards { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
   .card {
@@ -572,7 +568,7 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-m);
     background: linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--surface) 60%, var(--night)));
-    transition: border-color .2s var(--ease);
+    transition: border-color .2s var(--ease), transform .2s var(--ease), background-color .2s var(--ease);
   }
   .card::before {
     content: "";
@@ -582,23 +578,38 @@
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
     opacity: .7;
   }
-  .card:hover { border-color: var(--line-strong); }
+  .card:hover { border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); transform: translateY(-2px); }
+  .card:focus-within { outline: 3px solid var(--moon); outline-offset: 3px; }
   .card .tag { color: var(--accent); }
   .card h4 { margin: var(--space-3) 0 var(--space-2); font-size: var(--step-2); letter-spacing: -.03em; overflow-wrap: anywhere; }
-  .card h4 a { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; }
-  .card h4 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-  .card h4 .arrow { color: var(--accent); }
-  .card h4 span { color: var(--accent); font-weight: 500; font-size: .8em; }
+  .card h4 a { text-decoration: none; }
+  .card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-m); }
+  .card h4 a:focus-visible { outline: none; }
+  .card h4 a::before {
+    content: "→" / "";
+    float: right;
+    margin-inline-start: var(--space-2);
+    color: var(--accent);
+    font-size: .7em;
+    line-height: 1.6;
+    transition: transform .2s var(--ease);
+  }
+  .card:hover h4 a::before { transform: translateX(3px); }
   .card p { color: var(--muted); font-size: var(--step--1); line-height: 1.6; }
-  .card p.project-license { color: var(--faint); }
+  .card .project-license { position: relative; z-index: 1; width: fit-content; margin-top: auto; padding-top: var(--space-3); }
   @media (min-width: 40rem) {
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .security .cards { grid-template-columns: minmax(0, 1fr); }
   }
+  @media (min-width: 64rem) {
+    .pole { grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.6fr); gap: var(--space-6); align-items: start; }
+    .pole-intro { position: sticky; top: 6rem; padding-top: var(--space-2); }
+    .pole + .pole { padding-top: var(--space-7); border-top: 1px solid var(--line); }
+  }
 
   /* ── Écosystème d’émulation ── */
-  .ecosystem { margin-block: 0 var(--space-8); }
-  .ecosystem .section-head { margin-bottom: var(--space-5); }
+  .ecosystem { display: grid; gap: var(--space-4); margin-block: var(--space-8); }
+  .ecosystem > .section-head { margin-bottom: var(--space-2); }
   .ecosystem-panel {
     padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid var(--line);
@@ -656,7 +667,6 @@
     display: grid;
     gap: var(--space-6);
     align-items: center;
-    margin-bottom: var(--space-8);
     padding: clamp(1.35rem, 5vw, 3.5rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
@@ -666,9 +676,9 @@
     overflow: hidden;
   }
   .retro-intro .overline { margin-bottom: var(--space-3); color: var(--pole-emu); }
-  .retro-intro h2 { font-size: var(--step-4); letter-spacing: -.045em; }
+  .retro-intro h2, .retro-intro h3 { font-size: var(--step-3); letter-spacing: -.04em; }
   .retro-intro .lead { margin-top: var(--space-4); }
-  .retro-intro .button { margin-top: var(--space-5); }
+  .retro-intro .actions { margin-top: var(--space-5); }
   .retro-note { margin-top: var(--space-4); color: var(--faint); font-size: var(--step--1); }
   .retro-shot { width: min(100%, 15rem); margin-inline: auto; }
   .retro-shot img {

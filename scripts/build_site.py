@@ -168,6 +168,21 @@ def pole_nav(manifest: dict, projects: dict, name: str, key: str, lang: str, rou
     return "\n    ".join(parts)
 
 
+def latest_news(manifest: dict, entries: list, lang: str, route: str, limit: int = 3) -> str:
+    """Most recent releases for the home page, linking to their entry in the bilingual journal."""
+    news_route = rel(route, manifest["pages"]["news"]["translations"][lang]["route"])
+    items = []
+    for entry in entries[:limit]:
+        text = entry["translations"][lang]
+        items.append(
+            f'<li><a href="{escape(news_route)}#{escape(entry["id"])}">'
+            f'<span class="news-home-meta"><time datetime="{entry["published_at"][:10]}">{escape(text["date_label"])}</time>'
+            f'<span class="project-state">{escape(text["kind"])}</span></span>'
+            f'<strong>{escape(text["title"])}</strong><span>{escape(entry["release"])}</span></a></li>'
+        )
+    return '<ol class="news-home-list">' + "".join(items) + "</ol>"
+
+
 def nav_links(manifest: dict, projects: dict, key: str, lang: str, route: str) -> dict:
     pages, locales = manifest["pages"], manifest["locales"]
     copy = locales[lang]
@@ -352,6 +367,8 @@ def render() -> dict:
                 body = body.replace("{{guide_doc_ref}}", escape(docs_tag or "main")).replace(
                     "{{guide_doc_version}}", guide_doc_note(docs_tag, lang)
                 )
+            if key == "home":
+                body = body.replace("{{latest_news}}", latest_news(manifest, news_items, lang, route))
             if key == "news":
                 body = body.replace("{{release_items}}", release_items(SITE, news_items, lang)).replace(
                     "{{feed_url}}", escape(rel(route, FEED_PATHS[lang]))
