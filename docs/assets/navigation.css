@@ -59,5 +59,7 @@
   .mobile-nav summary { padding-inline: .5rem; }
 }
 @media (max-width: 22rem) {
+  header .top { gap: .4rem; }
+  header .top > .brand { min-width: 0; overflow-wrap: anywhere; }
   .mobile-nav summary svg { display: none; }
 }

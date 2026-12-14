@@ -185,6 +185,15 @@
 .report-links > a { min-height: 2.75rem; display: inline-flex; align-items: center; text-underline-offset: .23em; }
 .guide-report .guide-report-note { font-size: .84rem; margin-top: .85rem; }
 @media (max-width: 46rem) {
-  .hero-paths ul { grid-template-columns: 1fr; }
+  .hero-paths ul { grid-template-columns: minmax(0, 1fr); }
   .hero-paths a { min-height: 3.35rem; padding: .55rem .72rem; }
+}
+@media (max-width: 34rem) {
+  /* Do not let intrinsic image or font sizes widen these one-column layouts. */
+  .hero, .section-head, .cards, .flow-diagram, .flow-supply, .retro-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero h1, .hero-paths a, .section-head h2, .cluster-heading h3 {
+    overflow-wrap: anywhere;
+  }
 }

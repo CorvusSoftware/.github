@@ -260,7 +260,13 @@ def check_entry_paths_and_draft(browser, base):
             page.goto(href(base, "home", lang))
             paths = page.locator(".hero-paths").get_by_role("link")
             expect(paths).to_have_count(3)
-            assert page.locator("body").evaluate("(e) => e.scrollWidth <= innerWidth")
+            bounds = page.evaluate("""() => ({
+                viewport: innerWidth, actual: document.body.scrollWidth,
+                outliers: [...document.querySelectorAll('body *')]
+                    .filter(e => e.getBoundingClientRect().right > innerWidth + 1)
+                    .slice(0, 8).map(e => [e.localName, e.getAttribute('class'), e.getBoundingClientRect().right])
+            })""")
+            assert bounds["actual"] <= bounds["viewport"], f"{lang}/{width}: horizontal overflow {bounds}"
             for idx, (key, fragment) in enumerate((("guide", "#download"), ("llm", ""), ("help", ""))):
                 assert paths.nth(idx).evaluate("(a) => a.href") == href(base, key, lang) + fragment
             paths.first.click()
