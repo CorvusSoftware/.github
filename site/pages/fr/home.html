@@ -1,25 +1,54 @@
   <main id="main">
-    <section class="hero wrap" aria-labelledby="headline">
-      <div>
-        <p class="overline">Émulation · IA locale · Sécurité</p>
-        <h1 id="headline">Des logiciels ouverts, <span>modulaires et indépendants.</span></h1>
-        <p class="lead">Des consoles classiques à l’IA locale, CorvusSoftware construit des projets open source aux rôles bien définis.</p>
-        <nav class="hero-paths" aria-label="Choisir par objectif">
-          <ul>
-            <li><a href="./demarrer/#download"><strong>Jouer sur Android</strong><span>CorvusRetro · préversion</span></a></li>
-            <li><a href="./corvusllm/"><strong>Découvrir l’IA locale</strong><span>CorvusLLM · prototype</span></a></li>
-            <li><a href="./contribuer/"><strong>Contribuer</strong><span>Code, traduction ou bug</span></a></li>
-          </ul>
-        </nav>
-        <div class="hero-secondary">
-          <a href="#projects">Voir les projets <span aria-hidden="true">↓</span></a>
-          <a href="https://github.com/CorvusSoftware">Voir sur GitHub <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <section class="observatory" aria-labelledby="headline">
+      <div class="wrap observatory-hero">
+        <div>
+          <p class="overline">Organisation GitHub · projets open source</p>
+          <h1 id="headline">Du rétro sur Android. <span>De l’IA en local.</span></h1>
+          <p class="lead">Explorez les projets CorvusSoftware : émulation, intelligence artificielle locale et sécurité Discord.</p>
+          <div class="actions">
+            <a class="button primary observatory-primary" href="#projects">Explorer les projets <span aria-hidden="true">↓</span></a>
+            <a class="observatory-link" href="./demarrer/#download">Guide Android</a>
+            <a class="observatory-link" href="https://github.com/CorvusSoftware">Voir sur GitHub <svg class="arrow" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
+        <figure class="observatory-figure">
+          <img src="./assets/raven.svg" width="640" height="490" alt="Un grand corbeau perché sur une branche devant la lune.">
+          <svg class="observatory-reticle" viewBox="0 0 640 490" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+            <circle cx="376" cy="196" r="185" opacity=".5" stroke-dasharray="2 7"/>
+            <path d="M27 48V27h21m544 0h21v21M27 413v21h21m544 0h21v-21M536 170h14m-7-7v14M102 129h10m-5-5v10" stroke-width="1.5"/>
+          </svg>
+          <figcaption class="overline"><span>Grand corbeau</span><span>Atlas des projets</span></figcaption>
+        </figure>
       </div>
-      <figure class="figure">
-        <img src="./assets/raven.svg" width="640" height="490" alt="Un grand corbeau perché sur une branche devant la lune.">
-        <figcaption class="overline"><span>Atlas des projets</span><span>03 domaines</span></figcaption>
-      </figure>
+      <section class="observatory-featured wrap" aria-labelledby="featured">
+        <div class="observatory-featured-heading">
+          <h2 id="featured">Projets à découvrir</h2>
+          <span class="overline" aria-hidden="true">03 / En vedette</span>
+        </div>
+        <ul class="observatory-cards">
+          <li class="emulation">
+            <a href="./demarrer/#download">
+              <span class="overline"><span aria-hidden="true">01</span> Émulation</span>
+              <span class="observatory-card-title"><strong>CorvusRetro</strong><span class="observatory-status">Préversion</span></span>
+              <span class="observatory-card-hint">Jouer sur Android</span>
+            </a>
+          </li>
+          <li class="ai">
+            <a href="./corvusllm/">
+              <span class="overline"><span aria-hidden="true">02</span> IA locale</span>
+              <span class="observatory-card-title"><strong>CorvusLLM</strong><span class="observatory-status">Prototype</span></span>
+              <span class="observatory-card-hint">Découvrir l’IA locale</span>
+            </a>
+          </li>
+          <li class="security">
+            <a href="./cdefensor/">
+              <span class="overline"><span aria-hidden="true">03</span> Sécurité Discord</span>
+              <span class="observatory-card-title"><strong>cDefensor</strong><span class="observatory-status">En développement</span></span>
+              <span class="observatory-card-hint">Voir l’état du projet</span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </section>
     <section class="projects" id="projects" aria-labelledby="catalog">
       <div class="wrap">

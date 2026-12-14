@@ -251,24 +251,40 @@ def check_screenshot_tour(browser, base):
             page.close()
 
 
-def check_entry_paths_and_draft(browser, base):
-    for lang, width in (("fr", 320), ("en", 1280)):
-        page = browser.new_page(viewport={"width": width, "height": 800}, reduced_motion="reduce",
+def check_observatory_and_draft(browser, base):
+    statuses = {
+        "fr": ("Préversion", "Prototype", "En développement"),
+        "en": ("Prerelease", "Prototype", "In development"),
+    }
+    for lang in CONFIG["locales"]:
+        page = browser.new_page(viewport={"width": 320, "height": 800}, reduced_motion="reduce",
                                 java_script_enabled=False)
         route(page, base)
         try:
-            page.goto(href(base, "home", lang))
-            paths = page.locator(".hero-paths").get_by_role("link")
+            home = href(base, "home", lang)
+            page.goto(home)
+            hero = page.locator(".observatory")
+            raven = hero.get_by_role("img")
+            expect(raven).to_be_visible()
+            assert raven.evaluate("(img) => img.complete && img.naturalWidth > 0")
+            for width in (320, 390, 768, 769, 1024, 1440):
+                page.set_viewport_size({"width": width, "height": 800})
+                bounds = page.evaluate("""() => ({
+                    viewport: innerWidth, actual: document.body.scrollWidth,
+                    outliers: [...document.querySelectorAll('body *')]
+                        .filter(e => e.getBoundingClientRect().right > innerWidth + 1)
+                        .slice(0, 8).map(e => [e.localName, e.getAttribute('class'), e.getBoundingClientRect().right])
+                })""")
+                assert bounds["actual"] <= bounds["viewport"], f"{lang}/{width}: horizontal overflow {bounds}"
+            paths = hero.locator(".observatory-cards").get_by_role("link")
             expect(paths).to_have_count(3)
-            bounds = page.evaluate("""() => ({
-                viewport: innerWidth, actual: document.body.scrollWidth,
-                outliers: [...document.querySelectorAll('body *')]
-                    .filter(e => e.getBoundingClientRect().right > innerWidth + 1)
-                    .slice(0, 8).map(e => [e.localName, e.getAttribute('class'), e.getBoundingClientRect().right])
-            })""")
-            assert bounds["actual"] <= bounds["viewport"], f"{lang}/{width}: horizontal overflow {bounds}"
-            for idx, (key, fragment) in enumerate((("guide", "#download"), ("llm", ""), ("help", ""))):
+            for idx, (key, fragment) in enumerate((("guide", "#download"), ("llm", ""), ("defender", ""))):
                 assert paths.nth(idx).evaluate("(a) => a.href") == href(base, key, lang) + fragment
+                expect(paths.nth(idx)).to_contain_text(statuses[lang][idx])
+            page.set_viewport_size({"width": 390 if lang == "fr" else 1440, "height": 800})
+            hero.locator(".observatory-primary").click()
+            page.wait_for_url(home + "#projects")
+            expect(page.locator("#catalog")).to_be_in_viewport()
             paths.first.click()
             page.wait_for_url(href(base, "guide", lang) + "#download")
             shortcuts = page.locator(".guide-shortcuts").get_by_role("link")
@@ -324,6 +340,11 @@ def check_repository_licenses_and_faq_links(browser, base):
                     )
                     expect(row.get_by_role("link")).to_contain_text(license["label"])
 
+            page.goto(href(base, "defender", lang))
+            license_link = page.locator(".project-license").get_by_role("link")
+            expect(license_link).to_have_attribute("href", "https://github.com/CorvusSoftware/cDefensor/blob/main/LICENSE")
+            expect(license_link).to_have_text("AGPL v3")
+
             guide = href(base, "guide", lang)
             for anchor in ("faq-no-core", "faq-game-missing", "faq-save-state"):
                 # Go through a different document so the next navigation starts with all answers closed.
@@ -357,11 +378,11 @@ def main():
             check_error_page(browser, base)
             check_share_cards_and_news(browser, base)
             check_screenshot_tour(browser, base)
-            check_entry_paths_and_draft(browser, base)
+            check_observatory_and_draft(browser, base)
             check_repository_licenses_and_faq_links(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, entry paths, issue draft, licenses and FAQ permalinks")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, Observatoire entry paths, issue draft, licenses and FAQ permalinks")
 
 
 if __name__ == "__main__":

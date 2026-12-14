@@ -136,34 +136,7 @@
 .tour-key strong { display: block; color: var(--text); }
 .tour-caption { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: .58rem; }
 
-.hero-paths { margin-top: 1.65rem; }
-.hero-paths ul, .guide-shortcuts ul { list-style: none; padding: 0; margin: 0; }
-.hero-paths ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
-.hero-paths a {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: .3rem;
-  height: 100%;
-  min-height: 4.65rem;
-  padding: .68rem .72rem;
-  border: 1px solid #53688a;
-  border-radius: .55rem;
-  background: #151f32;
-  color: var(--text);
-  text-decoration: none;
-  line-height: 1.3;
-}
-.hero-paths li:first-child a { background: #203353; border-color: #8196bb; }
-.hero-paths a:hover { background: #243856; text-decoration: underline; text-underline-offset: .22em; }
-.hero-paths strong { font-size: .9rem; }
-.hero-paths span { color: var(--muted); font-size: .76rem; }
-.hero-secondary { display: flex; flex-wrap: wrap; gap: .42rem 1rem; margin-top: .9rem; }
-.hero-secondary a {
-  display: inline-flex; align-items: center; gap: .28rem;
-  min-height: 2rem; color: var(--bright); font-size: .85rem;
-  text-underline-offset: .24em;
-}
+.guide-shortcuts ul { list-style: none; padding: 0; margin: 0; }
 .guide-shortcuts {
   margin-top: 1.25rem;
   border: 1px solid var(--line);
@@ -184,16 +157,12 @@
 .report-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; margin-top: .85rem; }
 .report-links > a { min-height: 2.75rem; display: inline-flex; align-items: center; text-underline-offset: .23em; }
 .guide-report .guide-report-note { font-size: .84rem; margin-top: .85rem; }
-@media (max-width: 46rem) {
-  .hero-paths ul { grid-template-columns: minmax(0, 1fr); }
-  .hero-paths a { min-height: 3.35rem; padding: .55rem .72rem; }
-}
 @media (max-width: 34rem) {
   /* Do not let intrinsic image or font sizes widen these one-column layouts. */
-  .hero, .section-head, .cards, .flow-diagram, .flow-supply, .retro-showcase {
+  .section-head, .cards, .flow-diagram, .flow-supply, .retro-showcase {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero h1, .hero-paths a, .section-head h2, .cluster-heading h3 {
+  .section-head h2, .cluster-heading h3 {
     overflow-wrap: anywhere;
   }
 }
