@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://corvussoftware.github.io/.github/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/demarrer/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/demarrer/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/get-started/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/get-started/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/demarrer/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/get-started/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/nouveautes/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/nouveautes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/news/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/news/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/nouveautes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/news/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/contribuer/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/contribuer/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/contribute/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/contribute/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/contribuer/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/contribute/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/corvusllm/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusllm/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusllm/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/corvusllm/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusllm/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusllm/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/cdefensor/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/cdefensor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/cdefensor/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/cdefensor/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/cdefensor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/cdefensor/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/confidentialite/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/confidentialite/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/confidentialite/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/mentions-legales/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/legal-notice/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/legal-notice/" />
+  </url>
+</urlset>

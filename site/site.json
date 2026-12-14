@@ -1,0 +1,178 @@
+{
+  "base_url": "https://corvussoftware.github.io/.github/",
+  "brand": "CorvusSoftware",
+  "locales": {
+    "fr": {
+      "locale": "fr_FR",
+      "skip": "Aller au contenu",
+      "navigation": "Navigation principale",
+      "languages": "Langues",
+      "language_name": "Français",
+      "footer": "Informations du site",
+      "menu": "Menu",
+      "projects": "Projets",
+      "ecosystem": "Écosystème",
+      "guide": "Guide CorvusRetro",
+      "news": "Nouveautés",
+      "help": "Contribuer",
+      "resources": "Ressources",
+      "privacy": "Confidentialité",
+      "legal": "Mentions légales",
+      "social_alt": "CorvusSoftware, carte de partage illustrée par un grand corbeau sur fond bleu nuit.",
+      "home_notes": [
+        "Les licences varient selon le dépôt. Consultez le fichier LICENSE de chaque projet.",
+        "Aucun jeu commercial, ROM ou BIOS protégé n’est fourni. CorvusSoftware n’est pas affilié à Nintendo."
+      ]
+    },
+    "en": {
+      "locale": "en_US",
+      "skip": "Skip to content",
+      "navigation": "Main navigation",
+      "languages": "Languages",
+      "language_name": "English",
+      "footer": "Site information",
+      "menu": "Menu",
+      "projects": "Projects",
+      "ecosystem": "Ecosystem",
+      "guide": "CorvusRetro guide",
+      "news": "News",
+      "help": "Contribute",
+      "resources": "Resources",
+      "privacy": "Privacy",
+      "legal": "Legal notice",
+      "social_alt": "CorvusSoftware share card with a common raven against a midnight-blue background.",
+      "home_notes": [
+        "Licenses vary by repository. See the LICENSE file in each project.",
+        "No commercial games, ROMs or protected BIOS files are provided. CorvusSoftware is not affiliated with Nintendo."
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "layout": "home",
+      "translations": {
+        "fr": {
+          "route": "",
+          "title": "CorvusSoftware | Des logiciels ouverts, modulaires et indépendants",
+          "description": "Découvrez les projets open source de CorvusSoftware : émulation rétro, IA locale et sécurité Discord.",
+          "social_title": "CorvusSoftware | Des logiciels ouverts, modulaires et indépendants"
+        },
+        "en": {
+          "route": "en/",
+          "title": "CorvusSoftware | Open, modular, independent software",
+          "description": "Explore CorvusSoftware’s open-source projects: retro emulation, local AI and Discord security.",
+          "social_title": "CorvusSoftware | Open, modular, independent software"
+        }
+      }
+    },
+    "guide": {
+      "layout": "resource",
+      "translations": {
+        "fr": {
+          "route": "demarrer/",
+          "title": "Démarrer avec CorvusRetro",
+          "description": "Installez la préversion Android, chargez un cœur, puis ouvrez votre premier jeu."
+        },
+        "en": {
+          "route": "en/get-started/",
+          "title": "Get started with CorvusRetro",
+          "description": "Install the Android prerelease, load a core and open your first game."
+        }
+      }
+    },
+    "news": {
+      "layout": "resource",
+      "translations": {
+        "fr": {
+          "route": "nouveautes/",
+          "title": "Journal des nouveautés",
+          "description": "Les sorties importantes et les jalons de CorvusSoftware, avec ce qui change et ce qui reste à valider."
+        },
+        "en": {
+          "route": "en/news/",
+          "title": "What’s new",
+          "description": "Major CorvusSoftware releases and development milestones, with what changed and what still needs testing."
+        }
+      }
+    },
+    "help": {
+      "layout": "resource",
+      "translations": {
+        "fr": {
+          "route": "contribuer/",
+          "title": "Première contribution",
+          "description": "Un bug bien décrit, une traduction relue ou un correctif ciblé : choisissez la contribution qui vous convient."
+        },
+        "en": {
+          "route": "en/contribute/",
+          "title": "Your first contribution",
+          "description": "A clear bug report, a better translation or a focused fix: pick the contribution that suits you."
+        }
+      }
+    },
+    "llm": {
+      "layout": "status",
+      "translations": {
+        "fr": {
+          "route": "corvusllm/",
+          "title": "CorvusLLM : avancement",
+          "description": "Le prototype de chat avec un modèle local GGUF a été testé sous Linux. Il ne s’agit pas d’une application mobile prête à installer.",
+          "social_title": "CorvusLLM : avancement"
+        },
+        "en": {
+          "route": "en/corvusllm/",
+          "title": "CorvusLLM : project status",
+          "description": "The local GGUF chat prototype has been tested on Linux. It is not a mobile app ready to install.",
+          "social_title": "CorvusLLM : project status"
+        }
+      }
+    },
+    "defender": {
+      "layout": "status",
+      "translations": {
+        "fr": {
+          "route": "cdefensor/",
+          "title": "cDefensor : avancement",
+          "description": "Le socle d’un bot de sécurité Discord est en développement. La revue des incidents avance, mais aucun service public n’est proposé.",
+          "social_title": "cDefensor : avancement"
+        },
+        "en": {
+          "route": "en/cdefensor/",
+          "title": "cDefensor : project status",
+          "description": "The foundations of a Discord security bot are in development. Incident review is progressing, but no public service is available.",
+          "social_title": "cDefensor : project status"
+        }
+      }
+    },
+    "privacy": {
+      "layout": "legal",
+      "translations": {
+        "fr": {
+          "route": "confidentialite/",
+          "title": "Politique de confidentialité",
+          "description": "Cette politique concerne uniquement le site vitrine de CorvusSoftware. Les applications, dépôts et services accessibles par les liens du site peuvent avoir leurs propres règles."
+        },
+        "en": {
+          "route": "en/privacy/",
+          "title": "Privacy policy",
+          "description": "This policy applies only to the CorvusSoftware website. The apps, repositories and services linked from this site may have their own policies."
+        }
+      }
+    },
+    "legal": {
+      "layout": "legal",
+      "translations": {
+        "fr": {
+          "route": "mentions-legales/",
+          "title": "Mentions légales",
+          "description": "Informations sur l’édition et l’hébergement du site vitrine de CorvusSoftware."
+        },
+        "en": {
+          "route": "en/legal-notice/",
+          "title": "Legal notice",
+          "description": "Publisher and hosting information for the CorvusSoftware website."
+        }
+      }
+    }
+  }
+}

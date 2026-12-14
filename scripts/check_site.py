@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Check generated routes, internal links, fragments and language pairs."""
+
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+import xml.etree.ElementTree as ET
+
+from build_site import DOCS, SITEMAP_NS, XHTML_NS, load_manifest, read
+
+
+class Page(HTMLParser):
+    def __init__(self, path: Path):
+        super().__init__()
+        self.ids = Counter()
+        self.references = []
+        self.alternates = []
+        self.canonicals = []
+        self.language = ""
+        self.feed(read(path))
+
+    def handle_starttag(self, name, pairs):
+        attrs = dict(pairs)
+        if name == "html":
+            self.language = attrs.get("lang", "")
+        if attrs.get("id"):
+            self.ids[attrs["id"]] += 1
+        for attribute in ("href", "src"):
+            if attrs.get(attribute):
+                self.references.append(attrs[attribute])
+        if name == "link" and attrs.get("rel") == "alternate":
+            self.alternates.append((attrs.get("hreflang"), attrs.get("href")))
+        if name == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href"))
+
+
+def local_file(raw, page_url, base):
+    target = urlsplit(urljoin(page_url, raw))
+    if target.scheme not in {"https", "http"} or target.netloc != base.netloc:
+        return None, None
+    if target.scheme != base.scheme or not target.path.startswith(base.path):
+        raise ValueError(f"Outside the HTTPS Pages site: {raw}")
+    relative = unquote(target.path.removeprefix(base.path))
+    parts = relative.split("/")
+    if any(part in {".", ".."} for part in parts) or "\\" in relative:
+        raise ValueError(f"Invalid local path: {raw}")
+    path = DOCS / relative
+    if not relative or relative.endswith("/") or path.is_dir():
+        path /= "index.html"
+    if not path.is_file():
+        raise ValueError(f"Missing file: {raw}")
+    return path, unquote(target.fragment)
+
+
+def check_sitemap(expected):
+    ns = {"s": SITEMAP_NS, "xhtml": XHTML_NS}
+    root = ET.parse(DOCS / "sitemap.xml").getroot()
+    if root.tag != f"{{{SITEMAP_NS}}}urlset":
+        raise ValueError("Invalid sitemap root")
+    entries = {}
+    for entry in root.findall("s:url", ns):
+        location = entry.findtext("s:loc", namespaces=ns)
+        if location in entries:
+            raise ValueError(f"Duplicate sitemap URL: {location}")
+        links = entry.findall("xhtml:link", ns)
+        if any(link.get("rel") != "alternate" for link in links):
+            raise ValueError(f"Invalid sitemap alternate: {location}")
+        entries[location] = [(link.get("hreflang"), link.get("href")) for link in links]
+    if entries != expected:
+        raise ValueError("Sitemap URLs or reciprocal language links do not match the pages")
+
+
+def main():
+    manifest = load_manifest()
+    home = manifest["base_url"]
+    base = urlsplit(home)
+    parsed = {}
+    expected = {}
+    problems = []
+    internal_links = 0
+
+    def load_page(path):
+        if path not in parsed:
+            parsed[path] = Page(path)
+        return parsed[path]
+
+    for page in manifest["pages"].values():
+        translations = page["translations"]
+        pair = [(lang, home + info["route"]) for lang, info in translations.items()]
+        for lang, info in translations.items():
+            path = DOCS / info["route"] / "index.html"
+            url = home + info["route"]
+            doc = load_page(path)
+            expected[url] = pair
+            if doc.language != lang or doc.alternates != pair or doc.canonicals != [url]:
+                problems.append(f"{url}: inconsistent locale, alternate links or canonical URL")
+            for identifier, count in doc.ids.items():
+                if count != 1:
+                    problems.append(f"{url}: duplicate ID {identifier}")
+            for ref in doc.references:
+                try:
+                    target, fragment = local_file(ref, url, base)
+                    if target:
+                        internal_links += 1
+                    if fragment and target.suffix == ".html" and fragment not in load_page(target).ids:
+                        raise ValueError(f"Missing fragment: {ref}")
+                except ValueError as exc:
+                    problems.append(f"{url}: {exc}")
+    try:
+        check_sitemap(expected)
+    except (ValueError, ET.ParseError) as exc:
+        problems.append(str(exc))
+    if not (DOCS / ".nojekyll").is_file():
+        problems.append("docs/.nojekyll is missing")
+    if problems:
+        print("\n".join(problems))
+        return 1
+    print(f"{len(expected)} pages, {internal_links} internal links and bilingual sitemap verified")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
