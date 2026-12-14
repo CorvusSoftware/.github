@@ -9,7 +9,7 @@ from pathlib import Path
 import posixpath
 import re
 from string import Template
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 import xml.etree.ElementTree as ET
 
 from check_retro_release import WEB as RETRO_RELEASES, featured_download
@@ -192,6 +192,10 @@ def render() -> dict:
                 body = body.replace("{{release_items}}", release_items(SITE, news_items, lang)).replace(
                     "{{feed_url}}", escape(rel(route, FEED_PATHS[lang]))
                 )
+            if key in {"guide", "help"}:
+                draft = read(SITE / "feedback" / f"corvusretro-{lang}.md")
+                issue_url = "https://github.com/CorvusSoftware/CorvusRetro/issues/new?" + urlencode({"body": draft})
+                body = body.replace("{{retro_issue_url}}", escape(issue_url))
             if "{{" in body:
                 raise ValueError(f"Unresolved page template marker: {lang}/{key}")
             main = re.fullmatch(r'(\s*<main\b[^>]*\sid="main"[^>]*)(>[\s\S]*</main>)', body)

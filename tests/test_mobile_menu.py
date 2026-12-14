@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 from threading import Thread
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -251,6 +251,48 @@ def check_screenshot_tour(browser, base):
             page.close()
 
 
+def check_entry_paths_and_draft(browser, base):
+    for lang, width in (("fr", 320), ("en", 1280)):
+        page = browser.new_page(viewport={"width": width, "height": 800}, reduced_motion="reduce",
+                                java_script_enabled=False)
+        route(page, base)
+        try:
+            page.goto(href(base, "home", lang))
+            paths = page.locator(".hero-paths").get_by_role("link")
+            expect(paths).to_have_count(3)
+            assert page.locator("body").evaluate("(e) => e.scrollWidth <= innerWidth")
+            for idx, (key, fragment) in enumerate((("guide", "#download"), ("llm", ""), ("help", ""))):
+                assert paths.nth(idx).evaluate("(a) => a.href") == href(base, key, lang) + fragment
+            paths.first.click()
+            page.wait_for_url(href(base, "guide", lang) + "#download")
+            shortcuts = page.locator(".guide-shortcuts").get_by_role("link")
+            expect(shortcuts).to_have_count(3)
+            for idx, section in enumerate(("#download", "#tour", "#faq")):
+                assert shortcuts.nth(idx).get_attribute("href") == section
+                shortcuts.nth(idx).click()
+                page.wait_for_url(href(base, "guide", lang) + section)
+                expect(page.locator(section)).to_be_in_viewport()
+            draft = page.locator(".guide-report .issue-draft").get_attribute("href")
+            assert draft
+            url = urlsplit(draft)
+            assert (url.scheme, url.netloc, url.path) == (
+                "https", "github.com", "/CorvusSoftware/CorvusRetro/issues/new"
+            )
+            params = parse_qs(url.query)
+            assert list(params) == ["body"] and len(params["body"]) == 1
+            body = params["body"][0]
+            markers = {
+                "fr": ("Version de CorvusRetro", "Appareil et version", "Étapes pour reproduire", "Résultat obtenu"),
+                "en": ("CorvusRetro version", "Device and Android version", "Steps to reproduce", "Actual result"),
+            }[lang]
+            assert all(f"### {marker}" in body for marker in markers)
+            assert body == (ROOT / "site" / "feedback" / f"corvusretro-{lang}.md").read_text(encoding="utf-8")
+            page.goto(href(base, "help", lang))
+            expect(page.locator(".issue-draft")).to_have_attribute("href", draft)
+        finally:
+            page.close()
+
+
 def main():
     executable = os.getenv("CHROMIUM_EXECUTABLE")
     options = {"executable_path": executable} if executable else {}
@@ -263,9 +305,10 @@ def main():
             check_error_page(browser, base)
             check_share_cards_and_news(browser, base)
             check_screenshot_tour(browser, base)
+            check_entry_paths_and_draft(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards and responsive tour")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, entry paths and issue draft")
 
 
 if __name__ == "__main__":

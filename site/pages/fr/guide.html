@@ -4,7 +4,14 @@
       <div><p class="overline">Guide Android</p><h1>Démarrer avec CorvusRetro</h1><p class="lead">Installez la préversion Android, chargez un cœur, puis ouvrez votre premier jeu.</p></div>
       <div class="resource-emblem"><svg class="resource-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4h14v-4"/></svg></div>
     </div>
-    <p class="tour-jump"><a href="#tour">Voir les trois repères sur la capture</a></p>
+    <nav class="guide-shortcuts" aria-label="Dans ce guide">
+      <p class="overline">Dans ce guide</p>
+      <ul>
+        <li><a href="#download">Télécharger</a></li>
+        <li><a href="#tour">Voir l’interface</a></li>
+        <li><a href="#faq">Résoudre un problème</a></li>
+      </ul>
+    </nav>
     <div class="guide-layout">
       <ol class="guide-steps">
         <li class="resource-detail">
@@ -78,6 +85,15 @@
           <div class="faq-answer"><p>Conservez vos fichiers. Un état instantané dépend de la version du cœur qui l’a créé : rechargez cette version si elle est disponible. Par exemple, la préversion 0.24.0 préserve les anciens états 0.15.0, mais ils nécessitent toujours le cœur 0.15.0. Les sauvegardes batterie <code>.sav</code> et <code>.srm</code> sont distinctes.</p><a class="project-action" href="https://github.com/CorvusSoftware/CorvusRetro/releases/tag/v0.24.0">Notes de version 0.24.0 <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </details>
       </div>
+    </section>
+    <section class="resource-detail guide-report" id="signalement" aria-labelledby="report-title">
+      <h2 id="report-title">Le problème persiste ?</h2>
+      <p>GitHub prépare un signalement avec la version, l’appareil et les étapes pour reproduire le bug. Rien n’est publié avant votre validation.</p>
+      <div class="report-links">
+        <a class="button primary issue-draft" href="{{retro_issue_url}}">Préparer un signalement CorvusRetro</a>
+        <a href="https://github.com/CorvusSoftware/CorvusRetro/issues">Voir les tickets existants</a>
+      </div>
+      <p class="guide-report-note">Les tickets sont publics : ne joignez ni données personnelles, ni sauvegardes privées, ni fichiers de jeu.</p>
     </section>
     <nav class="related-resources" aria-label="Autres ressources">
       <h2>Autres ressources</h2>

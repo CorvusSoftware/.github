@@ -73,6 +73,14 @@ et après une mise à jour des sources. Un lien n’est signalé comme cassé qu
 confirment une absence HTTP 404 ou 410. Les pannes et limitations sont indiquées séparément.
 Les APK, déjà vérifiés par un autre workflow, ne sont pas téléchargés.
 
+## Signalement CorvusRetro
+
+Les textes statiques dans `site/feedback/` préremplissent le brouillon GitHub
+depuis le guide et la page de contribution, dans la langue du visiteur. Le site
+ne stocke ni n’envoie le contenu d’un signalement ; le visiteur le remplit et
+le publie lui-même sur GitHub si nécessaire. Les liens vers les tickets déjà ouverts
+restent disponibles.
+
 ## Vérifications automatiques
 
 Le workflow **Site checks** vérifie que les pages générées sont à jour, les liens internes et les ancres existent, et le plan du site correspond exactement aux pages traduites. Il teste aussi la navigation tactile et clavier, le raccourci vers le contenu, le téléchargement et la page 404 dans Chromium, en local. Il ne modifie pas les paramètres de publication GitHub Pages et ne vérifie pas la disponibilité permanente des sites externes.
