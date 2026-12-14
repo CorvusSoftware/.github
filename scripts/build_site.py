@@ -26,7 +26,6 @@ ET.register_namespace("xhtml", XHTML_NS)
 DESKTOP = {
     "home": ("guide", "news", "help"),
     "resource": ("guide", "news", "help"),
-    "status": ("guide", "news", "help"),
     "legal": ("guide", "news", "help"),
     "project": ("guide", "news", "help"),
 }

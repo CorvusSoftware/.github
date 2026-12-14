@@ -185,36 +185,36 @@
       }
     },
     "llm": {
-      "layout": "status",
+      "layout": "project",
       "translations": {
         "fr": {
           "route": "corvusllm/",
-          "title": "CorvusLLM : avancement",
-          "description": "Le prototype de chat avec un modèle local GGUF a été testé sous Linux. Il ne s’agit pas d’une application mobile prête à installer.",
-          "social_title": "CorvusLLM : avancement"
+          "title": "CorvusLLM : IA personnelle locale, prototype Linux",
+          "description": "Une IA personnelle qui privilégie les modèles locaux GGUF. Le prototype de chat local a été testé sous Linux ; ce n’est pas encore une application prête à installer.",
+          "social_title": "CorvusLLM : IA personnelle locale, prototype Linux"
         },
         "en": {
           "route": "en/corvusllm/",
-          "title": "CorvusLLM : project status",
-          "description": "The local GGUF chat prototype has been tested on Linux. It is not a mobile app ready to install.",
-          "social_title": "CorvusLLM : project status"
+          "title": "CorvusLLM: local-first personal AI, Linux prototype",
+          "description": "A personal AI designed around local GGUF models. The local chat prototype has been tested on Linux; it is not yet an app ready to install.",
+          "social_title": "CorvusLLM: local-first personal AI, Linux prototype"
         }
       }
     },
     "defender": {
-      "layout": "status",
+      "layout": "project",
       "translations": {
         "fr": {
           "route": "cdefensor/",
-          "title": "cDefensor : avancement",
-          "description": "Le socle d’un bot de sécurité Discord est en développement. La revue des incidents avance, mais aucun service public n’est proposé.",
-          "social_title": "cDefensor : avancement"
+          "title": "cDefensor : sécurité défensive pour Discord",
+          "description": "Un bot open source de sécurité défensive pour Discord, en développement. La revue des incidents avance, mais aucun service public n’est proposé.",
+          "social_title": "cDefensor : sécurité défensive pour Discord"
         },
         "en": {
           "route": "en/cdefensor/",
-          "title": "cDefensor : project status",
-          "description": "The foundations of a Discord security bot are in development. Incident review is progressing, but no public service is available.",
-          "social_title": "cDefensor : project status"
+          "title": "cDefensor: defensive security for Discord",
+          "description": "An open-source defensive security bot for Discord, in development. Incident review is progressing, but no public service is available.",
+          "social_title": "cDefensor: defensive security for Discord"
         }
       }
     },

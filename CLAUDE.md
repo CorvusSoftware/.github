@@ -131,7 +131,9 @@ Une fiche projet (layout `project`, `site/pages/{fr,en}/<clé>.html`) suit toujo
 Sections aux `id` fixes `usage`, `architecture`, `start`, `contribute` ; marqueurs de build `{{license:Nom}}`,
 `{{pole_nav:Nom}}` (projets voisins générés depuis `projects.json`) et `{{arrow}}` (icône de lien externe).
 Composants : `.project-hero`, `.project-facts`, `.engine-list`, `.key-points`, `.stack-diagram` (couche courante
-`.is-current`), `.relation-grid`, `.code-block`, `.project-caveat`, `.project-note`. La classe de pôle
+`.is-current`), `.relation-grid`, `.code-block`, `.project-caveat`, `.project-note`. Un état d’avancement daté
+(projets sans version publiée : CorvusLLM, cDefensor) se place dans `#usage` : `h3.project-subtitle` +
+`dl.engine-list.status-list` (Testé / À valider / Prévu) et une date `<time>` dans `.project-facts`. La classe de pôle
 (`emulation`, `ai`, `security`) sur `<main>` fixe `--accent`.
 Ne jamais inventer de version, de statistique ou de fonctionnalité : la source de vérité est le dépôt GitHub.
 Un lien vers une documentation uniquement en français est signalé « (French) » dans la version anglaise.

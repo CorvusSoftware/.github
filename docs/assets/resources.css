@@ -231,22 +231,6 @@
   .rss-subscribe { margin: 0 0 var(--space-4); font-size: var(--step--1); }
   .rss-subscribe a { color: var(--moon); }
 
-  /* ── Fiches d’avancement (CorvusLLM, cDefensor) ── */
-  .status-date { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); color: var(--muted); font-size: var(--step--1); }
-  .status-start {
-    margin-block: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-m);
-    background: var(--ink);
-    color: var(--muted);
-  }
-  .status-panel h2 { margin-top: var(--space-1); }
-  .status-panel ul { margin: var(--space-3) 0 0; padding-inline-start: 1.1rem; color: var(--muted); }
-  .status-panel li + li { margin-top: var(--space-2); }
-  .status-panel li::marker { color: var(--moon); }
-  .status-next { margin-top: var(--space-5); }
-
   .retro-intro .retro-guide { margin-top: var(--space-2); }
 
 
@@ -347,6 +331,8 @@
     font-size: .86em;
   }
   .project-section .detail-links { padding-top: 0; }
+  .project-subtitle { margin-top: var(--space-3); font-size: var(--step-1); }
+  .status-list dt { color: var(--accent); }
 
   .engine-list, .key-points, .relation-grid { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
   .engine-list > div, .key-points li {

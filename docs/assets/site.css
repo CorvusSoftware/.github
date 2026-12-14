@@ -115,7 +115,7 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 70rem;
+    height: min(70rem, 100%);
     z-index: -1;
     pointer-events: none;
     background:

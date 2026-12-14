@@ -1,35 +1,87 @@
-  <main class="wrap resource-page project-status-page" id="main">
-    <nav class="breadcrumb" aria-label="Page location"><a href="../../en/">Home</a><span aria-hidden="true">/</span><a href="../../en/#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">cDefensor</span></nav>
-    <div class="info-header status-header">
-      <p class="overline">Project status</p>
+  <main class="wrap resource-page project-page security" id="main">
+    <nav class="breadcrumb" aria-label="Page location"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">cDefensor</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">Discord security</p>
       <h1>cDefensor</h1>
-      <p class="lead">The foundations of a Discord security bot are in development. Incident review is progressing, but no public service is available.</p>
-      <div class="status-date"><span class="project-state">M03 in progress</span><time datetime="2026-12-14">Status as of December 14, 2026</time></div>
+      <p class="lead">An open-source defensive security bot for Discord, in development. Incident review is progressing, but no public service is available.</p>
+      <ul class="project-facts" aria-label="At a glance">
+        <li><span class="project-state">M03 in progress</span></li>
+        <li>TypeScript · Rust · Go</li>
+        <li><time datetime="2026-12-14">Status as of December 14, 2026</time></li>
+      </ul>
       {{license:cDefensor}}
-    </div>
-    <div class="status-start">
-      <p>You can review the code and test evidence. There is no published release or public bot to invite.</p>
-      <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/cDefensor">View the cDefensor repository <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/ROADMAP.md">cDefensor roadmap <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/pull/28">View the referenced milestone <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </div>
-    <div class="resource-grid project-status-grid">
-      <section class="resource-detail status-panel" aria-labelledby="status-1">
-        <p class="overline" aria-hidden="true">01</p>
-        <h2 id="status-1">What has been tested</h2>
-        <ul><li>The roadmap records the first technical milestones, M00 through M02, as validated.</li><li>Incident review and tracking are progressing in M03. The latest referenced tests simulate Discord interactions.</li></ul>
-      </section>
-      <section class="resource-detail status-panel" aria-labelledby="status-2">
-        <p class="overline" aria-hidden="true">02</p>
-        <h2 id="status-2">What still needs validation</h2>
-        <ul><li>Behavior on a real Discord server and deployment still need validation.</li><li>The simulated integration tests do not make a command or service available to the public.</li></ul>
-      </section>
-      <section class="resource-detail status-panel" aria-labelledby="status-3">
-        <p class="overline" aria-hidden="true">03</p>
-        <h2 id="status-3">What’s planned</h2>
-        <ul><li>The roadmap covers prevention, auditing and recovery in stages.</li><li>No public availability date has been announced.</li></ul>
-      </section>
-    </div>
-    <div class="detail-links status-next">
-      <a class="button" href="../../en/corvusllm/">CorvusLLM : view project status</a>
-      <a class="button" href="../../en/news/">News</a>
-    </div>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/cDefensor">View the repository {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/cDefensor/blob/main/ROADMAP.md">Roadmap (French) {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="On this page">
+      <a href="#usage">What it does</a><a href="#architecture">How it fits together</a><a href="#start">Get started</a><a href="#contribute">Contribute</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">What it does</h2>
+      <p>cDefensor aims to help Discord server owners prevent abuse, detect incidents and organize a safe, controlled response. The project favors separating detection from action, minimal permissions, human review, traceability and data minimization.</p>
+      <ul class="key-points">
+        <li><strong>Prevention</strong><span>Control access and limit permission abuse.</span></li>
+        <li><strong>Detection</strong><span>Identify raids and sensitive changes.</span></li>
+        <li><strong>Auditing</strong><span>Document incidents and make them easier to review.</span></li>
+        <li><strong>Recovery</strong><span>Prepare corrective actions and careful restores.</span></li>
+      </ul>
+      <p class="project-caveat">These areas describe the product goals. cDefensor does not guarantee protection against every attack and must not be used in production without appropriate validation.</p>
+      <h3 class="project-subtitle">Where the project stands</h3>
+      <dl class="engine-list status-list">
+        <div><dt>Tested</dt><dd><strong>Milestones M00 to M02</strong>The roadmap records the first technical milestones as validated. Incident review and tracking are progressing in M03; the latest referenced tests simulate Discord exchanges.</dd></div>
+        <div><dt>To validate</dt><dd><strong>Real server and deployment</strong>Behavior on a real Discord server and deployment still need validation. Simulated tests do not make a command or service available to the public.</dd></div>
+        <div><dt>Planned</dt><dd><strong>In stages</strong>The roadmap covers prevention, auditing and recovery features. No public availability date has been announced.</dd></div>
+      </dl>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">How it fits together</h2>
+      <p>The Gateway is the only component allowed to act on Discord. The others work within explicit limits: they detect, verify or propose, but never sanction.</p>
+      <ol class="stack-diagram" aria-label="Components, from Discord to storage">
+        <li class="is-current"><strong>Gateway</strong><span>TypeScript · Node.js: Discord integration, authorization, orchestration</span></li>
+        <li><strong>Guard</strong><span>Rust: local detection and decision proposals</span></li>
+        <li><strong>Recovery</strong><span>Go: integrity, backups and restore plans</span></li>
+        <li><strong>Storage</strong><span>SQLite: persistence, migrations and auditing</span></li>
+      </ol>
+      <p>An optional Python module is planned for assisted classification, with no power to sanction.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/docs/ARCHITECTURE.md">Reference architecture (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/docs/THREAT_MODEL.md">Threat model (French) {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Get started</h2>
+      <p>There is no published release or public bot to invite. You can review the code and test evidence, and run the contract tests locally:</p>
+      <figure class="code-block">
+        <figcaption class="overline">Terminal · Python 3.13</figcaption>
+        <pre><code>python -m pip install --no-deps -r tests/contracts/requirements.txt
+python -m unittest discover -s tests/contracts -v</code></pre>
+      </figure>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/docs/FOUNDATIONS.md">Building and testing (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/docs/GATEWAY.md">Gateway configuration (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/wiki">Project wiki {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribute</h2>
+      <p>Contributions are welcome through issues and pull requests. Report any vulnerability according to the security policy, without publicly disclosing sensitive details.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/CONTRIBUTING.md">Contribution guide (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/issues">Open issues {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/cDefensor/blob/main/SECURITY.md">Security policy (French) {{arrow}}</a>
+      </div>
+    </section>
+
+    {{pole_nav:cDefensor}}
   </main>

@@ -1,35 +1,80 @@
-  <main class="wrap resource-page project-status-page" id="main">
+  <main class="wrap resource-page project-page ai" id="main">
     <nav class="breadcrumb" aria-label="Emplacement de la page"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#projects">Projets</a><span aria-hidden="true">/</span><span aria-current="page">CorvusLLM</span></nav>
-    <div class="info-header status-header">
-      <p class="overline">Avancement</p>
+    <header class="project-hero">
+      <p class="overline project-pole">IA locale et recherche</p>
       <h1>CorvusLLM</h1>
-      <p class="lead">Le prototype de chat avec un modèle local GGUF a été testé sous Linux. Il ne s’agit pas d’une application mobile prête à installer.</p>
-      <div class="status-date"><span class="project-state">Prototype Linux</span><time datetime="2026-12-14">État au 14 décembre 2026</time></div>
+      <p class="lead">Une IA personnelle qui privilégie les modèles locaux GGUF et demande votre accord avant tout traitement distant. Le prototype de chat local a été testé sous Linux ; ce n’est pas encore une application prête à installer.</p>
+      <ul class="project-facts" aria-label="En bref">
+        <li><span class="project-state">Prototype Linux</span></li>
+        <li>Flutter · Rust · llama.cpp</li>
+        <li><time datetime="2026-12-14">État au 14 décembre 2026</time></li>
+      </ul>
       {{license:CorvusLLM}}
-    </div>
-    <div class="status-start">
-      <p>À essayer côté développement : le prototype Linux à construire depuis les sources. Aucune version n’est distribuée via les Releases GitHub.</p>
-      <div class="detail-links"><a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/development/FLUTTER_LOCAL_CHAT.md">Prototype et instructions Linux <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/roadmap/ROADMAP.md">Feuille de route CorvusLLM <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/pull/23">Voir le jalon documenté <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </div>
-    <div class="resource-grid project-status-grid">
-      <section class="resource-detail status-panel" aria-labelledby="status-1">
-        <p class="overline" aria-hidden="true">01</p>
-        <h2 id="status-1">Ce qui a été testé</h2>
-        <ul><li>Le chat local Flutter et Rust a été testé avec un modèle GGUF sur Linux.</li><li>La CI couvre aussi l’historique, le catalogue local et le stockage des clés sur Linux.</li></ul>
-      </section>
-      <section class="resource-detail status-panel" aria-labelledby="status-2">
-        <p class="overline" aria-hidden="true">02</p>
-        <h2 id="status-2">Ce qui reste à valider</h2>
-        <ul><li>Les paquets Android et iOS, les essais sur appareils et les appels authentifiés vers les API de fournisseurs restent à valider.</li><li>Les adaptateurs distants intégrés ne constituent pas une preuve de fonctionnement avec de vrais comptes fournisseurs.</li></ul>
-      </section>
-      <section class="resource-detail status-panel" aria-labelledby="status-3">
-        <p class="overline" aria-hidden="true">03</p>
-        <h2 id="status-3">Ce qui est prévu</h2>
-        <ul><li>Les modes Work et Companion sont des objectifs du produit ; leurs écrans n’offrent pas encore les fonctions prévues.</li><li>La distribution d’installateurs et la prise en charge d’autres plateformes font partie de la feuille de route.</li></ul>
-      </section>
-    </div>
-    <div class="detail-links status-next">
-      <a class="button" href="../cdefensor/">cDefensor : voir l’avancement</a>
-      <a class="button" href="../nouveautes/">Nouveautés</a>
-    </div>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusLLM">Voir le dépôt {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/roadmap/ROADMAP.md">Feuille de route {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="Sur cette page">
+      <a href="#usage">À quoi ça sert</a><a href="#architecture">Comment ça s’articule</a><a href="#start">Démarrer</a><a href="#contribute">Contribuer</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">À quoi ça sert</h2>
+      <p>CorvusLLM veut réunir l’inférence locale GGUF, les API de modèles distants et des usages d’IA personnelle dans une seule application multilingue et multiplateforme. Ses principes : une interface minimale, des données maîtrisées par l’utilisateur, un consentement explicite pour le cloud et le libre choix des modèles et des fournisseurs.</p>
+      <ul class="key-points">
+        <li><strong>Chat</strong><span>Un espace de conversation épuré pour les modèles locaux et distants, avec réponses en continu et historique.</span></li>
+        <li><strong>Companion</strong><span>Un assistant personnel pensé pour des objectifs suivis, une mémoire maîtrisée et des activités planifiées.</span></li>
+        <li><strong>Work</strong><span>Un environnement dédié aux tâches en plusieurs étapes, avec outils et livrables.</span></li>
+      </ul>
+      <p class="project-caveat">Ces trois expériences sont des objectifs du produit. Les écrans Companion et Work n’offrent pas encore les fonctions prévues.</p>
+      <h3 class="project-subtitle">Où en est le projet</h3>
+      <dl class="engine-list status-list">
+        <div><dt>Testé</dt><dd><strong>Chat local sous Linux</strong>Le chat local Flutter et Rust a été testé avec un modèle GGUF. La CI couvre aussi l’historique, le catalogue local et le stockage des clés sous Linux.</dd></div>
+        <div><dt>À valider</dt><dd><strong>Mobile et fournisseurs</strong>Les paquets Android et iOS, les essais sur appareils et les appels authentifiés vers les API de fournisseurs restent à valider.</dd></div>
+        <div><dt>Prévu</dt><dd><strong>Installateurs et plateformes</strong>La distribution d’installateurs et la prise en charge d’autres plateformes font partie de la feuille de route.</dd></div>
+      </dl>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">Comment ça s’articule</h2>
+      <p>CorvusLLM suit une architecture modulaire et polyglotte. Les modes local, cloud et automatique partagent une même règle : un traitement distant doit être explicitement autorisé.</p>
+      <ol class="stack-diagram" aria-label="Couches, de l’interface à l’inférence">
+        <li><strong>Application</strong><span>Dart · Flutter</span></li>
+        <li class="is-current"><strong>Cœur et orchestration</strong><span>Rust, routage local ou distant</span></li>
+        <li><strong>Inférence native</strong><span>C / C++ · llama.cpp · GGUF</span></li>
+        <li><strong>Données</strong><span>SQLite pour l’historique et le catalogue</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvusai/"><strong>CorvusAI</strong><span>L’autre projet du pôle : une recherche sur l’entraînement de modèles sans poids préentraînés.</span></a></li>
+      </ul>
+      <p>Les dépendances tierces, les poids de modèles, les jeux de données et les services distants peuvent avoir leurs propres conditions de licence et d’utilisation.</p>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Démarrer</h2>
+      <p>Aucune version n’est distribuée via les Releases GitHub. Côté développement, le prototype Linux se construit depuis les sources : il relie Flutter, un exécutable Rust et un modèle GGUF de confiance indiqué par chemin absolu, sans serveur HTTP ni appel cloud.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/development/FLUTTER_LOCAL_CHAT.md">Prototype et instructions Linux {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/development/DEVELOPMENT.md">Guide de développement {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/pull/23">Voir le jalon documenté {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribuer</h2>
+      <p>Les contributions passent par les tickets et les demandes de fusion. Gardez les changements modulaires, testés et documentés, et n’incluez jamais de clé d’API, de conversation privée ou de poids de modèle.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/development/QUALITY.md">Exigences de qualité {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/issues">Tickets ouverts {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusLLM/blob/main/docs/security/SECURITY.md">Sécurité et confidentialité {{arrow}}</a>
+      </div>
+    </section>
+
+    {{pole_nav:CorvusLLM}}
   </main>
