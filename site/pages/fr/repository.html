@@ -1,0 +1,83 @@
+  <main class="wrap resource-page project-page emulation" id="main">
+    <nav class="breadcrumb" aria-label="Emplacement de la page"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#projects">Projets</a><span aria-hidden="true">/</span><span aria-current="page">CorvusRepository</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">Émulation et interopérabilité</p>
+      <h1>CorvusRepository</h1>
+      <p class="lead">La distribution indépendante des cœurs CorvusAPI : des catalogues par fournisseur et des archives vérifiées, publiés sans reconstruire l’application.</p>
+      <ul class="project-facts" aria-label="En bref">
+        <li><span class="project-state">Catalogue v1 actif</span></li>
+        <li>Android ARM64 · x86_64</li>
+        <li>Empreintes SHA-256</li>
+      </ul>
+      {{license:CorvusRepository}}
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusRepository">Voir le dépôt {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusRepository/releases">Archives publiées {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="Sur cette page">
+      <a href="#usage">À quoi ça sert</a><a href="#architecture">Comment ça s’articule</a><a href="#start">Démarrer</a><a href="#contribute">Contribuer</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">À quoi ça sert</h2>
+      <p>Une mise à jour de cœur ne nécessite pas de reconstruire, signer ou publier l’APK. CorvusRepository compile ou importe les archives qualifiées, les publie dans ses propres releases et maintient un catalogue par fournisseur.</p>
+      <dl class="engine-list">
+        <div><dt>Catalogue</dt><dd><strong>corvuscore.json</strong>CorvusGB, CorvusGBC et CorvusGBA expérimental, pour Android ARM64 et x86_64.</dd></div>
+        <div><dt>Chaque entrée</dt><dd><strong>Format 3</strong>Identifiant permanent, version du cœur, architecture, CorvusAPI 0, URL, taille et SHA-256.</dd></div>
+        <div><dt>Autres fournisseurs</dt><dd><strong>catalog/v1/&lt;fournisseur&gt;.json</strong>Un fichier par fournisseur, avec son propre préfixe d’identifiants.</dd></div>
+      </dl>
+      <p class="project-caveat">CorvusRetro 0.18.1 et les versions suivantes découvrent automatiquement les catalogues <code>catalog/v1/</code>. Les versions plus anciennes doivent être mises à jour pour recevoir ce flux.</p>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">Comment ça s’articule</h2>
+      <p>Chaque projet garde une responsabilité claire. Le fournisseur développe et teste ses moteurs ; CorvusRepository qualifie, publie et référence les archives ; CorvusRetro découvre les catalogues et installe un module à la demande de l’utilisateur.</p>
+      <ol class="stack-diagram" aria-label="Chaîne de distribution, du fournisseur à l’application">
+        <li><strong>Fournisseur</strong><span>CorvusCore ou un fournisseur approuvé</span></li>
+        <li class="is-current"><strong>CorvusRepository</strong><span>Archives qualifiées, releases et catalogue</span></li>
+        <li><strong>CorvusRetro</strong><span>Découverte des catalogues et installation</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvuscore/"><strong>CorvusCore</strong><span>Les modules Android officiels sont construits depuis une révision précise et qualifiée.</span></a></li>
+        <li><a href="../corvusapi/"><strong>CorvusAPI</strong><span>Tout module distribué doit exposer ce contrat, API de base 0.</span></a></li>
+        <li><a href="../demarrer/"><strong>CorvusRetro</strong><span>Télécharge les cœurs du catalogue depuis l’écran Cœurs de l’application.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Démarrer</h2>
+      <p>Adresse du catalogue officiel utilisé par CorvusRetro 0.18.1 et suivants :</p>
+      <figure class="code-block">
+        <figcaption class="overline">URL</figcaption>
+        <pre><code>https://raw.githubusercontent.com/CorvusSoftware/CorvusRepository/main/catalog/v1/corvuscore.json</code></pre>
+      </figure>
+      <p>Pour valider les catalogues et lancer les tests hors réseau depuis le dépôt :</p>
+      <figure class="code-block">
+        <figcaption class="overline">Terminal</figcaption>
+        <pre><code>python3 -m tools.validate_catalog catalog/v1
+python3 -m unittest discover -s tools -p 'test_*.py' -v</code></pre>
+      </figure>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/blob/main/docs/catalog-format.md">Format du catalogue {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/blob/main/docs/publication.md">Guide de publication {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribuer</h2>
+      <p>CorvusRepository accepte des fournisseurs distincts de CorvusCore. Une contribution apporte un module compatible CorvusAPI, ses sources publiques, sa licence et une procédure de build reproductible. Un fichier JSON ajouté seul ne remplace pas la revue d’un nouveau moteur.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/blob/main/CONTRIBUTING.md">Ajouter un cœur {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/issues">Tickets ouverts {{arrow}}</a>
+      </div>
+      <p class="project-note">Aucune ROM, aucun BIOS commercial, APK ou secret de signature n’est distribué par ce dépôt. Les bibliothèques conservent leur propre licence : les modules officiels CorvusCore restent sous AGPL-3.0-only.</p>
+    </section>
+
+    {{pole_nav:CorvusRepository}}
+  </main>

@@ -41,6 +41,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/contribute/" />
   </url>
   <url>
+    <loc>https://corvussoftware.github.io/.github/corvuscore/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvuscore/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvuscore/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/corvuscore/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvuscore/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvuscore/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/corvusapi/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusapi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusapi/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/corvusapi/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusapi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusapi/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/corvusrepository/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusrepository/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusrepository/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/corvusrepository/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusrepository/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusrepository/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/corvusai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusai/" />
+  </url>
+  <url>
+    <loc>https://corvussoftware.github.io/.github/en/corvusai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusai/" />
+  </url>
+  <url>
     <loc>https://corvussoftware.github.io/.github/corvusllm/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://corvussoftware.github.io/.github/corvusllm/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://corvussoftware.github.io/.github/en/corvusllm/" />

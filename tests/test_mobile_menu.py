@@ -299,6 +299,9 @@ def check_raven_home_and_draft(browser, base):
                 assert paths.nth(idx).evaluate("(a) => a.href") == href(base, key, lang) + fragment
                 expect(paths.nth(idx)).to_contain_text(statuses[lang][idx])
             page.set_viewport_size({"width": 390 if lang == "fr" else 1440, "height": 800})
+            # Reload at the final width: rapid viewport changes can leave Chromium's
+            # fragment scroll target out of date in headless runs.
+            page.goto(home)
             hero.locator(".raven-primary").click()
             page.wait_for_url(home + "#projects")
             expect(page.locator("#catalog")).to_be_in_viewport()
@@ -383,6 +386,27 @@ def check_repository_licenses_and_faq_links(browser, base):
             page.close()
 
 
+def check_project_pages(browser, base):
+    """Each project sheet keeps the shared template, links its neighbours and fits a 320 px screen."""
+    page = browser.new_page(viewport={"width": 320, "height": 800}, reduced_motion="reduce")
+    route(page, base)
+    try:
+        for name, info in PROJECTS["projects"].items():
+            key = info["page"]
+            if CONFIG["pages"][key]["layout"] != "project":
+                continue
+            for lang in CONFIG["locales"]:
+                page.goto(href(base, key, lang))
+                expect(page.get_by_role("heading", level=1)).to_have_text(name)
+                for section in ("#usage", "#architecture", "#start", "#contribute"):
+                    expect(page.locator(f"main {section} h2")).to_have_count(1)
+                expect(page.locator(".pole-nav a")).to_have_count(len(PROJECTS["projects"]) - 1)
+                expect(page.locator(".nav-projects a[aria-current='page']")).to_have_count(1)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{lang}/{key}: horizontal overflow"
+    finally:
+        page.close()
+
+
 def main():
     executable = os.getenv("CHROMIUM_EXECUTABLE")
     options = {"executable_path": executable} if executable else {}
@@ -397,9 +421,10 @@ def main():
             check_screenshot_tour(browser, base)
             check_raven_home_and_draft(browser, base)
             check_repository_licenses_and_faq_links(browser, base)
+            check_project_pages(browser, base)
         finally:
             browser.close()
-    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, Grand Corbeau entry paths, issue draft, licenses and FAQ permalinks")
+    print("Bilingual site verified: touch menu, keyboard and skip link, FAQ, APK links, 404, RSS, share cards, responsive tour, Grand Corbeau entry paths, issue draft, licenses, FAQ permalinks and project sheets")
 
 
 if __name__ == "__main__":

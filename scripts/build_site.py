@@ -28,6 +28,7 @@ DESKTOP = {
     "resource": ("guide", "news", "help"),
     "status": ("guide", "news", "help"),
     "legal": ("guide", "news", "help"),
+    "project": ("guide", "news", "help"),
 }
 MOBILE = ("projects", "guide", "news", "help")
 ANCHORS = {"projects": "#projects", "ecosystem": "#ecosystem", "resources": "#contribute"}
@@ -136,6 +137,35 @@ def project_link(copy: dict, name: str, href: str, summary: str, current: bool, 
     else:
         inner = f"{escape(name)}{extra}"
     return f'<a href="{escape(href)}"{aria}>{inner}</a>'
+
+
+ARROW_ICON = (
+    '<svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" '
+    'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+POLE_NAV_LABELS = {
+    "fr": {"title": "Dans le même pôle", "others": "Les autres pôles", "nav": "Autres projets CorvusSoftware"},
+    "en": {"title": "In the same area", "others": "Other areas", "nav": "Other CorvusSoftware projects"},
+}
+
+
+def pole_nav(manifest: dict, projects: dict, name: str, key: str, lang: str, route: str) -> str:
+    """Related projects at the end of a project page: same pole first, then the other poles."""
+    if name not in projects["projects"]:
+        raise ValueError(f"Unknown project in pole_nav marker: {name}")
+    copy, labels = manifest["locales"][lang], POLE_NAV_LABELS[lang]
+    same, others = [], []
+    for pole, items in project_entries(manifest, projects, key, lang, route):
+        cards = [
+            f'<li class="{pole["id"]}">{project_link(copy, *item, detailed=True)}</li>'
+            for item in items if item[0] != name
+        ]
+        (same if name in pole["projects"] else others).extend(cards)
+    parts = [f'<nav class="pole-nav" aria-label="{escape(labels["nav"])}">']
+    if same:
+        parts.append(f'<h2>{escape(labels["title"])}</h2><ul class="pole-cards">{"".join(same)}</ul>')
+    parts.append(f'<h2>{escape(labels["others"])}</h2><ul class="pole-cards">{"".join(others)}</ul></nav>')
+    return "\n    ".join(parts)
 
 
 def nav_links(manifest: dict, projects: dict, key: str, lang: str, route: str) -> dict:
@@ -334,6 +364,10 @@ def render() -> dict:
                 r"\{\{license:([A-Za-z0-9]+)\}\}",
                 lambda marker: project_license(licenses, marker[1], lang), body
             )
+            body = re.sub(
+                r"\{\{pole_nav:([A-Za-z0-9]+)\}\}",
+                lambda marker: pole_nav(manifest, projects, marker[1], key, lang, route), body
+            ).replace("{{arrow}}", ARROW_ICON)
             if "{{" in body:
                 raise ValueError(f"Unresolved page template marker: {lang}/{key}")
             main = re.fullmatch(r'(\s*<main\b[^>]*\sid="main"[^>]*)(>[\s\S]*</main>)', body)

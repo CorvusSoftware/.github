@@ -1,0 +1,83 @@
+  <main class="wrap resource-page project-page emulation" id="main">
+    <nav class="breadcrumb" aria-label="Page location"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">CorvusRepository</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">Emulation and interoperability</p>
+      <h1>CorvusRepository</h1>
+      <p class="lead">Independent distribution for CorvusAPI cores: per-provider catalogs and verified archives, published without rebuilding the app.</p>
+      <ul class="project-facts" aria-label="At a glance">
+        <li><span class="project-state">Catalog v1 active</span></li>
+        <li>Android ARM64 · x86_64</li>
+        <li>SHA-256 checksums</li>
+      </ul>
+      {{license:CorvusRepository}}
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusRepository">View the repository {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusRepository/releases">Published archives {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="On this page">
+      <a href="#usage">What it does</a><a href="#architecture">How it fits together</a><a href="#start">Get started</a><a href="#contribute">Contribute</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">What it does</h2>
+      <p>A core update does not require rebuilding, signing or publishing the APK. CorvusRepository builds or imports qualified archives, publishes them in its own releases and maintains one catalog per provider.</p>
+      <dl class="engine-list">
+        <div><dt>Catalog</dt><dd><strong>corvuscore.json</strong>CorvusGB, CorvusGBC and experimental CorvusGBA, for Android ARM64 and x86_64.</dd></div>
+        <div><dt>Each entry</dt><dd><strong>Format 3</strong>Permanent ID, core version, architecture, CorvusAPI 0, URL, size and SHA-256.</dd></div>
+        <div><dt>Other providers</dt><dd><strong>catalog/v1/&lt;provider&gt;.json</strong>One file per provider, with its own ID prefix.</dd></div>
+      </dl>
+      <p class="project-caveat">CorvusRetro 0.18.1 and later automatically discover the <code>catalog/v1/</code> catalogs. Older versions must be updated to receive this feed.</p>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">How it fits together</h2>
+      <p>Each project keeps a clear responsibility. The provider develops and tests its cores; CorvusRepository qualifies, publishes and lists the archives; CorvusRetro discovers the catalogs and installs a module when the user asks.</p>
+      <ol class="stack-diagram" aria-label="Distribution chain, from provider to app">
+        <li><strong>Provider</strong><span>CorvusCore or an approved provider</span></li>
+        <li class="is-current"><strong>CorvusRepository</strong><span>Qualified archives, releases and catalog</span></li>
+        <li><strong>CorvusRetro</strong><span>Catalog discovery and installation</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvuscore/"><strong>CorvusCore</strong><span>Official Android modules are built from an exact, qualified revision.</span></a></li>
+        <li><a href="../corvusapi/"><strong>CorvusAPI</strong><span>Every distributed module must expose this contract, base API 0.</span></a></li>
+        <li><a href="../get-started/"><strong>CorvusRetro</strong><span>Downloads cores from the catalog in the app’s Cores screen.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Get started</h2>
+      <p>Official catalog URL used by CorvusRetro 0.18.1 and later:</p>
+      <figure class="code-block">
+        <figcaption class="overline">URL</figcaption>
+        <pre><code>https://raw.githubusercontent.com/CorvusSoftware/CorvusRepository/main/catalog/v1/corvuscore.json</code></pre>
+      </figure>
+      <p>To validate the catalogs and run the offline tests from the repository:</p>
+      <figure class="code-block">
+        <figcaption class="overline">Terminal</figcaption>
+        <pre><code>python3 -m tools.validate_catalog catalog/v1
+python3 -m unittest discover -s tools -p 'test_*.py' -v</code></pre>
+      </figure>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/blob/main/docs/catalog-format.md">Catalog format (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/blob/main/docs/publication.md">Publishing guide (French) {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribute</h2>
+      <p>CorvusRepository accepts providers other than CorvusCore. A contribution brings a CorvusAPI-compatible module, its public sources, its license and a reproducible build procedure. A JSON file added on its own does not replace the review of a new core.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/blob/main/CONTRIBUTING.md">Add a core (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusRepository/issues">Open issues {{arrow}}</a>
+      </div>
+      <p class="project-note">No ROM, commercial BIOS, APK or signing secret is distributed by this repository. Libraries keep their own license: the official CorvusCore modules remain AGPL-3.0-only.</p>
+    </section>
+
+    {{pole_nav:CorvusRepository}}
+  </main>

@@ -1,0 +1,82 @@
+  <main class="wrap resource-page project-page ai" id="main">
+    <nav class="breadcrumb" aria-label="Page location"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">CorvusAI</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">Local AI and research</p>
+      <h1>CorvusAI</h1>
+      <p class="lead">A research project on a language model trained from random initialization, without pretrained weights or a hosted inference API.</p>
+      <ul class="project-facts" aria-label="At a glance">
+        <li><span class="project-state">Experimental research</span></li>
+        <li>Python 3.11+ · PyTorch</li>
+        <li>CPU or CUDA</li>
+      </ul>
+      {{license:CorvusAI}}
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusAI">View the repository {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/architecture.md">Architecture and roadmap {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="On this page">
+      <a href="#usage">What it does</a><a href="#architecture">How it fits together</a><a href="#start">Get started</a><a href="#contribute">Contribute</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">What it does</h2>
+      <p>CorvusAI explores the full pipeline of an independent language model: data preparation, tokenization, training, evaluation and local inference. The repository provides small reference models and sample datasets for learning and reproducible experiments.</p>
+      <ul class="key-points">
+        <li><strong>CorvusBrain</strong><span>The language model, its tokenizer, training pipeline and inference runtime.</span></li>
+        <li><strong>CorvusCode</strong><span>A future coding assistant built on CorvusBrain. It does not exist yet.</span></li>
+      </ul>
+      <p class="project-caveat">This is neither a ready-to-use assistant nor a pretrained model: no reliable code generation is claimed, and generated text must be reviewed. Never run it outside an isolated environment.</p>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">How it fits together</h2>
+      <p>The roadmap moves in stages: a reproducible data pipeline with license review, training with checkpoint resume, benchmarks on functional tests, then experimental architectures compared against the Transformer baseline.</p>
+      <ol class="stack-diagram" aria-label="Components, from research to product">
+        <li class="is-current"><strong>CorvusBrain</strong><span>Research and training from scratch</span></li>
+        <li><strong>Local shell</strong><span>Interactive completion on a trusted checkpoint</span></li>
+        <li><strong>CorvusCode</strong><span>Coding assistant, future project</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvusllm/"><strong>CorvusLLM</strong><span>The other project in this area: an app that runs existing GGUF models locally.</span></a></li>
+      </ul>
+      <p>Checkpoints and raw datasets are not versioned in Git; training data, dependencies and models may carry their own license obligations.</p>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Get started</h2>
+      <p>Requirements: Python 3.11 or later and a compatible PyTorch install. The repository’s commands are written for Windows; a small training experiment runs on CPU.</p>
+      <figure class="code-block">
+        <figcaption class="overline">PowerShell</figcaption>
+        <pre><code>git clone https://github.com/CorvusSoftware/CorvusAI.git
+cd CorvusAI
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m corvusai.training.trainer --corpus data/sample.py --output checkpoints/tiny --steps 20 --device cpu</code></pre>
+      </figure>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/training.md">Training and checkpoints {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/inference.md">Local inference {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/v1.0.md">CorvusBrain local shell {{arrow}}</a>
+      </div>
+      <p class="project-note">Documentation in English.</p>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribute</h2>
+      <p>Contributions are welcome. Read the contribution guide before opening a pull request, follow the code of conduct and report vulnerabilities according to the security policy.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/CONTRIBUTING.md">Contribution guide {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/dataset.md">Preparing a dataset {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/SECURITY.md">Security policy {{arrow}}</a>
+      </div>
+    </section>
+
+    {{pole_nav:CorvusAI}}
+  </main>

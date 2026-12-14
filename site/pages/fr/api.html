@@ -1,0 +1,83 @@
+  <main class="wrap resource-page project-page emulation" id="main">
+    <nav class="breadcrumb" aria-label="Emplacement de la page"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#projects">Projets</a><span aria-hidden="true">/</span><span aria-current="page">CorvusAPI</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">Émulation et interopérabilité</p>
+      <h1>CorvusAPI</h1>
+      <p class="lead">L’interface C publique et légère qui permet à un frontend de charger un cœur natif, sans dépendre d’un moteur d’émulation particulier.</p>
+      <ul class="project-facts" aria-label="En bref">
+        <li><span class="project-state">ABI 0 expérimentale</span></li>
+        <li>C11 · C++20</li>
+        <li>Un seul en-tête</li>
+      </ul>
+      {{license:CorvusAPI}}
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusAPI">Voir le dépôt {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/docs/GETTING-STARTED.md">Guide de démarrage {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="Sur cette page">
+      <a href="#usage">À quoi ça sert</a><a href="#architecture">Comment ça s’articule</a><a href="#start">Démarrer</a><a href="#contribute">Contribuer</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">À quoi ça sert</h2>
+      <p>CorvusAPI est un protocole d’interopérabilité : le dépôt ne contient ni émulateur ni frontend. Il définit comment une application découvre un module, négocie une version, lui confie un contenu et reçoit l’image, le son et les sauvegardes.</p>
+      <ul class="key-points">
+        <li><strong>Un en-tête canonique</strong><span><code>&lt;corvusapi.h&gt;</code> couvre l’API de base et les extensions ; aucune bibliothèque d’exécution n’est à lier.</span></li>
+        <li><strong>Une seule entrée obligatoire</strong><span>Chaque module exporte la fonction C <code>corvus_get_api</code>, sans symbole C++ exposé.</span></li>
+        <li><strong>Des extensions facultatives</strong><span>Options et sessions, lecture mémoire pour les succès et codes de triche, versionnées séparément sans modifier l’ABI 0.</span></li>
+      </ul>
+      <p class="project-caveat">L’ABI de base 0 est expérimentale : la stabilité binaire 1.0 n’est pas encore annoncée, et une évolution incompatible passera par une nouvelle version négociée.</p>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">Comment ça s’articule</h2>
+      <p>CorvusAPI sépare deux responsabilités. Le <strong>cœur</strong> gère l’émulation, le chargement, les états et la batterie ; le <strong>frontend</strong> gère l’interface, les fichiers, l’affichage, l’audio, les contrôleurs et la distribution. Le contrat ne nécessite ni Android, ni JNI, ni réseau, ni code de CorvusCore.</p>
+      <ol class="stack-diagram" aria-label="Couches, du frontend aux moteurs">
+        <li><strong>Frontend</strong><span>CorvusRetro ou application tierce</span></li>
+        <li class="is-current"><strong>CorvusAPI</strong><span>corvus_get_api, négociation de version, callbacks</span></li>
+        <li><strong>Module natif</strong><span>Un cœur par bibliothèque .so, .dylib ou .dll</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvuscore/"><strong>CorvusCore</strong><span>Fournit les cœurs officiels GB, GBC et GBA qui implémentent ce contrat.</span></a></li>
+        <li><a href="../demarrer/"><strong>CorvusRetro</strong><span>Frontend Android qui charge les modules CorvusAPI.</span></a></li>
+        <li><a href="../corvusrepository/"><strong>CorvusRepository</strong><span>Distribue des modules compatibles, de CorvusCore ou d’autres fournisseurs.</span></a></li>
+      </ul>
+      <p>Les implémentations indépendantes, cœurs comme frontends, sont les bienvenues : le contrat est sous licence MIT, et chaque cœur ou frontend conserve la sienne.</p>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Démarrer</h2>
+      <p>Le dépôt fournit deux exemples synthétiques en C11 qui n’émulent aucune console, ainsi qu’un vérificateur. Pour les construire et lancer les tests :</p>
+      <figure class="code-block">
+        <figcaption class="overline">Terminal</figcaption>
+        <pre><code>cmake -S . -B build -DCORVUSAPI_BUILD_VERIFIER=ON \
+  -DCORVUSAPI_BUILD_EXAMPLES=ON -DCORVUSAPI_BUILD_TESTS=ON
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure</code></pre>
+      </figure>
+      <p>Le binaire <code>corvusapi-verify</code> inspecte un module natif. Il charge et exécute ce code : n’utilisez que des modules de confiance, ce n’est pas un bac à sable.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/docs/ABI.md">Contrat ABI et durée de vie {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/docs/COMPATIBILITY.md">Politique de compatibilité {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/examples/minimal_core.c">Exemple minimal en C {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribuer</h2>
+      <p>Les retours d’intégrateurs sont précieux tant que l’ABI est expérimentale : un cas d’usage non couvert, une ambiguïté du contrat ou un test manquant. Les critères de stabilisation 1.0 sont publics.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/CONTRIBUTING.md">Guide de contribution {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/docs/RELEASE-CHECKLIST.md">Critères de stabilisation 1.0 {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAPI/blob/main/SECURITY.md">Politique de sécurité {{arrow}}</a>
+      </div>
+    </section>
+
+    {{pole_nav:CorvusAPI}}
+  </main>

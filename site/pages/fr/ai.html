@@ -1,0 +1,82 @@
+  <main class="wrap resource-page project-page ai" id="main">
+    <nav class="breadcrumb" aria-label="Emplacement de la page"><a href="../">Accueil</a><span aria-hidden="true">/</span><a href="../#projects">Projets</a><span aria-hidden="true">/</span><span aria-current="page">CorvusAI</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">IA locale et recherche</p>
+      <h1>CorvusAI</h1>
+      <p class="lead">Un projet de recherche sur un modèle de langage entraîné à partir d’une initialisation aléatoire, sans poids préentraînés ni API d’inférence hébergée.</p>
+      <ul class="project-facts" aria-label="En bref">
+        <li><span class="project-state">Recherche expérimentale</span></li>
+        <li>Python 3.11+ · PyTorch</li>
+        <li>CPU ou CUDA</li>
+      </ul>
+      {{license:CorvusAI}}
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusAI">Voir le dépôt {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/architecture.md">Architecture et feuille de route {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="Sur cette page">
+      <a href="#usage">À quoi ça sert</a><a href="#architecture">Comment ça s’articule</a><a href="#start">Démarrer</a><a href="#contribute">Contribuer</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">À quoi ça sert</h2>
+      <p>CorvusAI explore toute la chaîne d’un modèle de langage indépendant : préparation des données, tokenisation, entraînement, évaluation et inférence locale. Le dépôt fournit de petits modèles de référence et des jeux de données d’exemple pour apprendre et mener des expériences reproductibles.</p>
+      <ul class="key-points">
+        <li><strong>CorvusBrain</strong><span>Le modèle de langage, son tokenizer, sa chaîne d’entraînement et son runtime d’inférence.</span></li>
+        <li><strong>CorvusCode</strong><span>Un futur assistant de programmation construit sur CorvusBrain. Il n’existe pas encore.</span></li>
+      </ul>
+      <p class="project-caveat">Ce n’est ni un assistant prêt à l’emploi ni un modèle préentraîné : aucune génération de code fiable n’est revendiquée, et le texte produit doit être relu. Ne l’exécutez jamais hors d’un environnement isolé.</p>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">Comment ça s’articule</h2>
+      <p>La feuille de route avance par étapes : chaîne de données reproductible avec revue des licences, entraînement avec reprise des checkpoints, bancs d’essai sur des tests fonctionnels, puis architectures expérimentales comparées au Transformer de référence.</p>
+      <ol class="stack-diagram" aria-label="Composants, de la recherche au produit">
+        <li class="is-current"><strong>CorvusBrain</strong><span>Recherche et entraînement à partir de zéro</span></li>
+        <li><strong>Shell local</strong><span>Complétion interactive sur un checkpoint de confiance</span></li>
+        <li><strong>CorvusCode</strong><span>Assistant de programmation, projet futur</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvusllm/"><strong>CorvusLLM</strong><span>L’autre projet du pôle : une application qui exécute localement des modèles GGUF existants.</span></a></li>
+      </ul>
+      <p>Les checkpoints et les jeux de données bruts ne sont pas versionnés dans Git ; les données d’entraînement, les dépendances et les modèles peuvent avoir leurs propres obligations de licence.</p>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Démarrer</h2>
+      <p>Prérequis : Python 3.11 ou plus récent et une installation compatible de PyTorch. Les commandes du dépôt sont écrites pour Windows ; une petite expérience d’entraînement tourne sur CPU.</p>
+      <figure class="code-block">
+        <figcaption class="overline">PowerShell</figcaption>
+        <pre><code>git clone https://github.com/CorvusSoftware/CorvusAI.git
+cd CorvusAI
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m corvusai.training.trainer --corpus data/sample.py --output checkpoints/tiny --steps 20 --device cpu</code></pre>
+      </figure>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/training.md">Entraînement et checkpoints {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/inference.md">Inférence locale {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/v1.0.md">Shell local CorvusBrain {{arrow}}</a>
+      </div>
+      <p class="project-note">Documentation en anglais.</p>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribuer</h2>
+      <p>Les contributions sont bienvenues. Lisez le guide de contribution avant d’ouvrir une demande de fusion, respectez le code de conduite et signalez les vulnérabilités selon la politique de sécurité.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/CONTRIBUTING.md">Guide de contribution {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/docs/dataset.md">Préparer un jeu de données {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusAI/blob/main/SECURITY.md">Politique de sécurité {{arrow}}</a>
+      </div>
+    </section>
+
+    {{pole_nav:CorvusAI}}
+  </main>

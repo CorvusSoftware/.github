@@ -124,6 +124,66 @@
         }
       }
     },
+    "core": {
+      "layout": "project",
+      "translations": {
+        "fr": {
+          "route": "corvuscore/",
+          "title": "CorvusCore : moteurs Game Boy, GBC et GBA en C++20",
+          "description": "Moteurs d’émulation Game Boy, Game Boy Color et Game Boy Advance écrits en C++20, intégrables dans un frontend via CorvusAPI ou le SDK C/C++."
+        },
+        "en": {
+          "route": "en/corvuscore/",
+          "title": "CorvusCore: Game Boy, GBC and GBA cores in C++20",
+          "description": "Game Boy, Game Boy Color and Game Boy Advance emulation cores written in C++20, embeddable in a frontend through CorvusAPI or the C/C++ SDK."
+        }
+      }
+    },
+    "api": {
+      "layout": "project",
+      "translations": {
+        "fr": {
+          "route": "corvusapi/",
+          "title": "CorvusAPI : l’interface C entre cœurs et frontends",
+          "description": "Interface C publique et légère qui permet à un frontend de charger un cœur natif sans dépendre d’un moteur d’émulation particulier."
+        },
+        "en": {
+          "route": "en/corvusapi/",
+          "title": "CorvusAPI: the C interface between cores and frontends",
+          "description": "A lightweight public C interface that lets a frontend load a native core without depending on a specific emulation engine."
+        }
+      }
+    },
+    "repository": {
+      "layout": "project",
+      "translations": {
+        "fr": {
+          "route": "corvusrepository/",
+          "title": "CorvusRepository : distribution des cœurs",
+          "description": "Catalogues par fournisseur et archives vérifiées : les cœurs CorvusAPI sont publiés indépendamment de l’application CorvusRetro."
+        },
+        "en": {
+          "route": "en/corvusrepository/",
+          "title": "CorvusRepository: core distribution",
+          "description": "Per-provider catalogs and verified archives: CorvusAPI cores are published independently of the CorvusRetro app."
+        }
+      }
+    },
+    "ai": {
+      "layout": "project",
+      "translations": {
+        "fr": {
+          "route": "corvusai/",
+          "title": "CorvusAI : recherche sur CorvusBrain et CorvusCode",
+          "description": "Projet de recherche sur un modèle de langage entraîné à partir d’une initialisation aléatoire, sans poids préentraînés ni API d’inférence hébergée."
+        },
+        "en": {
+          "route": "en/corvusai/",
+          "title": "CorvusAI: research on CorvusBrain and CorvusCode",
+          "description": "A research project on a language model trained from random initialization, without pretrained weights or a hosted inference API."
+        }
+      }
+    },
     "llm": {
       "layout": "status",
       "translations": {

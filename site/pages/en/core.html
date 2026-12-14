@@ -1,0 +1,87 @@
+  <main class="wrap resource-page project-page emulation" id="main">
+    <nav class="breadcrumb" aria-label="Page location"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">CorvusCore</span></nav>
+    <header class="project-hero">
+      <p class="overline project-pole">Emulation and interoperability</p>
+      <h1>CorvusCore</h1>
+      <p class="lead">CorvusSoftware’s Game Boy, Game Boy Color and Game Boy Advance emulation cores, written in C++20 and independent of any user interface.</p>
+      <ul class="project-facts" aria-label="At a glance">
+        <li><span class="project-state">Version 0.16.0</span></li>
+        <li>C++20 · CMake</li>
+        <li>CI on Linux, Windows, macOS</li>
+      </ul>
+      {{license:CorvusCore}}
+      <div class="actions">
+        <a class="button primary" href="https://github.com/CorvusSoftware/CorvusCore">View the repository {{arrow}}</a>
+        <a class="button" href="https://github.com/CorvusSoftware/CorvusCore/releases">Published releases {{arrow}}</a>
+      </div>
+    </header>
+
+    <nav class="project-toc" aria-label="On this page">
+      <a href="#usage">What it does</a><a href="#architecture">How it fits together</a><a href="#start">Get started</a><a href="#contribute">Contribute</a>
+    </nav>
+
+    <section class="project-section" id="usage" aria-labelledby="usage-title">
+      <p class="overline" aria-hidden="true">01</p>
+      <h2 id="usage-title">What it does</h2>
+      <p>CorvusCore provides three native cores. Each handles game loading, rendering, audio and input; depending on the hardware and the core, the SDK also exposes save states, battery saves, cheat codes, sensors, rumble and local or remote link cable.</p>
+      <dl class="engine-list">
+        <div><dt>Game Boy</dt><dd><strong>CorvusGB</strong>DMG emulation, cartridges and memory controllers, audio, video and peripherals.</dd></div>
+        <div><dt>Game Boy Color</dt><dd><strong>CorvusGBC</strong>CGB color modes and GB compatibility, sharing hardware components with CorvusGB.</dd></div>
+        <div><dt>Game Boy Advance</dt><dd><strong>CorvusGBA <span class="project-state">Experimental</span></strong>ARM/Thumb and GBA hardware emulation; compatibility is still experimental.</dd></div>
+      </dl>
+      <p class="project-caveat">CorvusCore is not an app: it has no menu, game library or Android frontend. To play on Android, use <a href="../get-started/">CorvusRetro</a>.</p>
+    </section>
+
+    <section class="project-section" id="architecture" aria-labelledby="architecture-title">
+      <p class="overline" aria-hidden="true">02</p>
+      <h2 id="architecture-title">How it fits together</h2>
+      <p>The same cores can serve several apps. A frontend loads them as the native modules <code>corvus_gb</code>, <code>corvus_gbc</code> and <code>corvus_gba</code>, which all export <code>corvus_get_api</code>.</p>
+      <ol class="stack-diagram" aria-label="Layers, from the frontend to the cores">
+        <li><strong>Frontend</strong><span>CorvusRetro or a third-party app</span></li>
+        <li><strong>CorvusAPI</strong><span>C interface between frontend and module</span></li>
+        <li><strong>Native modules</strong><span>corvus_gb · corvus_gbc · corvus_gba</span></li>
+        <li class="is-current"><strong>CorvusCore cores</strong><span>C++20, with a native C and C++ SDK</span></li>
+      </ol>
+      <ul class="relation-grid">
+        <li><a href="../corvusapi/"><strong>CorvusAPI</strong><span>The contract modules implement so a frontend can load them.</span></a></li>
+        <li><a href="../corvusrepository/"><strong>CorvusRepository</strong><span>Builds the Android modules from a qualified revision and publishes them.</span></a></li>
+        <li><a href="../get-started/"><strong>CorvusRetro</strong><span>The Android app that downloads and loads these cores.</span></a></li>
+      </ul>
+      <p>The native SDK and the CorvusAPI ABI are two separate interfaces: not every advanced SDK feature is exposed through CorvusAPI yet.</p>
+    </section>
+
+    <section class="project-section" id="start" aria-labelledby="start-title">
+      <p class="overline" aria-hidden="true">03</p>
+      <h2 id="start-title">Get started</h2>
+      <p>Requirements: Git, CMake 3.22.1 or later and a C++20 compiler. This configuration builds the cores, the SDK and the three CorvusAPI modules, then runs the tests.</p>
+      <figure class="code-block">
+        <figcaption class="overline">Terminal</figcaption>
+        <pre><code>git clone --recurse-submodules https://github.com/CorvusSoftware/CorvusCore.git
+cd CorvusCore
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_TESTING=ON -DCORVUSCORE_BUILD_CORVUSAPI=ON
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure</code></pre>
+      </figure>
+      <p>Tests run without commercial ROMs. CI also checks that the Android ARM64 and ARMv7 modules build and runs tests under ASan and UBSan; passing them does not guarantee that every game works perfectly.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore/blob/main/sdk/README.md">C/C++ SDK guide (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore/blob/main/docs/corvusapi.md">CorvusAPI integration (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore/blob/main/CHANGELOG.md">Changelog (French) {{arrow}}</a>
+      </div>
+    </section>
+
+    <section class="project-section" id="contribute" aria-labelledby="contribute-title">
+      <p class="overline" aria-hidden="true">04</p>
+      <h2 id="contribute-title">Contribute</h2>
+      <p>Focused fixes, conformance tests and clearer documentation are welcome. Read the contribution guide before opening a pull request, and report vulnerabilities privately.</p>
+      <div class="detail-links">
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore/blob/main/CONTRIBUTING.md">Contribution guide (French) {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore/issues">Open issues {{arrow}}</a>
+        <a class="project-action" href="https://github.com/CorvusSoftware/CorvusCore/blob/main/SECURITY.md">Security policy (French) {{arrow}}</a>
+      </div>
+      <p class="project-note">CorvusCore grew out of RavenCore, created by GhostPunishR. No commercial ROM or BIOS is provided; the project is not affiliated with Nintendo or RetroAchievements.</p>
+    </section>
+
+    {{pole_nav:CorvusCore}}
+  </main>

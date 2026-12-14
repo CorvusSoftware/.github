@@ -126,9 +126,15 @@ Trois pôles, chaque projet a sa fiche dédiée dans les deux langues :
 - **IA locale et recherche :** CorvusLLM (modèles GGUF), CorvusAI / CorvusBrain (recherche ; CorvusCode est un projet futur).
 - **Sécurité Discord :** cDefensor.
 
-Une fiche projet suit toujours le même gabarit : en-tête (pôle, nom, accroche, statut, licence, lien dépôt),
+Une fiche projet (layout `project`, `site/pages/{fr,en}/<clé>.html`) suit toujours le même gabarit : en-tête (pôle, nom, accroche, statut, licence, lien dépôt),
 « À quoi ça sert », « Comment ça s'articule » (liens vers les projets voisins), « Démarrer », « Contribuer ».
+Sections aux `id` fixes `usage`, `architecture`, `start`, `contribute` ; marqueurs de build `{{license:Nom}}`,
+`{{pole_nav:Nom}}` (projets voisins générés depuis `projects.json`) et `{{arrow}}` (icône de lien externe).
+Composants : `.project-hero`, `.project-facts`, `.engine-list`, `.key-points`, `.stack-diagram` (couche courante
+`.is-current`), `.relation-grid`, `.code-block`, `.project-caveat`, `.project-note`. La classe de pôle
+(`emulation`, `ai`, `security`) sur `<main>` fixe `--accent`.
 Ne jamais inventer de version, de statistique ou de fonctionnalité : la source de vérité est le dépôt GitHub.
+Un lien vers une documentation uniquement en français est signalé « (French) » dans la version anglaise.
 Rappel légal permanent : aucune ROM, BIOS ou jeu commercial fourni ; pas d'affiliation à Nintendo.
 
 ## 6. Git
